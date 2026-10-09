@@ -69,6 +69,15 @@ for (let step = 0; step < maxSteps; step++) {
     await open.first().click();
     continue;
   }
+  if (await page.locator(".explore").count()) {
+    // 場景探索：先點還沒看過的支線點，最後走主線出口
+    await shot("explore");
+    const side = page.locator(".spot:not(.seen):not(.locked):not(.spot-main)");
+    const target = (await side.count()) ? side.first() : page.locator(".spot-main:not(.locked)").first();
+    log.push(`探索 → ${await target.getAttribute("aria-label")}`);
+    await target.click();
+    continue;
+  }
   if (await page.locator(".story").count()) {
     await shot("story");
     const choice = page.locator(".story-choice-btn");

@@ -32,6 +32,39 @@ export interface StoryDef {
   steps: StoryStep[];
 }
 
+// ── 場景探索 ─────────────────────────────────────────────────────────────────
+
+/**
+ * 可探索的場景（2026-10-09，補回原作「自己逛、自己發現」的節奏）：
+ * 一張劇情背景上有幾個可以點的地方，點了播一段小劇本（可能有獎勵）；
+ * 主線出口（main）要先看完必要的事（requires 旗標）才解鎖，玩家自己決定何時推進。
+ */
+export interface ExploreSpot {
+  id: string;
+  label: string;
+  kind: "person" | "object" | "main";
+  /** 在背景圖上的位置（0..1，以 16:9 原圖為準） */
+  pos: [number, number];
+  /** 人物點顯示誰的頭像 */
+  who?: Speaker;
+  story: string;
+  /** 這些旗標都成立才能點（主線出口用） */
+  requires?: string[];
+  /** 還沒解鎖時的提示 */
+  hint?: string;
+}
+
+export interface ExploreDef {
+  id: string;
+  title: string;
+  /** 劇情背景 id（content/backgrounds） */
+  bg: string;
+  music?: string;
+  /** 第一次進來先播的劇本 */
+  intro?: string;
+  spots: ExploreSpot[];
+}
+
 // ── 獎勵 ─────────────────────────────────────────────────────────────────────
 
 export interface Reward {
@@ -67,12 +100,14 @@ export interface BattleNode {
 
 export interface NodeDef {
   id: string;
-  kind: "story" | "battle" | "inn" | "event";
+  kind: "story" | "battle" | "inn" | "event" | "explore";
   label: string;
   /** 章節地圖上的位置（0..1） */
   pos: [number, number];
   next: string[];
   story?: string;
+  /** 場景探索（content/explores） */
+  explore?: string;
   battle?: BattleNode;
   /** 客棧：可休息、可買賣 */
   inn?: { name: string; shopSize?: number };
@@ -138,13 +173,21 @@ export type Difficulty = "story" | "standard";
 
 export type Pending =
   | { kind: "map" }
-  | { kind: "story"; nodeId: string; storyId: string; then: "map" | "battle" | "after_battle" }
+  | { kind: "story"; nodeId: string; storyId: string; then: "map" | "battle" | "after_battle" | "explore"; explore?: ExploreProgress }
+  | ({ kind: "explore"; nodeId: string } & ExploreProgress)
   | { kind: "battle"; nodeId: string; battle: BattleState; attempt: number }
   | { kind: "battle_lost"; nodeId: string; attempt: number }
   | { kind: "reward"; nodeId: string; coins: number; loot: string[]; choices: string[][]; relic: string | null; outcomeNote: string; potion?: string | null }
   | { kind: "inn"; nodeId: string; stock: { card: string; price: number; sold: boolean }[]; rested: boolean; removed: number; upgraded: number; potions?: { potion: string; price: number; sold: boolean }[] }
   | { kind: "chapter_intro"; chapter: number }
   | { kind: "ending" };
+
+/** 探索中的進度：看過哪些點；正在播的是哪個點的劇本（沒有＝開場劇本） */
+export interface ExploreProgress {
+  exploreId: string;
+  done: string[];
+  spot?: string;
+}
 
 export interface RunState {
   version: 1;

@@ -11,3 +11,6 @@ export const battleNode = (id: string, label: string, pos: Pos, next: string[], 
   optional ? { id, kind: "battle", label, pos, next, battle, optional } : { id, kind: "battle", label, pos, next, battle };
 
 export const innNode = (id: string, name: string, pos: Pos, next: string[]): NodeDef => ({ id, kind: "inn", label: name, pos, next, inn: { name } });
+
+/** 場景探索：自己點人物、物件，看完必要的事再走主線出口（content/explores） */
+export const exploreNode = (id: string, label: string, pos: Pos, next: string[], explore: string): NodeDef => ({ id, kind: "explore", label, pos, next, explore });

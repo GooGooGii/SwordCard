@@ -107,6 +107,27 @@ describe("劇本", () => {
     }
   });
 
+  it("探索場景：每個點都有劇本、主線出口恰好一個、需要的旗標有人設", () => {
+    const setFlags = new Set<string>();
+    const collect = (steps: import("../../src/core/run/types").StoryStep[]) => {
+      for (const s of steps) {
+        if ("flag" in s) setFlags.add(s.flag);
+        if ("choice" in s) s.choice.forEach((c) => collect(c.then));
+        if ("when" in s) { collect(s.then); collect(s.otherwise ?? []); }
+      }
+    };
+    Object.values(db.stories).forEach((s) => collect(s.steps));
+    for (const x of Object.values(db.explores ?? {})) {
+      expect(db.stories[x.intro ?? x.spots[0]!.story], `${x.id} intro`).toBeDefined();
+      expect(x.spots.filter((s) => s.kind === "main"), `${x.id} main`).toHaveLength(1);
+      for (const spot of x.spots) {
+        expect(db.stories[spot.story], `${x.id}/${spot.id} story`).toBeDefined();
+        for (const f of spot.requires ?? []) expect(setFlags.has(f), `${x.id}/${spot.id} requires ${f}`).toBe(true);
+        expect(spot.pos.every((v) => v >= 0 && v <= 1), `${x.id}/${spot.id} pos`).toBe(true);
+      }
+    }
+  });
+
   it("沒有被任何節點用到的劇本", () => {
     const used = new Set<string>();
     for (const ch of db.chapters) {
@@ -114,6 +135,12 @@ describe("劇本", () => {
         if (node.story) used.add(node.story);
         if (node.battle?.intro) used.add(node.battle.intro);
         if (node.battle?.outro) used.add(node.battle.outro);
+        if (node.explore) {
+          const x = db.explores?.[node.explore];
+          expect(x, `${node.id} explore ${node.explore}`).toBeDefined();
+          if (x?.intro) used.add(x.intro);
+          for (const spot of x?.spots ?? []) used.add(spot.story);
+        }
       }
     }
     const unused = Object.keys(db.stories).filter((id) => !used.has(id));

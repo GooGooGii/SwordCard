@@ -16,6 +16,7 @@ const at = (id: string, tint?: Tint): StoryBackground => (tint ? { image: img(id
 export const STORY_BACKGROUNDS: Record<string, StoryBackground> = {
   // 序章
   yuhang_inn_hall: at("yuhang_inn_hall"),
+  yuhang_inn_front: at("yuhang_inn_front"),
   yuhang_inn_kitchen: at("yuhang_inn_hall", "dark"),
   yuhang_inn_night: at("yuhang_inn_hall", "night"),
   yuhang_epilogue: at("yuhang_inn_front", "dawn"),

@@ -1,5 +1,5 @@
 import type { ChapterDef } from "../../core/run/types";
-import { battleNode, innNode, storyNode } from "./helpers";
+import { battleNode, exploreNode, innNode, storyNode } from "./helpers";
 
 /** 教學提示（REDESIGN §5.1）：每種機制第一次出現的戰鬥，開場顯示一次 */
 const TIPS = {
@@ -45,12 +45,13 @@ export const PROLOGUE: ChapterDef = {
   rarity: { common: 80, uncommon: 20, rare: 0 },
   coins: { normal: 10, elite: 18, boss: 24 },
   nodes: [
-    storyNode("p_morning", "餘杭客棧", [0.16, 0.6], ["p_maze"]),
+    exploreNode("p_morning", "餘杭客棧", [0.16, 0.6], ["p_maze"], "x_inn_morning"),
     battleNode("p_maze", "仙靈島迷陣", [0.62, 0.42], ["p_island"], { enemies: ["grass_imp", "grass_imp"], ground: "xianling", intro: "p_maze", tips: TIPS.first }),
-    storyNode("p_island", "水月宮", [0.8, 0.2], ["p_shilipo"]),
+    storyNode("p_island", "水月宮", [0.8, 0.2], ["p_town"]),
+    exploreNode("p_town", "餘杭鎮口", [0.3, 0.52], ["p_shilipo"], "x_town"),
     battleNode("p_shilipo", "十里坡", [0.38, 0.74], ["p_swordgod", "p_temple"], { enemies: ["wine_jar", "bee"], ground: "shilipo", tips: TIPS.elements }),
     battleNode("p_swordgod", "十里坡劍神", [0.2, 0.88], ["p_temple"], { enemies: ["bee", "cocoon", "bee"], ground: "shilipo", intro: "p_swordgod", reward: { coins: 15 } }, true),
-    storyNode("p_temple", "山神廟", [0.5, 0.9], ["p_inn"]),
+    exploreNode("p_temple", "山神廟", [0.5, 0.9], ["p_inn"], "x_temple"),
     battleNode("p_inn", "客棧之戰", [0.22, 0.4], [], {
       enemies: ["fat_miao", "miao_fist"], ground: "yuhang_inn", boss: true, intro: "p_inn_intro", outro: "p_inn_outro", tips: TIPS.party,
     }),

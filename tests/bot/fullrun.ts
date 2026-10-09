@@ -15,6 +15,8 @@ import {
   train,
   type GameDb,
   type RunState,
+  nextAutoSpot,
+  visitSpot,
 } from "../../src/core/run";
 import { playBattle } from "./policy";
 
@@ -77,6 +79,12 @@ export function playGame(db: GameDb, seed: number, mode: "normal" | "worst", max
       case "story":
         run = completeStory(db, run, []);
         break;
+      case "explore": {
+        const spot = nextAutoSpot(db, run);
+        if (!spot) return { finished: false, battles, defeats, assisted, coinsEnd: run.coins, stuckAt: `${db.chapters[run.chapter]!.id}/${p.nodeId}: 探索沒有可點的地方` };
+        run = visitSpot(db, run, spot);
+        break;
+      }
       case "battle": {
         const before = partyHp(run);
         const result = playBattle(db, p.battle, 60);

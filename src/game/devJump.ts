@@ -7,6 +7,8 @@ import {
   enterNode,
   leaveInn,
   newRun,
+  nextAutoSpot,
+  visitSpot,
   retryBattle,
   takeReward,
   updateBattle,
@@ -48,6 +50,7 @@ export async function devJump(db: GameDb, chapter: number, node?: string, visual
     if (p.kind === "chapter_intro") run = beginChapter(run);
     else if (p.kind === "map") run = enterNode(db, run, availableNodes(db, run)[0]!.id);
     else if (p.kind === "story") run = completeStory(db, run, []);
+    else if (p.kind === "explore") run = visitSpot(db, run, nextAutoSpot(db, run)!);
     else if (p.kind === "battle") run = concludeBattle(db, updateBattle(run, playBattle(db, p.battle, 60).state));
     else if (p.kind === "battle_lost") run = retryBattle(db, run, true);
     else if (p.kind === "reward") run = takeReward(db, run, p.choices.map((g) => g[0] ?? null));

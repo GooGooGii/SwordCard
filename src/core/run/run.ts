@@ -18,6 +18,7 @@ import {
   STORY_HP_SCALE,
   type GameDb,
 } from "./db";
+import { returnToExplore, startExplore } from "./explore";
 import { openInn } from "./inn";
 import { addCardToRun, grantReward, rollCardChoices } from "./rewards";
 import { applyStory, joinMember } from "./story";
@@ -90,16 +91,20 @@ export function enterNode(db: GameDb, run: RunState, nodeId: string): RunState {
     case "inn":
       next.pending = openInn(db, next, nodeId);
       return next;
+    case "explore":
+      startExplore(db, next, nodeId, node.explore!);
+      return next;
   }
 }
 
 /** 劇情播完：套用指令，然後依 then 繼續 */
 export function completeStory(db: GameDb, run: RunState, choices: number[]): RunState {
   if (run.pending.kind !== "story") throw new Error("completeStory: not in story");
-  const { nodeId, storyId, then } = run.pending;
+  const { nodeId, storyId, then, explore } = run.pending;
   const next = clone(run);
   applyStory(db, next, storyId, choices);
   if (then === "battle") return beginBattle(db, next, nodeId, 0);
+  if (then === "explore" && explore && !returnToExplore(db, next, nodeId, explore)) return next;
   return finishNode(db, next, nodeId);
 }
 

@@ -4,3 +4,4 @@ export { availableNodes, beginChapter, completeStory, concludeBattle, enterNode,
 export { buyCard, buyPotion, POTION_PRICES, canRemove, leaveInn, PRICES, removeCard, removePrice, rest, REST_HEAL, train } from "./inn";
 export { flattenStory } from "./story";
 export { addCardToRun, rollCardChoices } from "./rewards";
+export { exploreOf, nextAutoSpot, spotUnlocked, visitSpot } from "./explore";

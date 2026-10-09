@@ -4,6 +4,7 @@ import { setVolumes } from "../platform/audio";
 import { useSettings } from "../game/settings";
 import { game, useRun } from "../game/store";
 import { BattleScreen } from "./battle/BattleScreen";
+import { ExploreScreen } from "./explore/ExploreScreen";
 import { MapScreen } from "./map/MapScreen";
 import { InnScreen } from "./screens/InnScreen";
 import { RewardScreen } from "./screens/RewardScreen";
@@ -47,6 +48,9 @@ export function GameRoot() {
       break;
     case "inn":
       screen = <InnScreen run={run} />;
+      break;
+    case "explore":
+      screen = <ExploreScreen run={run} />;
       break;
     case "ending":
       screen = <EndingScreen run={run} />;

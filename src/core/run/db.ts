@@ -1,9 +1,11 @@
 import type { CardInstance, CharId, ContentDb } from "../types";
-import type { ChapterDef, MemberRecord, NodeDef, RelicDef, RunState, StoryDef } from "./types";
+import type { ChapterDef, MemberRecord, NodeDef, RelicDef, RunState, StoryDef, ExploreDef } from "./types";
 
 export interface GameDb extends ContentDb {
   chapters: ChapterDef[];
   stories: Record<string, StoryDef>;
+  /** 可探索的場景（舊測試資料沒有） */
+  explores?: Record<string, ExploreDef>;
   relics: Record<string, RelicDef>;
   /** 第一次入隊時帶的牌（依入隊章節預先組好，REDESIGN §2.2） */
   starters: Record<CharId, string[]>;
