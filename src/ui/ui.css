@@ -78,6 +78,8 @@
   filter: drop-shadow(0 0 18px rgba(0, 0, 0, 0.55));
 }
 .story-portrait.left { left: calc(4% + var(--safe-l)); }
+/* 頭像原圖一律面向畫面左方：站左邊的人水平鏡射，才會看向右邊的對話對象（用 scale 屬性，不和進場動畫的 transform 打架） */
+img.story-portrait.left { scale: -1 1; }
 .story-portrait.right { right: calc(4% + var(--safe-r)); }
 .story-portrait-seal {
   bottom: 30%;
