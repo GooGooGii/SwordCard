@@ -304,3 +304,4 @@ Codex 遷移／改名／本地驗證完成 100%：用現有 Three.js 網頁版�
 - 巫后：wuhou_combo 女媧之怒（改名）
 - 追加（2026-10-09）：無主牌 cl_qiliao 氣療術、cl_jingyi 淨衣咒、cl_scroll 蜀山劍譜、cl_zhenyuan 真元護體、cl_stun 定身符、cl_drunk_tip 酒劍仙的指點、cl_yuanling 元靈歸心術、cl_purple_gourd 紫金葫蘆；狀態牌 st_silk 纏絲、st_corpse 屍毒（共 10 張，皆為新卡）
 > **2026-10-09 已搬家：本專案改在 `C:\Users\USER\source\repos\SwordCard` 開發（提交 `3e8aaa5`）。** 這裡未提交的工作沒有搬過去，請負責人提交後併入 SwordCard。詳見 MOVED_TO_SWORDCARD.md。
+| PORTRAIT-006 | 主角劇情頭像缺「面向右」版本 | 待做（使用者 2026-10-09：先記錄、之後再改） | 現況：頭像原圖都面向畫面左方，站左邊時用 CSS 鏡射（`src/ui/ui.css` 的 `img.story-portrait.left { scale: -1 1; }`，`cb645be`），副作用是不對稱細節左右對調——**林月如的辮子從左肩變右肩**，阿奴、靈兒的飾品方向也會反。修法：請 Codex 依 `source_art/cine/codex/<id>/portrait*.png` 畫主角四人各 6 張面向右的版本（約 24 張、約 1% 每週額度），發布成 `<id>_r[_表情].webp`，`Portrait.tsx` 站左邊時改用 `_r` 版、拿掉鏡射。配角不急（多半左右對稱） |
