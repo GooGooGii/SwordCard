@@ -60,9 +60,14 @@ def main() -> int:
             item(CODEX / cid / f, f)
         lines.append("")
 
-    lines += ["## 第二批：配角劇情頭像（每人 1 張）", "", "輸出：`source_art/cine/codex/<id>/portrait.png`（腳本待寫：照 codex_batch1 的做法）", ""]
-    for cid in SUPPORTING:
-        item(CODEX / cid / "portrait.png", f"`{cid}` {CAST[cid][:40]}…")
+    from codex_batch2 import NPC, REFS
+
+    lines += ["## 第二批：配角劇情頭像（每人 1 張，依原作頭像）", "",
+              "原作參考：`docs/art-references/pal1-dos/refs/`（`python tools/art/crop_npc_refs.py`）。"
+              "指令：`python tools/art/codex_batch2.py`（只補缺的）→ `python tools/art/publish_codex.py <id>`", ""]
+    for cid, (name, _) in NPC.items():
+        has_ref = any(REFS.glob(f"{cid}*.png"))
+        item(CODEX / cid / "portrait.png", f"{name}（`{cid}`）{'' if has_ref else '　※ 沒找到原作頭像，依描述'}")
     lines.append("")
 
     lines += ["## 卡圖：不由 Codex 出圖", "", "主角卡由 CARD-001（另一個 Claude Code 工作階段）用主角姿勢去背圖合成，第一批發布後重跑 `python tools/art/cards_compose.py compose` 就會換成寫實臉。", ""]

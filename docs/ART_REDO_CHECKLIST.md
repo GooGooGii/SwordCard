@@ -5,13 +5,13 @@
 > 額度：Codex Plus，實測約每張 0.5% 的 5 小時／每週額度。每週額度重置時接著做。
 > 不用重做：劇情背景、地圖、戰場、怪物類敵人、無人物卡圖（本機已出、沒有人臉問題）。巫后依使用者指示暫不做。
 
-**總進度：44/95**
+**總進度：53/95**
 
 ## 第一批：主角四人（每人 11 張）
 
 輸出：`source_art/cine/codex/<id>/`；指令：`python tools/art/codex_batch1.py`（只補缺的）→ `python tools/art/publish_codex.py <id>`
 
-### Li Xiaoyao（`li_xiaoyao`）：11/11，已發布到遊戲
+### Li Xiaoyao（`li_xiaoyao`）：11/11
 - [x] portrait.png
 - [x] portrait_smile.png
 - [x] portrait_angry.png
@@ -24,7 +24,7 @@
 - [x] pose_guard.png
 - [x] pose_hit.png
 
-### Zhao Ling'er（`zhao_linger`）：11/11，已發布到遊戲
+### Zhao Ling'er（`zhao_linger`）：11/11
 - [x] portrait.png
 - [x] portrait_smile.png
 - [x] portrait_angry.png
@@ -37,7 +37,7 @@
 - [x] pose_guard.png
 - [x] pose_hit.png
 
-### Lin Yueru（`lin_yueru`）：11/11，已發布到遊戲
+### Lin Yueru（`lin_yueru`）：11/11
 - [x] portrait.png
 - [x] portrait_smile.png
 - [x] portrait_angry.png
@@ -63,28 +63,28 @@
 - [x] pose_guard.png
 - [x] pose_hit.png
 
-## 第二批：配角劇情頭像（每人 1 張）
+## 第二批：配角劇情頭像（每人 1 張，依原作頭像）
 
-輸出：`source_art/cine/codex/<id>/portrait.png`（腳本待寫：照 codex_batch1 的做法）
+原作參考：`docs/art-references/pal1-dos/refs/`（`python tools/art/crop_npc_refs.py`）。指令：`python tools/art/codex_batch2.py`（只補缺的）→ `python tools/art/publish_codex.py <id>`
 
-- [ ] `aunt` Aunt Li (Li Dayang), Li Xiaoyao's aunt a…
-- [ ] `drunk` The Drunken Sword Immortal, a scruffy un…
-- [ ] `granny` Granny (Lao Lao), Zhao Ling'er's grandmo…
-- [ ] `miao_leader` The Black Miao raider leader, a fierce s…
-- [ ] `fat_miao` A fat Black Miao bully, a heavy-set man …
-- [ ] `tang_yu` Tang Yu, earnest honest 18-year-old Shus…
-- [ ] `wuwang` The King of Nanzhao, a dignified kingly …
-- [ ] `lin_tiannan` Lin Tiannan, master of the Lin family ma…
-- [ ] `liu_jinyuan` Liu Jinyuan, the newly crowned imperial …
-- [ ] `caiyi` Caiyi, a butterfly spirit who became a h…
-- [ ] `shi_zhanglao` Elder Shi, a sinister old Black Miao sha…
-- [ ] `sword_saint` The Sword Saint of Shushan, an ancient s…
-- [ ] `shenggu` Shenggu (the Holy Aunt), a mysterious Mi…
-- [ ] `gai_luojiao` Gai Luojiao, a seductive dangerous Black…
-- [ ] `baiyue` The Moon Worship Cult Leader, the main v…
-- [ ] `ji_sanniang` Ji Sanniang, a bold charming female thie…
-- [ ] `zhixiu` Master Zhixiu, an old Buddhist abbot abo…
-- [ ] `villager` An ordinary Yuhang villager, a weathered…
+- [x] 李大娘（`aunt`）
+- [x] 酒劍仙（`drunk`）
+- [x] 姥姥（`granny`）
+- [x] 聖姑（`shenggu`）
+- [x] 姬三娘（`ji_sanniang`）
+- [x] 黑苗首領（`miao_leader`）
+- [x] 石長老（`shi_zhanglao`）
+- [x] 林天南（`lin_tiannan`）
+- [x] 蓋羅嬌（`gai_luojiao`）
+- [ ] 彩依（`caiyi`）
+- [ ] 拜月教主（`baiyue`）
+- [ ] 胖苗（`fat_miao`）
+- [ ] 智修大師（`zhixiu`）
+- [ ] 劉晉元（`liu_jinyuan`）　※ 沒找到原作頭像，依描述
+- [ ] 獨孤劍聖（`sword_saint`）　※ 沒找到原作頭像，依描述
+- [ ] 唐鈺（`tang_yu`）　※ 沒找到原作頭像，依描述
+- [ ] 巫王（`wuwang`）　※ 沒找到原作頭像，依描述
+- [ ] 村民（`villager`）　※ 沒找到原作頭像，依描述
 
 ## 卡圖：不由 Codex 出圖
 
