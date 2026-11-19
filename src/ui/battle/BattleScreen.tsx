@@ -17,7 +17,8 @@ import { useMenuRequest } from "../common/useEscape";
 import { useAssets } from "../common/useAsset";
 import { BattleHud } from "./BattleHud";
 import { PotionBar, PowerList, potionTargetKind } from "./PotionBar";
-import { Hand, needsTarget, type TargetRef } from "./Hand";
+import { defaultTarget, Hand, needsTarget, type TargetRef } from "./Hand";
+import { hasPlayableCard, previewOutcomeOnAlly, previewOutcomeOnEnemy, soleTarget } from "./targets";
 import { snapshot, toBeats, type Beat, type FxKind, type Shown } from "./playback";
 import { StageOverlay, type OverlayLayer } from "./StageOverlay";
 
@@ -96,10 +97,20 @@ export function BattleScreen({ run }: { run: RunState }) {
   const [lunges, setLunges] = useState<Record<string, Vec3 | null>>({});
   const [focus, setFocus] = useState<Vec3 | null>(null);
   const [menu, setMenu] = useState(false);
+  const [rejectMsg, setRejectMsg] = useState<string | null>(null);
   // 教學提示：第一次打這場、第一回合才顯示
   const [tips, setTips] = useState(() => (spec.tips && pending.attempt === 0 && battle.turn === 1 ? spec.tips : null));
   const timers = useRef<number[]>([]);
   const seq = useRef(1);
+
+  const showReject = useCallback((reason: string) => {
+    setRejectMsg(reason);
+  }, []);
+  useEffect(() => {
+    if (!rejectMsg) return;
+    const id = window.setTimeout(() => setRejectMsg(null), 1600);
+    return () => window.clearTimeout(id);
+  }, [rejectMsg]);
 
   useEffect(() => {
     playMusic(spec.music ?? (spec.boss ? "boss" : "battle"));
@@ -229,7 +240,12 @@ export function BattleScreen({ run }: { run: RunState }) {
   };
 
   const onPlay = (uid: number, target: number | null) => {
-    if (busy || battle.outcome !== "ongoing" || canPlay(game.db, battle, uid, target)) return;
+    if (busy || battle.outcome !== "ongoing") return;
+    const reason = canPlay(game.db, battle, uid, target);
+    if (reason) {
+      showReject(reason);
+      return;
+    }
     setSelected(null);
     setHover(null);
     commit(playCard(game.db, battle, uid, target), 1);
@@ -257,15 +273,42 @@ export function BattleScreen({ run }: { run: RunState }) {
     commit(endTurn(game.db, battle), 0);
   };
 
-  // 鍵盤：E 結束回合、Esc 取消選牌／關提示；Android 返回鍵打開選單
+  // 鍵盤：E 結束回合、1~9 選牌／快出、Enter 確認唯一目標出牌、Esc 取消選牌／關提示；Android 返回鍵打開選單
   useMenuRequest(useCallback(() => setMenu(true), []));
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
+      if (e.target instanceof HTMLInputElement || e.target instanceof HTMLTextAreaElement) return;
       if (e.key === "e" || e.key === "E") onEndTurn();
       if (e.key === "Escape") {
         setSelected(null);
         setSelectedPotion(null);
         setTips(null);
+      }
+      if (!busy && battle.outcome === "ongoing" && e.key >= "1" && e.key <= "9") {
+        const idx = Number(e.key) - 1;
+        const card = battle.hand[idx];
+        if (!card) return;
+        const def = effectiveCard(game.db, battle, card);
+        const kind = needsTarget(def);
+        if (selected === card.uid) {
+          if (!kind) return onPlay(card.uid, null);
+          const only = soleTarget(game.db, battle, card.uid, kind);
+          if (only !== null) return onPlay(card.uid, only);
+        }
+        const reason = canPlay(game.db, battle, card.uid, defaultTarget(battle, def));
+        if (reason) showReject(reason);
+        selectCard(selected === card.uid ? null : card.uid);
+      }
+      if (!busy && battle.outcome === "ongoing" && e.key === "Enter" && selected !== null) {
+        const card = battle.hand.find((c) => c.uid === selected);
+        if (!card) return;
+        const def = effectiveCard(game.db, battle, card);
+        const kind = needsTarget(def);
+        if (!kind) onPlay(card.uid, null);
+        else {
+          const only = soleTarget(game.db, battle, card.uid, kind);
+          if (only !== null) onPlay(card.uid, only);
+        }
       }
     };
     window.addEventListener("keydown", onKey);
@@ -274,9 +317,13 @@ export function BattleScreen({ run }: { run: RunState }) {
 
   // 點選出牌：選了一張要選目標的牌，點目標區塊就打出
   const selectedCard = selected !== null ? battle.hand.find((c) => c.uid === selected) : undefined;
+  const activeDef = selectedCard ? effectiveCard(game.db, battle, selectedCard) : undefined;
   const potionKind = selectedPotion !== null ? potionTargetKind(game.db.potions?.[battle.potions?.[selectedPotion] ?? ""]) : null;
-  const selectedKind = selectedCard ? needsTarget(effectiveCard(game.db, battle, selectedCard)) : potionKind;
+  const selectedKind = activeDef ? needsTarget(activeDef) : potionKind;
   const targetingKind = dragKind ?? selectedKind;
+  const soleEnemy = selectedCard && selectedKind === "enemy" ? soleTarget(game.db, battle, selectedCard.uid, "enemy") : null;
+  const soleAlly = selectedCard && selectedKind === "party" ? soleTarget(game.db, battle, selectedCard.uid, "party") : null;
+  const stillPlayable = !busy && battle.outcome === "ongoing" && hasPlayableCard(game.db, battle);
   const onTargetClick = (e: MouseEvent<HTMLDivElement>) => {
     const el = (e.target as HTMLElement).closest("[data-target]") as HTMLElement | null;
     if (!el || !selectedKind) return;
@@ -295,6 +342,14 @@ export function BattleScreen({ run }: { run: RunState }) {
       const ch = CHARACTERS[m.charId];
       const pos = partyPos(i);
       const k = `p${i}`;
+      const isAimedAlly =
+        activeDef &&
+        !busy &&
+        ((hover?.side === "party" && hover.index === i) ||
+          (hover === null && soleAlly === i) ||
+          activeDef.target === "party" ||
+          activeDef.target === "self");
+      const allyOut = isAimedAlly && activeDef ? previewOutcomeOnAlly(game.db, battle, activeDef, i, shownUnit.hp, m.maxHp) : null;
       list.push({
         id: `p-${m.charId}`,
         url: partyUrls[i] ?? PARTY_FALLBACK,
@@ -311,7 +366,17 @@ export function BattleScreen({ run }: { run: RunState }) {
         hp: shownUnit.hp,
         maxHp: m.maxHp,
         name: shownUnit.gone ? `${ch.name}（昏迷）` : ch.name,
-        badge: statusChips(m.status, { block: shownUnit.block, counter: m.counter }),
+        badge: (
+          <>
+            {allyOut ? (
+              <div className="bt-outcome-row">
+                {allyOut.revive ? <span className="bt-outcome-pill heal">復甦 +{allyOut.heal}</span> : allyOut.heal > 0 ? <span className="bt-outcome-pill heal">+{allyOut.heal} 命</span> : null}
+                {allyOut.block > 0 ? <span className="bt-outcome-pill block">+{allyOut.block} 護</span> : null}
+              </div>
+            ) : null}
+            {statusChips(m.status, { block: shownUnit.block, counter: m.counter })}
+          </>
+        ),
         dropTarget: `party:${i}`,
         dropActive: targetingKind === "party" && !busy,
       });
@@ -323,6 +388,13 @@ export function BattleScreen({ run }: { run: RunState }) {
       const def = game.db.enemies[shownUnit.defId]!;
       const pos = enemyPos(i);
       const k = `e${i}`;
+      const isAimedEnemy =
+        activeDef &&
+        !busy &&
+        ((hover?.side === "enemy" && hover.index === i) ||
+          (hover === null && soleEnemy === i) ||
+          activeDef.target === "all_enemies");
+      const enemyOut = isAimedEnemy && activeDef ? previewOutcomeOnEnemy(game.db, battle, activeDef, i, shownUnit.hp, shownUnit.block) : null;
       list.push({
         id: `e-${shownUnit.uid}`,
         url: enemyUrls[i] ?? ENEMY_FALLBACK,
@@ -340,14 +412,25 @@ export function BattleScreen({ run }: { run: RunState }) {
         maxHp: e.uid === shownUnit.uid ? e.maxHp : def.maxHp,
         name: def.name,
         overhead: e.uid === shownUnit.uid ? intentView(battle, e) : null,
-        badge: statusChips(e.status, { block: shownUnit.block, breakStacks: e.breakStacks, breakThreshold: e.breakThreshold }),
+        badge: (
+          <>
+            {enemyOut ? (
+              <div className="bt-outcome-row">
+                <span className={`bt-outcome-pill ${enemyOut.kill ? "kill" : "dmg"}`}>
+                  {enemyOut.kill ? `可擊殺 (-${enemyOut.totalDamage})` : `預計 -${enemyOut.totalDamage}`}
+                </span>
+              </div>
+            ) : null}
+            {statusChips(e.status, { block: shownUnit.block, breakStacks: e.breakStacks, breakThreshold: e.breakThreshold })}
+          </>
+        ),
         dropTarget: `enemy:${i}`,
         dropActive: targetingKind === "enemy" && !busy,
       });
     }
     return list;
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [battle, view, partyUrls, enemyUrls, lunges, clips, flashes, targetingKind, busy]);
+  }, [battle, view, partyUrls, enemyUrls, lunges, clips, flashes, targetingKind, busy, activeDef, hover, soleEnemy, soleAlly]);
 
   // 舞台上方的 DOM 疊層：血條、名字、狀態、意圖、拖曳落點；浮動數字另外依角色分組（角色倒下後數字仍留在原地）
   const layers: OverlayLayer[] = [
@@ -441,9 +524,11 @@ export function BattleScreen({ run }: { run: RunState }) {
         <span>{battle.qi}</span>
         <small>/{battle.maxQi}</small>
       </div>
-      <Hand battle={battle} disabled={busy || done} selected={selected} onSelect={selectCard} hover={hover} onHover={setHover} onPlay={onPlay} onDragKind={setDragKind} />
-      <button type="button" className="ui-btn primary bt-end" disabled={busy || done} onClick={onEndTurn}>
+      {rejectMsg ? <div className="bt-reject-toast">{rejectMsg}</div> : null}
+      <Hand battle={battle} disabled={busy || done} selected={selected} onSelect={selectCard} hover={hover} onHover={setHover} onPlay={onPlay} onDragKind={setDragKind} onReject={showReject} />
+      <button type="button" className={`ui-btn primary bt-end ${stillPlayable ? "has-playable" : ""}`} disabled={busy || done} onClick={onEndTurn}>
         結束回合
+        {stillPlayable ? <small className="bt-end-hint">尚有可出牌</small> : null}
       </button>
       {done ? (
         <div className="bt-result">

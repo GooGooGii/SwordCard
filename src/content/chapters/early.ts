@@ -77,8 +77,9 @@ export const CH1: ChapterDef = {
       enemies: ["yueru_whip"], ground: "suzhou_road", elite: true, intro: "c1_road_intro", outro: "c1_road_outro", tips: TIPS.steal,
     }),
     battleNode("c1_thugs", "城門無賴", [0.48, 0.78], ["c1_inn"], { enemies: ["knife_thug", "kick_thug"], ground: "suzhou_road", intro: "c1_thugs" }, true),
-    innNode("c1_inn", "蘇州客棧", [0.38, 0.5], ["c1_arena"]),
-    battleNode("c1_arena", "比武招親", [0.26, 0.28], ["c1_night"], {
+    innNode("c1_inn", "蘇州客棧", [0.44, 0.5], ["c1_street"]),
+    exploreNode("c1_street", "蘇州城街", [0.33, 0.38], ["c1_arena"], "x_suzhou"),
+    battleNode("c1_arena", "比武招親", [0.24, 0.26], ["c1_night"], {
       enemies: ["yueru_sword"], ground: "lin_arena", elite: true, intro: "c1_suzhou", outro: "c1_arena_outro",
     }),
     battleNode("c1_night", "林家堡西廂", [0.12, 0.56], [], {
@@ -109,7 +110,7 @@ export const CH2: ChapterDef = {
     battleNode("c2_boss", "窟底", [0.78, 0.26], ["c2_baihe"], {
       enemies: ["snake_man"], ground: "yinlong_cave", boss: true, intro: "c2_boss_intro", outro: "c2_boss_outro",
     }),
-    storyNode("c2_baihe", "白河村", [0.8, 0.66], ["c2_tiger", "c2_inn"]),
+    exploreNode("c2_baihe", "白河村", [0.8, 0.66], ["c2_tiger", "c2_inn"], "x_baihe"),
     battleNode("c2_tiger", "村外林子", [0.64, 0.86], ["c2_inn"], { enemies: ["tiger"], ground: "baihe", elite: true, intro: "c2_tiger" }, true),
     innNode("c2_inn", "白河村客棧", [0.48, 0.7], []),
   ],
@@ -127,7 +128,7 @@ export const CH3: ChapterDef = {
   rarity: { common: 62, uncommon: 32, rare: 6 },
   coins: { normal: 11, elite: 21, boss: 34 },
   nodes: [
-    storyNode("c3_yufo", "玉佛寺", [0.14, 0.26], ["c3_spar", "c3_heishui"]),
+    exploreNode("c3_yufo", "玉佛寺", [0.14, 0.26], ["c3_spar", "c3_heishui"], "x_yufo"),
     battleNode("c3_spar", "寺中切磋", [0.1, 0.62], ["c3_heishui"], {
       enemies: ["staff_monk", "red_lama", "grey_lama"], ground: "baihe", elite: true, intro: "c3_spar",
     }, true),

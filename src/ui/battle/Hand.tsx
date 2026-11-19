@@ -1,5 +1,5 @@
 import { useRef, useState, type CSSProperties, type PointerEvent as ReactPointerEvent } from "react";
-import { soleTarget } from "./targets";
+import { snapToTarget, soleTarget, type TargetBox, type TargetRef } from "./targets";
 import { canPlay, effectiveCard, previewCard } from "../../core/battle";
 import type { BattleState, CardDef, CardInstance } from "../../core/types";
 import { game } from "../../game/store";
@@ -7,11 +7,11 @@ import { CardFace } from "../common/CardFace";
 
 /**
  * 手牌：扇形排列。兩種出牌方式（滑鼠與觸控同一套）：
- * - 拖曳：拖到敵人／隊友身上放開；不用選目標的牌往上拖過門檻放開
+ * - 拖曳：拖到敵人／隊友身上（或容錯半徑內吸附）放開；不用選目標的牌往上拖過門檻放開
  * - 點選：點一下選起，再點目標（或再點同一張）打出
- * 拖曳中用 elementFromPoint 找畫面上 data-target 的落點（3D 舞台上蓋的 HTML 區塊）。
+ * 拖曳中用 elementsFromPoint（避開手牌自身遮擋）＋幾何最近目標吸附找落點。
  */
-export type TargetRef = { side: "enemy" | "party"; index: number };
+export type { TargetRef };
 
 const PLAY_DRAG_PX = 64;
 const TAP_PX = 8;
@@ -37,12 +37,33 @@ export function defaultTarget(battle: BattleState, def: CardDef): number | null 
   return null;
 }
 
-function targetAt(x: number, y: number): TargetRef | null {
-  const el = document.elementFromPoint(x, y)?.closest("[data-target]") as HTMLElement | null;
-  const raw = el?.dataset.target;
+function parseTargetAttr(raw: string | undefined): TargetRef | null {
   if (!raw) return null;
   const [side, index] = raw.split(":");
   return side === "enemy" || side === "party" ? { side, index: Number(index) } : null;
+}
+
+function targetAt(x: number, y: number, kind: "enemy" | "party" | null = null): TargetRef | null {
+  // 1. 優先穿透拖曳中的卡片本身，找游標／手指正下方的 [data-target]
+  const stack = typeof document.elementsFromPoint === "function"
+    ? document.elementsFromPoint(x, y)
+    : [document.elementFromPoint(x, y)].filter((el): el is Element => el !== null);
+  for (const node of stack) {
+    const el = node.closest?.("[data-target]") as HTMLElement | null;
+    const parsed = parseTargetAttr(el?.dataset.target);
+    if (parsed && (!kind || parsed.side === kind)) return parsed;
+  }
+  // 2. 若稍微偏出目標框，在 44px 容錯範圍內自動吸附最近的合法目標框（FEEL-003 #10）
+  const nodes = document.querySelectorAll<HTMLElement>("[data-target]");
+  const boxes: TargetBox[] = [];
+  nodes.forEach((node) => {
+    const parsed = parseTargetAttr(node.dataset.target);
+    if (!parsed) return;
+    const rect = node.getBoundingClientRect();
+    if (rect.width <= 0 || rect.height <= 0) return;
+    boxes.push({ target: parsed, left: rect.left, top: rect.top, right: rect.right, bottom: rect.bottom });
+  });
+  return snapToTarget(x, y, boxes, kind, 44);
 }
 
 export interface HandProps {
@@ -54,11 +75,12 @@ export interface HandProps {
   hover: TargetRef | null;
   onPlay: (uid: number, target: number | null) => void;
   onDragKind: (kind: "enemy" | "party" | null) => void;
+  onReject?: (reason: string) => void;
 }
 
 const HOLD_MS = 450;
 
-export function Hand({ battle, disabled, selected, onSelect, onHover, hover, onPlay, onDragKind }: HandProps) {
+export function Hand({ battle, disabled, selected, onSelect, onHover, hover, onPlay, onDragKind, onReject }: HandProps) {
   const [drag, setDrag] = useState<{ uid: number; dx: number; dy: number } | null>(null);
   const start = useRef<{ x: number; y: number } | null>(null);
   // 長按預覽（手機沒有滑鼠懸停）：按住不動 0.45 秒放大顯示，放開不出牌
@@ -74,18 +96,30 @@ export function Hand({ battle, disabled, selected, onSelect, onHover, hover, onP
     if (kind) {
       // 往上拖但沒拖到目標：只有一個合法目標就直接打它
       if ((!target || target.side !== kind) && draggedUp) {
-        const only = soleTarget(game.db, battle, card.uid, needsTarget(def));
-        if (only === null) return false;
-        onPlay(card.uid, only);
-        return true;
+        const only = soleTarget(game.db, battle, card.uid, kind);
+        if (only !== null) {
+          onPlay(card.uid, only);
+          return true;
+        }
+        const reason = canPlay(game.db, battle, card.uid, defaultTarget(battle, def));
+        if (reason) onReject?.(reason);
+        return false;
       }
       if (!target || target.side !== kind) return false;
-      if (canPlay(game.db, battle, card.uid, target.index)) return false;
+      const reason = canPlay(game.db, battle, card.uid, target.index);
+      if (reason) {
+        onReject?.(reason);
+        return false;
+      }
       onPlay(card.uid, target.index);
       return true;
     }
     if (!draggedUp) return false;
-    if (canPlay(game.db, battle, card.uid, null)) return false;
+    const reason = canPlay(game.db, battle, card.uid, null);
+    if (reason) {
+      onReject?.(reason);
+      return false;
+    }
     onPlay(card.uid, null);
     return true;
   };
@@ -105,7 +139,9 @@ export function Hand({ battle, disabled, selected, onSelect, onHover, hover, onP
     const dy = e.clientY - start.current.y;
     if (Math.hypot(dx, dy) > TAP_PX) clearHold();
     setDrag({ ...drag, dx, dy });
-    onHover(targetAt(e.clientX, e.clientY));
+    const card = battle.hand.find((c) => c.uid === drag.uid);
+    const kind = card ? needsTarget(effectiveCard(game.db, battle, card)) : null;
+    onHover(targetAt(e.clientX, e.clientY, kind));
   };
   const onUp = (card: CardInstance, def: CardDef) => (e: ReactPointerEvent<HTMLDivElement>) => {
     const d = drag;
@@ -119,17 +155,26 @@ export function Hand({ battle, disabled, selected, onSelect, onHover, hover, onP
     }
     if (!d || d.uid !== card.uid) return;
     const moved = Math.hypot(d.dx, d.dy);
+    const kind = needsTarget(def);
     if (moved < TAP_PX) {
+      const baseReason = canPlay(game.db, battle, card.uid, defaultTarget(battle, def));
       // 點選：同一張再點一次＝打出（不用選目標的牌，或合法目標只有一個的牌）
       if (selected === card.uid) {
-        if (!needsTarget(def) && !canPlay(game.db, battle, card.uid, null)) return onPlay(card.uid, null);
-        const only = soleTarget(game.db, battle, card.uid, needsTarget(def));
+        if (!kind) {
+          if (!baseReason) return onPlay(card.uid, null);
+          onReject?.(baseReason);
+          return;
+        }
+        const only = soleTarget(game.db, battle, card.uid, kind);
         if (only !== null) return onPlay(card.uid, only);
+        if (baseReason) onReject?.(baseReason);
+      } else if (baseReason) {
+        onReject?.(baseReason);
       }
       onSelect(selected === card.uid ? null : card.uid);
       return;
     }
-    const target = targetAt(e.clientX, e.clientY);
+    const target = targetAt(e.clientX, e.clientY, kind);
     onHover(null);
     if (tryPlay(card, def, target, -d.dy > PLAY_DRAG_PX)) onSelect(null);
   };
@@ -150,7 +195,8 @@ export function Hand({ battle, disabled, selected, onSelect, onHover, hover, onP
         const offset = i - mid;
         const dragging = drag?.uid === card.uid;
         const isSelected = selected === card.uid;
-        const targetIndex = hover && hover.side === "enemy" && (dragging || isSelected) ? hover.index : null;
+        const onlyEnemy = (dragging || isSelected) && needsTarget(def) === "enemy" ? soleTarget(game.db, battle, card.uid, "enemy") : null;
+        const targetIndex = hover && hover.side === "enemy" && (dragging || isSelected) ? hover.index : onlyEnemy;
         const preview = previewCard(game.db, battle, def, targetIndex);
         const affordable = canPlay(game.db, battle, card.uid, defaultTarget(battle, def)) === null;
         const transform = dragging

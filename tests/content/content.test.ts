@@ -25,9 +25,13 @@ function allSteps(steps: StoryStep[]): StoryStep[] {
 }
 
 describe("卡牌", () => {
-  it("每張牌都有卡圖提示詞", () => {
+  it("每張牌都有卡圖提示詞與實際發布圖檔", () => {
     const missing = Object.keys(db.cards).filter((id) => !(id in cardPrompts));
     expect(missing).toEqual([]);
+    const missingArt = Object.values(db.cards)
+      .filter((def) => !def.art || !existing.has(def.art))
+      .map((def) => def.id);
+    expect(missingArt).toEqual([]);
   });
 
   it("卡面文字（自動產生）沒有缺字：每張牌、升級版、每個敵人意圖", () => {

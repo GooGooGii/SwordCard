@@ -53,14 +53,14 @@
   "rarity": "common",
   "target": "self"
  },
- "li_moonstep": {
-  "name": "醉仙望月步",
+ "li_sneak": {
+  "name": "趁隙",
   "owner": "li_xiaoyao",
   "element": null,
-  "type": "skill",
-  "motion": "guard",
+  "type": "attack",
+  "motion": "strike",
   "rarity": "common",
-  "target": "self"
+  "target": "enemy"
  },
  "li_wind_talisman": {
   "name": "風靈符",
@@ -116,13 +116,13 @@
   "rarity": "common",
   "target": "self"
  },
- "li_sneak": {
-  "name": "趁隙",
+ "li_flyrain": {
+  "name": "御劍伏魔",
   "owner": "li_xiaoyao",
   "element": null,
   "type": "attack",
   "motion": "strike",
-  "rarity": "common",
+  "rarity": "uncommon",
   "target": "enemy"
  },
  "li_myriad": {
@@ -134,15 +134,6 @@
   "rarity": "uncommon",
   "target": "all_enemies"
  },
- "li_tiangang": {
-  "name": "天罡戰氣",
-  "owner": "li_xiaoyao",
-  "element": null,
-  "type": "skill",
-  "motion": "guard",
-  "rarity": "uncommon",
-  "target": "self"
- },
  "li_swordqi": {
   "name": "劍氣縱橫",
   "owner": "li_xiaoyao",
@@ -152,14 +143,23 @@
   "rarity": "uncommon",
   "target": "enemy"
  },
- "li_flyrain": {
-  "name": "御劍伏魔",
+ "li_tiangang": {
+  "name": "天罡戰氣",
   "owner": "li_xiaoyao",
   "element": null,
-  "type": "attack",
-  "motion": "strike",
+  "type": "power",
+  "motion": "guard",
   "rarity": "uncommon",
-  "target": "enemy"
+  "target": "none"
+ },
+ "li_moonstep": {
+  "name": "醉仙望月步",
+  "owner": "li_xiaoyao",
+  "element": null,
+  "type": "power",
+  "motion": "guard",
+  "rarity": "uncommon",
+  "target": "none"
  },
  "li_swap": {
   "name": "偷天換日",
@@ -167,6 +167,15 @@
   "element": null,
   "type": "skill",
   "motion": "strike",
+  "rarity": "uncommon",
+  "target": "enemy"
+ },
+ "li_gourd": {
+  "name": "靈葫咒",
+  "owner": "li_xiaoyao",
+  "element": null,
+  "type": "spell",
+  "motion": "cast",
   "rarity": "uncommon",
   "target": "enemy"
  },
@@ -188,6 +197,15 @@
   "rarity": "uncommon",
   "target": "self"
  },
+ "li_escape": {
+  "name": "金蟬脫殼",
+  "owner": "li_xiaoyao",
+  "element": null,
+  "type": "skill",
+  "motion": "guard",
+  "rarity": "uncommon",
+  "target": "self"
+ },
  "li_heavensword": {
   "name": "天劍",
   "owner": "li_xiaoyao",
@@ -195,7 +213,7 @@
   "type": "attack",
   "motion": "strike",
   "rarity": "rare",
-  "target": "enemy"
+  "target": "all_enemies"
  },
  "li_swordgod": {
   "name": "劍神",
@@ -303,7 +321,7 @@
   "type": "spell",
   "motion": "cast",
   "rarity": "common",
-  "target": "enemy"
+  "target": "all_enemies"
  },
  "ling_darkice": {
   "name": "玄冰咒",
@@ -312,21 +330,30 @@
   "type": "spell",
   "motion": "cast",
   "rarity": "common",
-  "target": "enemy"
+  "target": "all_enemies"
  },
  "ling_burn": {
-  "name": "炎殺咒",
+  "name": "三昧真火",
   "owner": "zhao_linger",
   "element": "fire",
   "type": "spell",
   "motion": "cast",
   "rarity": "common",
-  "target": "enemy"
+  "target": "all_enemies"
  },
  "ling_rock": {
   "name": "飛岩術",
   "owner": "zhao_linger",
   "element": "earth",
+  "type": "spell",
+  "motion": "cast",
+  "rarity": "common",
+  "target": "all_enemies"
+ },
+ "ling_dream": {
+  "name": "回夢",
+  "owner": "zhao_linger",
+  "element": null,
   "type": "spell",
   "motion": "cast",
   "rarity": "common",
@@ -377,23 +404,41 @@
   "rarity": "uncommon",
   "target": "all_enemies"
  },
- "ling_earthfire": {
-  "name": "地烈火",
-  "owner": "zhao_linger",
-  "element": "fire",
-  "type": "spell",
-  "motion": "cast",
-  "rarity": "uncommon",
-  "target": "all_enemies"
- },
- "ling_mountain": {
-  "name": "泰山壓頂",
+ "ling_quake": {
+  "name": "地裂天崩",
   "owner": "zhao_linger",
   "element": "earth",
   "type": "spell",
   "motion": "cast",
   "rarity": "uncommon",
-  "target": "enemy"
+  "target": "all_enemies"
+ },
+ "ling_wuling": {
+  "name": "女媧五靈訣",
+  "owner": "zhao_linger",
+  "element": null,
+  "type": "power",
+  "motion": "guard",
+  "rarity": "uncommon",
+  "target": "none"
+ },
+ "ling_prayer": {
+  "name": "五氣朝元",
+  "owner": "zhao_linger",
+  "element": null,
+  "type": "skill",
+  "motion": "cast",
+  "rarity": "uncommon",
+  "target": "party"
+ },
+ "ling_vajra": {
+  "name": "金剛咒",
+  "owner": "zhao_linger",
+  "element": null,
+  "type": "power",
+  "motion": "guard",
+  "rarity": "uncommon",
+  "target": "none"
  },
  "ling_revive": {
   "name": "還魂咒",
@@ -404,23 +449,41 @@
   "rarity": "uncommon",
   "target": "ally"
  },
- "ling_prayer": {
-  "name": "女媧祈願",
+ "ling_earthfire": {
+  "name": "煉獄真火",
   "owner": "zhao_linger",
-  "element": null,
-  "type": "skill",
+  "element": "fire",
+  "type": "spell",
   "motion": "cast",
   "rarity": "uncommon",
-  "target": "party"
+  "target": "all_enemies"
  },
  "ling_dreamsnake": {
   "name": "夢蛇",
   "owner": "zhao_linger",
   "element": null,
-  "type": "skill",
+  "type": "power",
   "motion": "cast",
   "rarity": "rare",
-  "target": "self"
+  "target": "none"
+ },
+ "ling_madthunder": {
+  "name": "狂雷",
+  "owner": "zhao_linger",
+  "element": "thunder",
+  "type": "spell",
+  "motion": "cast",
+  "rarity": "rare",
+  "target": "all_enemies"
+ },
+ "ling_mountain": {
+  "name": "泰山壓頂",
+  "owner": "zhao_linger",
+  "element": "earth",
+  "type": "spell",
+  "motion": "cast",
+  "rarity": "rare",
+  "target": "all_enemies"
  },
  "ling_thundergod": {
   "name": "雷神",
@@ -447,7 +510,7 @@
   "type": "spell",
   "motion": "cast",
   "rarity": "rare",
-  "target": "enemy"
+  "target": "all_enemies"
  },
  "ling_combo": {
   "name": "爆炸",
@@ -477,13 +540,40 @@
   "target": "self"
  },
  "yue_return": {
-  "name": "回馬鞭",
+  "name": "氣劍指",
+  "owner": "lin_yueru",
+  "element": null,
+  "type": "attack",
+  "motion": "strike",
+  "rarity": "starter",
+  "target": "all_enemies"
+ },
+ "yue_parry": {
+  "name": "一陽指",
+  "owner": "lin_yueru",
+  "element": null,
+  "type": "attack",
+  "motion": "strike",
+  "rarity": "common",
+  "target": "enemy"
+ },
+ "yue_breath": {
+  "name": "凝神歸元",
   "owner": "lin_yueru",
   "element": null,
   "type": "skill",
   "motion": "guard",
-  "rarity": "starter",
+  "rarity": "common",
   "target": "self"
+ },
+ "yue_arena": {
+  "name": "銅錢鏢",
+  "owner": "lin_yueru",
+  "element": null,
+  "type": "attack",
+  "motion": "strike",
+  "rarity": "common",
+  "target": "enemy"
  },
  "yue_double": {
   "name": "雙鞭連擊",
@@ -512,15 +602,6 @@
   "rarity": "common",
   "target": "enemy"
  },
- "yue_parry": {
-  "name": "以守為攻",
-  "owner": "lin_yueru",
-  "element": null,
-  "type": "skill",
-  "motion": "guard",
-  "rarity": "common",
-  "target": "self"
- },
  "yue_temper": {
   "name": "大小姐脾氣",
   "owner": "lin_yueru",
@@ -531,46 +612,55 @@
   "target": "self"
  },
  "yue_thrust": {
-  "name": "林家劍法",
+  "name": "七訣劍氣",
   "owner": "lin_yueru",
   "element": null,
   "type": "attack",
   "motion": "strike",
-  "rarity": "common",
-  "target": "enemy"
+  "rarity": "uncommon",
+  "target": "all_enemies"
  },
- "yue_breath": {
-  "name": "調息",
+ "yue_jianzhi": {
+  "name": "劍指雙絕",
   "owner": "lin_yueru",
   "element": null,
-  "type": "skill",
+  "type": "power",
   "motion": "guard",
-  "rarity": "common",
-  "target": "self"
+  "rarity": "uncommon",
+  "target": "none"
  },
  "yue_ninewhip": {
-  "name": "九截鞭",
+  "name": "九節鞭",
   "owner": "lin_yueru",
   "element": null,
   "type": "attack",
   "motion": "strike",
   "rarity": "uncommon",
   "target": "enemy"
+ },
+ "yue_stormwhip": {
+  "name": "鞭影如潮",
+  "owner": "lin_yueru",
+  "element": null,
+  "type": "attack",
+  "motion": "strike",
+  "rarity": "uncommon",
+  "target": "all_enemies"
+ },
+ "yue_spender": {
+  "name": "揮金如土",
+  "owner": "lin_yueru",
+  "element": null,
+  "type": "power",
+  "motion": "guard",
+  "rarity": "uncommon",
+  "target": "none"
  },
  "yue_yuenu": {
   "name": "越女劍",
   "owner": "lin_yueru",
   "element": "wind",
   "type": "attack",
-  "motion": "strike",
-  "rarity": "uncommon",
-  "target": "enemy"
- },
- "yue_arena": {
-  "name": "擂台",
-  "owner": "lin_yueru",
-  "element": null,
-  "type": "skill",
   "motion": "strike",
   "rarity": "uncommon",
   "target": "enemy"
@@ -593,13 +683,31 @@
   "rarity": "uncommon",
   "target": "party"
  },
- "yue_stormwhip": {
-  "name": "鞭影如潮",
+ "yue_zhanlong": {
+  "name": "斬龍訣",
   "owner": "lin_yueru",
   "element": null,
   "type": "attack",
   "motion": "strike",
-  "rarity": "uncommon",
+  "rarity": "rare",
+  "target": "all_enemies"
+ },
+ "yue_vow": {
+  "name": "元靈歸心術",
+  "owner": "lin_yueru",
+  "element": null,
+  "type": "skill",
+  "motion": "guard",
+  "rarity": "rare",
+  "target": "ally"
+ },
+ "yue_qiankun": {
+  "name": "乾坤一擲",
+  "owner": "lin_yueru",
+  "element": null,
+  "type": "attack",
+  "motion": "strike",
+  "rarity": "rare",
   "target": "all_enemies"
  },
  "yue_goldsnake": {
@@ -619,15 +727,6 @@
   "motion": "strike",
   "rarity": "rare",
   "target": "enemy"
- },
- "yue_vow": {
-  "name": "此生不渝",
-  "owner": "lin_yueru",
-  "element": null,
-  "type": "skill",
-  "motion": "guard",
-  "rarity": "rare",
-  "target": "party"
  },
  "yue_combo": {
   "name": "弦月斬",
@@ -675,7 +774,7 @@
   "target": "none"
  },
  "anu_medicine": {
-  "name": "巫醫",
+  "name": "靈血咒",
   "owner": "anu",
   "element": null,
   "type": "skill",
@@ -684,7 +783,25 @@
   "target": "ally"
  },
  "anu_poisonblade": {
-  "name": "淬毒刀",
+  "name": "三屍蠱",
+  "owner": "anu",
+  "element": null,
+  "type": "attack",
+  "motion": "strike",
+  "rarity": "common",
+  "target": "enemy"
+ },
+ "anu_swarm": {
+  "name": "御蜂術",
+  "owner": "anu",
+  "element": null,
+  "type": "spell",
+  "motion": "cast",
+  "rarity": "common",
+  "target": "all_enemies"
+ },
+ "anu_silver": {
+  "name": "銀蠶絲",
   "owner": "anu",
   "element": null,
   "type": "attack",
@@ -693,7 +810,7 @@
   "target": "enemy"
  },
  "anu_exorcise": {
-  "name": "驅鬼符",
+  "name": "炎殺咒",
   "owner": "anu",
   "element": "fire",
   "type": "spell",
@@ -710,15 +827,6 @@
   "rarity": "common",
   "target": "enemy"
  },
- "anu_swarm": {
-  "name": "萬蟲噬",
-  "owner": "anu",
-  "element": null,
-  "type": "spell",
-  "motion": "cast",
-  "rarity": "common",
-  "target": "all_enemies"
- },
  "anu_dance": {
   "name": "苗疆祭舞",
   "owner": "anu",
@@ -727,15 +835,6 @@
   "motion": "cast",
   "rarity": "common",
   "target": "party"
- },
- "anu_silver": {
-  "name": "銀蠶絲",
-  "owner": "anu",
-  "element": null,
-  "type": "attack",
-  "motion": "strike",
-  "rarity": "common",
-  "target": "enemy"
  },
  "anu_goldsilk": {
   "name": "金蠶蠱",
@@ -755,10 +854,37 @@
   "rarity": "uncommon",
   "target": "enemy"
  },
- "anu_xuanming": {
-  "name": "玄冥寶刀",
+ "anu_ants": {
+  "name": "萬蟻蝕象",
   "owner": "anu",
-  "element": "water",
+  "element": null,
+  "type": "spell",
+  "motion": "cast",
+  "rarity": "uncommon",
+  "target": "enemy"
+ },
+ "anu_bomb": {
+  "name": "爆炸蠱",
+  "owner": "anu",
+  "element": "fire",
+  "type": "spell",
+  "motion": "cast",
+  "rarity": "uncommon",
+  "target": "enemy"
+ },
+ "anu_gumother": {
+  "name": "萬蠱歸宗",
+  "owner": "anu",
+  "element": null,
+  "type": "power",
+  "motion": "guard",
+  "rarity": "uncommon",
+  "target": "none"
+ },
+ "anu_xuanming": {
+  "name": "鬼牙刀",
+  "owner": "anu",
+  "element": null,
   "type": "attack",
   "motion": "strike",
   "rarity": "uncommon",
@@ -771,10 +897,28 @@
   "type": "spell",
   "motion": "cast",
   "rarity": "uncommon",
-  "target": "all_enemies"
+  "target": "enemy"
+ },
+ "anu_souldrain": {
+  "name": "奪魂",
+  "owner": "anu",
+  "element": null,
+  "type": "spell",
+  "motion": "cast",
+  "rarity": "uncommon",
+  "target": "enemy"
+ },
+ "anu_soulhook": {
+  "name": "勾魂攝魄",
+  "owner": "anu",
+  "element": null,
+  "type": "power",
+  "motion": "guard",
+  "rarity": "uncommon",
+  "target": "none"
  },
  "anu_soulcall": {
-  "name": "招魂",
+  "name": "贖魂",
   "owner": "anu",
   "element": null,
   "type": "skill",
@@ -791,15 +935,6 @@
   "rarity": "uncommon",
   "target": "enemy"
  },
- "anu_moonblade": {
-  "name": "巫月神刀",
-  "owner": "anu",
-  "element": null,
-  "type": "attack",
-  "motion": "strike",
-  "rarity": "rare",
-  "target": "enemy"
- },
  "anu_myriadgu": {
   "name": "萬蠱蝕天",
   "owner": "anu",
@@ -808,6 +943,15 @@
   "motion": "cast",
   "rarity": "rare",
   "target": "all_enemies"
+ },
+ "anu_moonblade": {
+  "name": "巫月神刀",
+  "owner": "anu",
+  "element": null,
+  "type": "attack",
+  "motion": "strike",
+  "rarity": "rare",
+  "target": "enemy"
  },
  "anu_grandma": {
   "name": "聖姑真傳",
@@ -873,13 +1017,103 @@
   "target": "ally"
  },
  "wuhou_combo": {
-  "name": "爆炸蠱",
+  "name": "女媧之怒",
   "owner": "wuhou",
   "element": null,
   "type": "combo",
   "motion": "cast",
   "rarity": "special",
   "target": "all_enemies"
+ },
+ "cl_qiliao": {
+  "name": "氣療術",
+  "owner": null,
+  "element": null,
+  "type": "skill",
+  "motion": "cast",
+  "rarity": "common",
+  "target": "ally"
+ },
+ "cl_jingyi": {
+  "name": "淨衣咒",
+  "owner": null,
+  "element": null,
+  "type": "skill",
+  "motion": "cast",
+  "rarity": "common",
+  "target": "party"
+ },
+ "cl_scroll": {
+  "name": "蜀山劍譜",
+  "owner": null,
+  "element": null,
+  "type": "skill",
+  "motion": "cast",
+  "rarity": "common",
+  "target": "none"
+ },
+ "cl_zhenyuan": {
+  "name": "真元護體",
+  "owner": null,
+  "element": null,
+  "type": "power",
+  "motion": "guard",
+  "rarity": "uncommon",
+  "target": "none"
+ },
+ "cl_stun": {
+  "name": "定身符",
+  "owner": null,
+  "element": null,
+  "type": "skill",
+  "motion": "cast",
+  "rarity": "uncommon",
+  "target": "enemy"
+ },
+ "cl_drunk_tip": {
+  "name": "酒劍仙的指點",
+  "owner": null,
+  "element": null,
+  "type": "skill",
+  "motion": "cast",
+  "rarity": "uncommon",
+  "target": "none"
+ },
+ "cl_yuanling": {
+  "name": "元靈歸心術",
+  "owner": null,
+  "element": null,
+  "type": "skill",
+  "motion": "cast",
+  "rarity": "rare",
+  "target": "ally"
+ },
+ "cl_purple_gourd": {
+  "name": "紫金葫蘆",
+  "owner": null,
+  "element": null,
+  "type": "power",
+  "motion": "guard",
+  "rarity": "rare",
+  "target": "none"
+ },
+ "st_silk": {
+  "name": "纏絲",
+  "owner": null,
+  "element": null,
+  "type": "skill",
+  "motion": "guard",
+  "rarity": "special",
+  "target": "none"
+ },
+ "st_corpse": {
+  "name": "屍毒",
+  "owner": null,
+  "element": null,
+  "type": "skill",
+  "motion": "guard",
+  "rarity": "special",
+  "target": "none"
  },
  "item_herb": {
   "name": "止血草",

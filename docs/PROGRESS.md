@@ -141,3 +141,17 @@ CHARACTER-004–006 四人製作與本地接入完成 4/4（100%），主角 STY
 ## Codex — REPO-001（2026-10-06）
 
 使用者明確要求新版覆蓋 SwordCard、同一遊戲、不要另開 Git 且統一名稱。已保留 .git／遠端／.gitattributes 與本機附件；用新版 source snapshot 取代 Godot tracked files。正式四名新 D 模型及本地已完成變更一併保存，來源工作樹原封不動，舊版本完整 Git bundle 已驗證。遷移／改名／本地驗證完成 100%；npm ci／fonts／build 通過，119 passed / 1 skipped；本輪提交／推送至 origin/main。保留原 tools/comfyui 三支仍被新版使用的美術客戶端。
+
+## 2026-11-19 — POLISH-001／002 & EXPLORE-002（全卡圖補齊、戰鬥手感預覽與探索擴展）
+
+1. **POLISH-001（全 137 張卡圖補齊與寫實臉合成，100%）**：
+   - 更新 `tools/art/prompts/cards_meta.json`（111 → 137 張）與 `tools/art/jobs/cards.json`。
+   - 補齊 16 張新主角流派卡的場景底圖，並以主角四人（李逍遙、趙靈兒、林月如、阿奴）的寫實 CG 戰鬥姿勢去背圖執行 `cards_compose.py compose`，完成全部 107/107 張主角卡圖合成並發布至 `public/assets/cards/`。
+   - 生成並發布 10 張新增無主牌與狀態牌（`cl_qiliao`、`cl_jingyi`、`cl_scroll`、`cl_zhenyuan`、`cl_stun`、`cl_drunk_tip`、`cl_yuanling`、`cl_purple_gourd`、`st_silk`、`st_corpse`）的 3A 電影感 CG 卡圖；同時修復 `THOUGHT_CARD`（心念牌）在 `src/core/cards.ts` 缺少 `art: "/assets/cards/thought.jpg"` 的問題。
+   - 於 `tests/content/content.test.ts` 新增全卡牌實際圖檔存在性驗證（137/137 張 0 缺失）。
+2. **POLISH-002（出牌手感與戰鬥預覽強化，100%）**：
+   - `Hand.tsx`／`targets.ts`：使用 `document.elementsFromPoint` 穿透拖曳手牌自身遮擋，並加入 44px 容錯半徑的最近合法目標幾何吸附（`snapToTarget`）。
+   - `BattleScreen.tsx`／`targets.ts`：選牌或拖曳瞄準時，在目標敵人與隊友血條上方即時顯示結果預覽標籤（`預計 -N`、`可擊殺 (-N)`、`+N 命`、`復甦 +N`、`+N 護`）；嘗試打出無法使用的牌時顯示即時原因提示（`.bt-reject-toast`）；手上尚有可出牌時在「結束回合」按鈕顯示柔和提醒（`尚有可出牌`）；支援桌機 `1`–`9` 選牌／快出與 `Enter` 確認唯一目標出牌。
+3. **EXPLORE-002（第一～三章場景探索擴展，100%）**：
+   - 新增第一章「蘇州城・長街」（`x_suzhou`：算命攤、糖葫蘆擔子、擂台紅榜、擠往比武擂台）、第二章「白河村」（`x_baihe`：村長家門前求六神丹、煎藥砂鍋、白河木橋、進屋救治靈兒）、第三章「玉佛寺・山門」（`x_yufo`：大殿白玉佛、積灰香爐、廊下掃地僧、拜見智修大師）三個互動探索節點與完整支線劇本。
+   - 重新執行 `npm run fonts` 裁切離線字型（2041 字，1.85 MB），`npm run typecheck`、`npm test`（157 passed, 0 failed，含普通與最差牌組自動通關）及 `npm run build` 均通過。

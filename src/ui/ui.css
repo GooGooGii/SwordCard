@@ -840,3 +840,40 @@ img.story-portrait.left { scale: -1 1; }
 .inn-potion.r-rare { border-color: #e0b84a; }
 .inn-potion:disabled { opacity: 0.45; cursor: default; }
 .cf-arch { margin-left: 0.35em; padding: 0 0.3em; border-radius: 3px; background: rgba(120, 70, 20, 0.18); color: #7a4a14; font-size: 0.9em; white-space: nowrap; }
+
+/* ── 出牌手感與目標結果預覽（POLISH-002 / FEEL-003~004） ── */
+.bt-outcome-row { display: flex; gap: 0.25em; justify-content: center; margin-top: 0.12em; }
+.bt-outcome-pill {
+  font-family: var(--brush);
+  font-size: 0.78em;
+  padding: 0.05em 0.45em;
+  border-radius: 4px;
+  color: #fff3d6;
+  white-space: nowrap;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.55);
+}
+.bt-outcome-pill.dmg { background: rgba(178, 58, 42, 0.92); border: 1px solid #ff9a7a; }
+.bt-outcome-pill.kill { background: linear-gradient(135deg, #c93b2b, #8a180d); border: 1px solid #ffd27a; color: #ffe8a3; font-weight: bold; animation: pulse 1s ease-in-out infinite; }
+.bt-outcome-pill.heal { background: rgba(45, 122, 68, 0.92); border: 1px solid #8fe69a; }
+.bt-outcome-pill.block { background: rgba(47, 91, 134, 0.92); border: 1px solid #9cc8f0; }
+
+.bt-reject-toast {
+  position: absolute;
+  left: 50%;
+  bottom: calc(13.2em + var(--safe-b));
+  transform: translateX(-50%);
+  padding: 0.35em 1.1em;
+  font-family: var(--brush);
+  font-size: 1.05em;
+  color: #ffe2b8;
+  background: rgba(92, 24, 18, 0.92);
+  border: 1px solid #e09a6c;
+  border-radius: 6px;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.6);
+  pointer-events: none;
+  z-index: 65;
+  animation: portrait-in 0.2s ease-out both;
+}
+
+.bt-end { display: flex; flex-direction: column; align-items: center; line-height: 1.15; }
+.bt-end-hint { font-size: 0.68em; color: #ffe29a; opacity: 0.9; margin-top: 0.1em; }

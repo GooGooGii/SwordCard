@@ -25,5 +25,6 @@ export const THOUGHT_CARD: CardDef = {
   effects: [{ kind: "draw", amount: 1 }],
   exhaust: true,
   motion: "cast",
+  art: "/assets/cards/thought.jpg",
   canon: "本作原創：同伴昏迷時的念想",
 };
