@@ -7,7 +7,7 @@ import { drone, drum, flute, gong, makeReverb, noise, pluck, type Bus } from "./
  * - 分頁切到背景時暫停，回來再繼續
  * - 畫面只呼叫 playMusic／playSfx／setVolumes
  */
-export type SfxId = "click" | "card" | "hit" | "block" | "heal" | "strong" | "weak" | "break" | "combo" | "downed" | "victory" | "defeat" | "coin";
+export type SfxId = "click" | "card" | "hit" | "block" | "heal" | "strong" | "weak" | "break" | "combo" | "downed" | "victory" | "defeat" | "coin" | "trial-slash" | "trial-impact" | "trial-heavy" | "trial-parry" | "trial-cast" | "trial-potion" | "trial-counter";
 
 let ctx: AudioContext | null = null;
 let musicGain: GainNode | null = null;
@@ -47,7 +47,7 @@ function ensureContext(): AudioContext | null {
   document.addEventListener("visibilitychange", () => {
     if (!ctx) return;
     if (document.hidden) void ctx.suspend();
-    else void ctx.resume();
+    else void ctx.resume().catch(()=>{});
   });
   return ctx;
 }
@@ -56,10 +56,10 @@ function ensureContext(): AudioContext | null {
 function unlock() {
   const c = ensureContext();
   if (!c) return;
-  void c.resume();
+  if(c.state!=="running")void c.resume().catch(()=>{});
   if (wanted && current?.id !== wanted) startTrack(wanted);
-  window.removeEventListener("pointerdown", unlock);
-  window.removeEventListener("keydown", unlock);
+  // Keep the gesture listener to resume suspended mobile WebViews after backgrounding.
+
 }
 if (typeof window !== "undefined") {
   window.addEventListener("pointerdown", unlock);
@@ -73,6 +73,7 @@ export function setVolumes(music: number, sfx: number): void {
     sfxGain.gain.setTargetAtTime(sfx * 0.7, ctx.currentTime, 0.05);
   }
 }
+export function getVolumes(): Readonly<{music:number;sfx:number}> { return {...volumes}; }
 
 const cache = new Map<string, NoteEvent[]>();
 
@@ -113,11 +114,15 @@ function startTrack(id: string) {
 
 /** 往前排程 0.25 秒內的音符 */
 function schedule() {
-  if (!ctx || !current) return;
+  if (!ctx || !current || ctx.state !== "running") return;
   const def = TRACKS[current.id]!;
   const bus: Bus = { ctx, out: current.gain, reverb };
   const loopSteps = BARS * STEPS_PER_BAR;
+  // Skip stale notes after a throttled background tab instead of firing a burst at resume.
+  const firstLiveStep = Math.max(0, Math.ceil((ctx.currentTime - 0.06 - current.startTime) / current.stepSeconds));
+  current.nextStep = Math.max(current.nextStep, firstLiveStep);
   const horizon = ctx.currentTime + 0.25;
+  if(volumes.music===0){current.nextStep=Math.max(current.nextStep,Math.ceil((horizon-current.startTime)/current.stepSeconds));return;}
   while (current.startTime + current.nextStep * current.stepSeconds < horizon) {
     const abs = current.nextStep;
     const step = abs % loopSteps;
@@ -159,7 +164,9 @@ export function playMusic(id: string | null): void {
       old.gain.gain.setTargetAtTime(0, ctx.currentTime, 0.4);
       old.stopDrone?.(ctx.currentTime);
       current = null;
+      window.setTimeout(() => old.gain.disconnect(), 650);
     }
+    if (timer !== null) { window.clearInterval(timer); timer = null; }
     return;
   }
   if (current?.id === id) return;
@@ -176,6 +183,39 @@ export function playSfx(id: SfxId): void {
   const bus: Bus = { ctx, out: sfxGain, reverb: null };
   const t = ctx.currentTime + 0.01;
   switch (id) {
+    // Trial-only foley: short percussive transients and swept noise, no sustained synthetic "beep".
+    case "trial-slash":
+      noise(bus,t,0.17,0.31,900,4100);
+      noise(bus,t+0.075,0.065,0.14,4800,1900);
+      break;
+    case "trial-impact":
+      drum(bus,t,"tom",0.51);
+      noise(bus,t,0.09,0.37,2500,650);
+      break;
+    case "trial-heavy":
+      drum(bus,t,"kick",0.75);
+      drum(bus,t+0.012,"tom",0.38);
+      noise(bus,t,0.15,0.42,2100,360);
+      break;
+    case "trial-parry":
+      noise(bus,t,0.085,0.33,4800,2200);
+      pluck(bus,t,93,0.29,0.18);
+      pluck(bus,t+0.018,99,0.18,0.13);
+      break;
+    case "trial-cast":
+      noise(bus,t,0.22,0.17,650,1800);
+      pluck(bus,t+0.015,69,0.28,0.35);
+      pluck(bus,t+0.07,76,0.23,0.25);
+      break;
+    case "trial-potion":
+      noise(bus,t,0.12,0.18,1100,400);
+      pluck(bus,t+0.025,81,0.24,0.23);
+      pluck(bus,t+0.09,86,0.22,0.32);
+      break;
+    case "trial-counter":
+      noise(bus,t,0.12,0.36,3900,900);
+      drum(bus,t+0.018,"tom",0.45);
+      break;
     case "click":
       pluck(bus, t, 84, 0.35, 0.25);
       break;

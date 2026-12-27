@@ -1,0 +1,67 @@
+/* Vertical proportion pass (docs/BATTLE_FRAME.md "垂直比例對照").
+   Measured targets from the original DOS-style reference (docs/REFERENCE_PROPORTIONS_AGY.md), as % of frame height:
+   top bar 0-7%, feet 64-69%, HP bar 67-73%, resting hand footprint 27-32%, energy orb 73-88%, end turn 73-85%.
+   Loaded last so equal-specificity rules here win. Landscape only: portrait / narrower-than-16:9 layouts are untouched.
+   Hit areas stay >= 44px: smaller visuals sit inside unchanged-size buttons. */
+@media (orientation:landscape) {
+  .trial .trial-battle { --title-h:clamp(26px,7dvh,44px); --stage-bottom:34.7%; --grow:1.18; }
+
+  /* Slim HUD with full touch targets below its top edge, rather than clipping the buttons. */
+  .trial .trial-battle > .trial-combat-head { height:var(--title-h); min-height:0; pointer-events:none; overflow:visible; }
+  .trial .trial-battle > .trial-combat-head > * { pointer-events:auto; }
+  .trial .trial-battle > .trial-combat-head nav,.trial .trial-battle > .trial-combat-head .trial-potion-belt { align-self:flex-start; }
+  .trial .trial-battle .trial-tool { align-content:start; padding-top:3px; }
+  .trial .trial-battle .trial-potion-slot { min-width:44px; align-items:start; padding-top:3px; }
+  .trial .trial-battle .trial-combat-values { font-size:clamp(.74rem,calc(var(--u)*1.55),1.1rem); }
+  .trial .trial-battle .trial-tool span { font-size:1rem; }
+  .trial .trial-battle .trial-tool small { margin-top:1px; font-size:.62rem; }
+
+  /* Relics: small art top-aligned inside the unchanged 44px button, tucked under the slim band. */
+  .trial .trial-battle .trial-relic-art-bar { top:calc(var(--title-h) - 2px); }
+  .trial .trial-battle .trial-relic-art-bar .trial-owned-relic { place-items:start center; padding-top:3px; background:transparent; border-color:transparent; box-shadow:none; }
+  .trial .trial-battle .trial-relic-art-bar .trial-owned-relic .trial-relic-art { width:26px; height:26px; }
+  .trial .trial-battle .trial-relic-art-bar .trial-owned-relic[aria-expanded="true"],
+  .trial .trial-battle .trial-relic-art-bar .trial-owned-relic:focus-visible { background:#202a23c4; border-color:#9c855780; }
+
+  /* Stance: out of the top centre, small badge stacked under the relic strip on the hero's side. */
+  .trial .trial-battle .trial-stance-badge { left:max(10px,var(--safe-l)); top:calc(var(--title-h) + 32px); min-width:0; padding:3px 6px; gap:2px; transform:none; pointer-events:none; }
+  .trial .trial-battle .trial-stance-seal { width:20px; height:20px; font-size:13px; }
+  .trial .trial-battle .trial-stance-main strong { font-size:12px; }
+  .trial .trial-battle .trial-stance-main small { font-size:10.5px; }
+  .trial .trial-battle .trial-insight i { height:4px; width:7px; }
+
+  /* Mobile card rules stay visible. Raise combat feet/HP slightly above the full hand for a clean layer. */
+  .trial .trial-battle .trial-stage[data-foes] { inset:calc(var(--title-h) + 1px) 6% var(--stage-bottom) 5%; }
+  .trial .trial-battle .trial-stage[data-foes="1"] .trial-hero { width:33%; }
+  .trial .trial-battle .trial-stage[data-foes='1'] .trial-foe { margin-right:2%; }
+  /* Multiple enemy bars cannot sit underneath the hand. Keep the whole row above the fan. */
+  .trial .trial-battle .trial-stage[data-foes='2'],.trial .trial-battle .trial-stage[data-foes='3'] { bottom:36.7%; }
+  .trial .trial-battle .trial-unitbar { min-height:0; width:min(100%,112px); gap:0; padding:0 4px; }
+  .trial .trial-battle .trial-health { height:10px; border-width:1px; }
+  .trial .trial-battle .trial-health b { font-size:10.5px; }
+  .trial .trial-battle .trial-hero::before,.trial .trial-battle .trial-foe::before { bottom:7px; width:68%; height:14px; background:radial-gradient(ellipse,#050907db 0,#0a110b87 44%,transparent 72%); }
+  .trial .trial-battle .trial-unitbar { margin-top:2px; }
+  /* Name/status rows always float above the bar, never push the feet up. */
+  .trial .trial-battle .trial-hero .trial-unit-meta,.trial .trial-battle .trial-foe .trial-unit-meta { position:absolute; bottom:calc(100% + 2px); left:0; width:100%; }
+  .trial .trial-battle .trial-foe .trial-unit-meta .trial-unit-name,.trial .trial-battle .trial-hero .trial-unit-meta .trial-unit-name { position:static; transform:none; white-space:nowrap; padding:1px 5px; border-radius:3px; background:#182019cc; font-size:11px; line-height:1.15; }
+  /* Bigger presence: grow upward from the feet so the standing line does not move. Box layout is unchanged. */
+  .trial .trial-battle .trial-actor { scale:var(--grow); transform-origin:50% 100%; }
+  .trial .trial-battle .trial-stage[data-foes="3"] .trial-actor { scale:1.08; }
+  .trial .trial-battle .trial-foe .trial-intent { position:relative; z-index:3; margin-bottom:calc(var(--grow)*20px - 4px); padding:2px 5px; border:1px solid #8975519c; border-radius:4px; background:#19221df0; text-shadow:0 1px 2px #000; }
+  .trial .trial-battle .trial-potion-slot.empty { opacity:.9; color:#b7a17a; }
+  .trial .trial-battle .trial-potion-slot.empty::after { border-color:#a58f68; }
+  .trial .trial-battle .trial-hand .trial-rule-line { line-height:1.22; }
+  .trial .trial-battle .trial-hint[data-action=true] { bottom:33%; }
+
+  /* Preserve the commissioned 0.70 portrait card ratio and all rules; slight fan arc leaves every lower edge visible. */
+  .trial .trial-battle .trial-hand { left:24%; width:52%; height:38%; }
+  /* Five cards need space for names/rules; dense hands scroll without invading the energy or end-turn zone. */
+  .trial .trial-battle .trial-hand:is([data-count='5'],[data-dense=true]) { left:19%; width:62%; }
+  .trial .trial-battle .trial-hand .trial-fan-slot { bottom:7px; transform:translateY(calc(var(--arc-y)*.35)) rotate(calc(var(--arc-angle)*.5)); }
+  .trial .trial-battle .trial-hand .trial-fan-slot[data-picked=true] { transform:translateY(-5px) rotate(0deg); }
+  .trial .trial-battle .trial-hand .trial-card { height:auto; aspect-ratio:.70; }
+
+  /* Energy orb 73-87% H, end turn 73-85% H; both >= 44px. */
+  .trial .trial-battle .trial-qi { bottom:14.5%; }
+  .trial .trial-battle .trial-end { bottom:16%; min-height:44px; min-width:44px; }
+}

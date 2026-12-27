@@ -1,0 +1,247 @@
+.trial-forge {
+  box-sizing: border-box;
+  display: grid;
+  grid-template-columns: minmax(110px, 1fr) minmax(215px, 1fr);
+  gap: 10px;
+  width: 100%;
+  max-width: 667px;
+  height: min(235px, calc(100dvh - 115px));
+  max-height: 330px;
+  margin: 0 auto;
+  padding: 8px 10px 10px;
+  background-color: #f6f2e9;
+  color: #1c1917;
+  border-top: 2px solid #1c1917;
+  overflow: hidden;
+  font-family: "Noto Serif TC", "Songti TC", "PMingLiU", serif;
+}
+
+.trial-forge *,
+.trial-forge *::before,
+.trial-forge *::after {
+  box-sizing: border-box;
+}
+
+.trial-forge-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(112px, 1fr));
+  align-content: start;
+  gap: 8px;
+  min-width: 0;
+  min-height: 0;
+  height: 100%;
+  padding: 6px 8px 8px 6px;
+  overflow-y: auto;
+  overflow-x: hidden;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+  background-color: #fbf9f4;
+  border: 1.5px solid #1c1917;
+  box-shadow: inset 0 0 0 2px #ece5d8;
+  scrollbar-width: thin;
+  scrollbar-color: #1c1917 #ece5d8;
+}
+
+.trial-forge-list::-webkit-scrollbar {
+  width: 6px;
+}
+
+.trial-forge-list::-webkit-scrollbar-track {
+  background-color: #ece5d8;
+}
+
+.trial-forge-list::-webkit-scrollbar-thumb {
+  background-color: #1c1917;
+}
+
+.trial-forge-list > button {
+  appearance: none;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: stretch;
+  width: 100%;
+  min-height: 50px;
+  padding: 6px 7px;
+  margin: 0;
+  text-align: left;
+  font: inherit;
+  font-size: 12px;
+  line-height: 1.3;
+  color: #1c1917;
+  background-color: #fffdf9;
+  border: 1.5px solid #1c1917;
+  box-shadow: 2px 2px 0 #1c1917;
+  cursor: pointer;
+  transition: transform 80ms ease, box-shadow 80ms ease, border-color 80ms ease;
+}
+
+.trial-forge-list > button:hover {
+  background-color: #f4efe4;
+}
+
+.trial-forge-list > button:active {
+  transform: translate(1px, 1px);
+  box-shadow: 1px 1px 0 #1c1917;
+}
+
+.trial-forge-list > button[aria-pressed="true"],
+.trial-forge-list > button[aria-selected="true"],
+.trial-forge-list > button.is-selected {
+  background-color: #fffaf5;
+  border: 2px solid #9f2f21;
+  outline: 1px solid #1c1917;
+  outline-offset: -4px;
+  box-shadow: 3px 3px 0 #1c1917;
+  font-weight: 700;
+}
+
+.trial-forge-list > button:disabled {
+  opacity: 0.48;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+.trial-forge-preview {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-rows: minmax(0, 1fr) auto;
+  gap: 8px;
+  min-width: 0;
+  min-height: 0;
+  height: 100%;
+  padding: 8px;
+  background-color: #fbf9f4;
+  border: 1.5px solid #1c1917;
+  box-shadow: 2px 2px 0 #1c1917;
+}
+
+.trial-forge-before,
+.trial-forge-after {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  gap: 4px;
+  min-width: 0;
+  min-height: 0;
+  padding: 8px 7px 7px;
+  overflow-y: auto;
+  font-size: 11.5px;
+  line-height: 1.35;
+  color: #1c1917;
+  background-color: #fffdf9;
+  overflow-wrap: anywhere;
+}
+
+.trial-forge-before {
+  border: 1.5px dashed #57534e;
+  background-color: #f5f1e8;
+}
+
+.trial-forge-after {
+  border: 2px solid #1c1917;
+  box-shadow: inset 0 0 0 1px #9f2f21, 2px 2px 0 #1c1917;
+  background-color: #fffdf9;
+}
+
+.trial-forge-after strong,
+.trial-forge-after em,
+.trial-forge-after [data-upgraded] {
+  color: #9f2f21;
+  font-style: normal;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  text-decoration-thickness: 1.5px;
+}
+
+.trial-forge-actions {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: 1fr 1.35fr;
+  gap: 8px;
+  flex-shrink: 0;
+  padding-top: 6px;
+  border-top: 1px solid #d6cec0;
+  background-color: #fbf9f4;
+}
+
+.trial-forge-actions button {
+  appearance: none;
+  min-height: 44px;
+  padding: 6px 8px;
+  margin: 0;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  line-height: 1.2;
+  border: 1.5px solid #1c1917;
+  box-shadow: 2px 2px 0 #1c1917;
+  cursor: pointer;
+  transition: transform 80ms ease, box-shadow 80ms ease;
+}
+
+.trial-forge-actions button:first-child {
+  color: #1c1917;
+  background-color: #f2ede2;
+}
+
+.trial-forge-actions button:last-child {
+  color: #fffdf9;
+  background-color: #9f2f21;
+  border-color: #1c1917;
+}
+
+.trial-forge-actions button:active:not(:disabled) {
+  transform: translate(1px, 1px);
+  box-shadow: 1px 1px 0 #1c1917;
+}
+
+.trial-forge-actions button:disabled {
+  color: #78716c;
+  background-color: #e7e1d5;
+  border-color: #a8a29e;
+  box-shadow: none;
+  cursor: not-allowed;
+}
+
+.trial-forge-list > button:focus-visible,
+.trial-forge-actions button:focus-visible,
+.trial-forge-before:focus-visible,
+.trial-forge-after:focus-visible {
+  outline: 2.5px solid #1c1917;
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .trial-forge-list > button,
+  .trial-forge-actions button {
+    transition: none;
+  }
+
+  .trial-forge-list > button:active,
+  .trial-forge-actions button:active:not(:disabled) {
+    transform: none;
+  }
+}
+
+/* 提示：休息與永久精修只能選一項。 */
+
+/* The before/after are the actual game cards, not two oversized text fields. */
+.trial-forge{background:#161c16ed;color:#eadcc0;border:1px solid #86734f;border-radius:7px;box-shadow:0 8px 22px #0006}
+.trial-forge-list,.trial-forge-preview{background:transparent;border:1px solid #82704d;box-shadow:none;border-radius:4px}
+.trial-forge-list>button{background:#dbc9a6;color:#312a22;border:1px solid #80694b;box-shadow:none;border-radius:3px}
+.trial-forge-list>button[aria-pressed="true"]{background:#f7e6c6;border:2px solid #b26843;outline:0;box-shadow:none}
+.trial-forge-before,.trial-forge-after{align-items:center;padding:0;gap:2px;background:transparent;color:#eadcc0;border:0;box-shadow:none;overflow:visible}
+.trial-forge-after strong{color:#f1bd83;text-decoration:none}
+.trial-forge-preview .trial-card.trial-card-v2{width:min(100%,99px);pointer-events:none;opacity:1;cursor:default}
+.trial-forge-actions{background:none;border-top:1px solid #82704d}
+.trial-forge-actions button{box-shadow:none;border-radius:4px}
+.trial-forge-actions button:first-child{background:#2b342f;color:#f4e6cd;border:1px solid #82704d}
+.trial-forge-actions button:last-child{background:#753b28;border:1px solid #a4603d}
+.trial-forge-actions button:disabled{background:#3f4037;color:#b7aa92;border-color:#6d6656}
+
+.trial-camp-choices{max-width:510px}.trial-camp-choices .trial-btn{text-align:left;min-height:78px;padding:10px 14px}.trial-camp-choices b,.trial-camp-choices small{display:flex;gap:6px;align-items:center}.trial-camp-choices small{margin-top:4px;color:#e6d8bb}.trial-camp-choices svg{width:19px;height:19px}
+@media(max-width:460px){.trial-forge{grid-template-columns:minmax(83px,1fr) minmax(182px,1.35fr);gap:4px;padding:4px}.trial-forge-list{grid-template-columns:1fr}.trial-forge-actions{gap:4px}.trial-forge-actions button{padding:3px}}

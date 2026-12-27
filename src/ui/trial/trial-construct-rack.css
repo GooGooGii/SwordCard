@@ -1,0 +1,15 @@
+.trial-construct-rack{position:absolute;left:50%;top:clamp(43px,12.5dvh,54px);transform:translateX(-50%);z-index:21;display:grid;justify-items:center;gap:2px;max-width:92%;color:#f0e5cb;pointer-events:none;}
+.trial-construct-caption{display:flex;gap:8px;font-weight:700;font-size:11px;line-height:1.2;padding:2px 6px;border-radius:4px;background:#17251ddd;color:#f0dfb6;white-space:nowrap;}
+.trial-construct-slots{display:flex;gap:3px;align-items:center;padding:1px;position:relative;}
+.trial-construct-slot{position:relative;width:44px;height:44px;min-width:44px;display:grid;place-items:center;padding:3px;box-sizing:border-box;border:1px solid #94794e;background:#18241ddc;border-radius:7px;pointer-events:auto;touch-action:manipulation;color:#dcca9d;}
+.trial-construct-slot img{width:34px;height:34px;object-fit:contain;filter:drop-shadow(0 2px 1px #07120c);}
+.trial-construct-slot[data-next=true]{border:2px solid #d5ad5f;box-shadow:0 0 0 1px #62492d;}
+.trial-construct-slot[aria-pressed=true]{outline:2px solid #f4d886;outline-offset:1px;}
+.trial-construct-slot.empty{border-style:dashed;pointer-events:none;background:#15211c83;color:#9b9979;font-size:21px;}
+.trial-construct-value{position:absolute;bottom:0;right:0;min-width:15px;padding:1px 3px;background:#101813e8;color:#fff2c8;font:700 11px/1 sans-serif;border-radius:3px;}
+.trial-construct-next{position:absolute;left:0;top:0;background:#c5a05e;color:#1d2018;border-radius:3px;font:bold 10px/1.2 sans-serif;padding:1px 3px;}
+.trial-construct-rack[data-preview=true] .trial-construct-slot[data-next=true]{box-shadow:0 0 0 2px #f6d58a;}
+.trial-construct-detail{position:absolute;top:100%;left:50%;transform:translateX(-50%);pointer-events:auto;width:190px;display:grid;gap:3px;padding:8px 44px 8px 9px;background:#192820fa;border:1px solid #c9ad70;border-radius:6px;box-shadow:0 4px 16px #000a;font-size:12px;line-height:1.35;color:#f3e3c4;}
+.trial-construct-detail strong{display:flex;align-items:center;gap:6px;font-size:14px;}.trial-construct-detail small{font-size:10px;font-weight:400;color:#c9ad70;white-space:nowrap;}
+.trial-construct-detail button{position:absolute;right:1px;top:1px;width:44px;height:44px;background:transparent;color:#e5d4a9;border:0;font-size:22px;}
+@media(prefers-reduced-motion:no-preference){.trial-construct-slot:not(.empty){animation:construct-enter 170ms ease-out;}@keyframes construct-enter{from{opacity:.3;transform:scale(.82)}to{opacity:1;transform:scale(1)}}}

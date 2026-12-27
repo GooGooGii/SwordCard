@@ -1,0 +1,98 @@
+[
+  {
+    "seed": 0,
+    "policy": "adaptive",
+    "hash": 3077572652,
+    "won": false,
+    "floor": 15,
+    "hp": 0
+  },
+  {
+    "seed": 1,
+    "policy": "adaptive",
+    "hash": 3641723440,
+    "won": true,
+    "floor": 33,
+    "hp": 40
+  },
+  {
+    "seed": 7,
+    "policy": "adaptive",
+    "hash": 3629152298,
+    "won": true,
+    "floor": 33,
+    "hp": 56
+  },
+  {
+    "seed": 0,
+    "policy": "flow",
+    "hash": 63419305,
+    "won": false,
+    "floor": 15,
+    "hp": 0
+  },
+  {
+    "seed": 1,
+    "policy": "flow",
+    "hash": 1841196702,
+    "won": true,
+    "floor": 33,
+    "hp": 62
+  },
+  {
+    "seed": 7,
+    "policy": "flow",
+    "hash": 4144334906,
+    "won": true,
+    "floor": 33,
+    "hp": 27
+  },
+  {
+    "seed": 0,
+    "policy": "wrath",
+    "hash": 3195938379,
+    "won": false,
+    "floor": 30,
+    "hp": 0
+  },
+  {
+    "seed": 1,
+    "policy": "wrath",
+    "hash": 3082634275,
+    "won": true,
+    "floor": 33,
+    "hp": 49
+  },
+  {
+    "seed": 7,
+    "policy": "wrath",
+    "hash": 488696047,
+    "won": true,
+    "floor": 33,
+    "hp": 17
+  },
+  {
+    "seed": 0,
+    "policy": "insight",
+    "hash": 1792354991,
+    "won": false,
+    "floor": 33,
+    "hp": 0
+  },
+  {
+    "seed": 1,
+    "policy": "insight",
+    "hash": 2948414594,
+    "won": true,
+    "floor": 33,
+    "hp": 45
+  },
+  {
+    "seed": 7,
+    "policy": "insight",
+    "hash": 3667244705,
+    "won": true,
+    "floor": 33,
+    "hp": 28
+  }
+]

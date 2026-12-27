@@ -1,0 +1,25 @@
+.trial-expedition-entry{gap:6px;align-content:center}
+.trial-expedition-entry .trial-option{min-height:70px;border-radius:5px;padding:8px 14px;align-content:center}
+.trial-expedition-entry .trial-option[aria-pressed=true]{border-color:#eac178;outline:1px solid #eac178;outline-offset:-3px}
+.trial-expedition-entry .trial-option small{margin-top:3px}
+.trial-tier-box{display:grid;justify-items:center;gap:4px;width:min(100%,470px)}
+.trial-tier-strip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;width:100%}
+.trial-tier-btn{min-height:44px;white-space:nowrap;border-radius:4px;font-size:clamp(14px,1.8vw,16px);padding:4px 6px;background:#202820}
+.trial-tier-btn[aria-pressed=true]{border-color:#e0b778;background:#55402c;color:#fff1d1}
+.trial-tier-btn:disabled{opacity:1;background:#181e19;color:#a9a18c;border:1px dashed #6f6855}
+.trial-tier-note{font-size:clamp(13px,1.55vw,15px);line-height:1.35;text-align:center;color:#e8dcc2;text-shadow:0 1px 3px #000}
+.trial-entry-foot{display:flex;align-items:center;gap:12px;justify-content:center}
+.trial-expedition-entry .trial-seed{min-height:44px;width:9em}
+.trial-start-btn{min-width:114px;min-height:44px}
+.trial-tier-tag{white-space:nowrap;color:#e8bd74;font-size:11px;letter-spacing:.04em}
+@media(max-height:420px) and (orientation:landscape){
+ .trial .trial-expedition-entry{gap:4px}
+ .trial .trial-expedition-entry h1{font-size:clamp(20px,3.3vw,27px)}
+ .trial .trial-expedition-entry .trial-option{min-height:60px;padding:4px 11px}
+ .trial .trial-expedition-entry .trial-option strong{font-size:16px;line-height:1.1}
+ .trial .trial-expedition-entry .trial-option small{font-size:13px;font-weight:500;line-height:1.2;margin-top:4px}
+ .trial .trial-expedition-entry .trial-sub{max-width:100%;font-size:12px;line-height:1.12}
+ .trial .trial-expedition-entry .trial-resume-slot{margin-block:0;padding-block:2px}
+ .trial .trial-expedition-entry[data-resumable] .trial-option{min-height:53px}
+ .trial .trial-expedition-entry[data-resumable] .trial-sub{display:none}
+}

@@ -1,0 +1,4 @@
+import type {MartialBattle} from '../../core/battle/stances';
+import './trial-stance.css';
+const INFO={neutral:{name:'無勢',hint:'無傷害加成'},calm:{name:'定心',hint:'離開時真氣 +2'},wrath:{name:'破勢',hint:'攻擊 ×2・受傷 ×2'},insight:{name:'悟境',hint:'攻擊 ×3・本回合'}};
+export function TrialStanceBadge({state}:{state:MartialBattle}){const info=INFO[state.stance];return <div className="trial-stance-badge" data-stance={state.stance} role="status" aria-label={`${info.name}，${info.hint}，明悟 ${state.insight}/9`}><div className="trial-stance-main"><span aria-hidden="true" className="trial-stance-seal">{info.name[0]}</span><div><strong>{info.name}</strong><small>{info.hint}</small></div></div><div className="trial-insight"><span>明悟 {state.insight}/9</span><div>{Array.from({length:9},(_,i)=><i key={i} data-lit={i<state.insight||undefined}/>)}</div></div></div>;}

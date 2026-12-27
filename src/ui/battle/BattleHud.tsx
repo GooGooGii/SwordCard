@@ -62,7 +62,7 @@ function PileView({ title, cards, onClose }: { title: string; cards: CardInstanc
   );
 }
 
-export function BattleHud({ battle, onMenu }: { battle: BattleState; onMenu: () => void }) {
+export function BattleHud({ battle, onMenu, onReport }: { battle: BattleState; onMenu: () => void; onReport: () => void }) {
   const [pile, setPile] = useState<"draw" | "discard" | "exhaust" | null>(null);
   const comboOwner = battle.lastOwner ? CHARACTERS[battle.lastOwner].name : null;
   // 抽牌堆不洩漏順序：依名稱排序顯示
@@ -106,6 +106,9 @@ export function BattleHud({ battle, onMenu }: { battle: BattleState; onMenu: () 
             消耗 {battle.exhaust.length}
           </button>
         ) : null}
+        <button type="button" className="ui-btn" onClick={onReport} aria-haspopup="dialog">
+          戰況
+        </button>
         <button type="button" className="ui-btn" onClick={onMenu}>
           選單
         </button>

@@ -1,0 +1,154 @@
+/* Trial card art-direction pass (loaded last).
+   Clarifies card-type grammar for bold Chinese woodblock illustrations:
+   dark red attack, jade guard, indigo spell, bronze skill — with modest warm
+   paper rules, high-contrast Noto Sans TC typography at 88px+, and no heavy glow. */
+
+.trial .trial-card-v2 {
+  --art-frame: #7a5c43;
+  --art-banner-top: #4b342c;
+  --art-banner-bot: #30241e;
+  --art-label-bg: #efe2c6;
+  --art-label-border: #7a6347;
+  --art-label-ink: #2c2219;
+  --art-window-border: #3d3024;
+  --art-paper-bg: #f4ead4;
+  --art-paper-border: #bfa984;
+  --art-ink: #1e1712;
+  --art-accent-ink: #6e241b;
+  aspect-ratio: .70;
+  border: 1.5px solid var(--art-frame);
+  border-radius: 6px;
+  background:
+    linear-gradient(170deg, #eadbc0 0%, #d2be9a 100%);
+  box-shadow:
+    inset 0 0 0 1px #fff7e266,
+    inset 0 3px 0 var(--art-frame),
+    0 2px 5px #070a08b8;
+}
+
+/* Type grammar: dark red attack, jade guard, indigo spell, bronze skill */
+.trial .trial-card-v2[data-card-type="attack"] {
+  --card-frame: #8f2d24;
+  --art-frame: #8f2d24;
+  --art-banner-top: #6e221b;
+  --art-banner-bot: #471511;
+  --art-label-bg: #f2ded6;
+  --art-label-border: #8f2d24;
+  --art-label-ink: #4f1712;
+  --art-window-border: #5c1e18;
+  --art-accent-ink: #7d1f17;
+}
+
+.trial .trial-card-v2[data-card-type="guard"] {
+  --card-frame: #2e6b58;
+  --art-frame: #2e6b58;
+  --art-banner-top: #265747;
+  --art-banner-bot: #17382e;
+  --art-label-bg: #dcebe3;
+  --art-label-border: #2e6b58;
+  --art-label-ink: #173b30;
+  --art-window-border: #214a3d;
+  --art-accent-ink: #1c4f3f;
+}
+
+.trial .trial-card-v2[data-card-type="spell"] {
+  --card-frame: #36477d;
+  --art-frame: #36477d;
+  --art-banner-top: #2d3c6b;
+  --art-banner-bot: #1c2647;
+  --art-label-bg: #dfe4f2;
+  --art-label-border: #36477d;
+  --art-label-ink: #1d294d;
+  --art-window-border: #263359;
+  --art-accent-ink: #273666;
+}
+
+.trial .trial-card-v2[data-card-type="skill"] {
+  --card-frame: #826236;
+  --art-frame: #826236;
+  --art-banner-top: #664c29;
+  --art-banner-bot: #423018;
+  --art-label-bg: #efe4ce;
+  --art-label-border: #826236;
+  --art-label-ink: #453218;
+  --art-window-border: #594222;
+  --art-accent-ink: #66461b;
+}
+
+/* Title banner: preserves existing sizing, clears cost badge without collision */
+.trial .trial-card-v2 .trial-card-name {
+  width: 92%;
+  margin-top: 2%;
+  padding: 0 2% 0 15%;
+  border-radius: 4px 4px 1px 1px;
+  border-bottom: 1px solid #fff4d638;
+  background: linear-gradient(180deg, var(--art-banner-top), var(--art-banner-bot));
+  color: #fff2d6;
+  text-shadow: 0 1px 1px #100c09;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Cost seal: crisp rim tied to card type, no heavy glow */
+.trial .trial-card-v2 .trial-seal {
+  border: 1.5px solid #e6cfa1;
+  background: radial-gradient(circle at 40% 32%, #4a3f33, #26201a 68%, #181410 100%);
+  color: #fff6e0;
+  box-shadow: 0 1px 2px #120e0ab3;
+}
+
+/* Art window: clean dark woodblock-friendly border */
+.trial .trial-card-v2 .trial-card-window {
+  border: 1px solid var(--art-window-border);
+  box-shadow: inset 0 0 0 1px #140f0b40;
+}
+
+/* Category pill: distinct type tint and crisp border */
+.trial .trial-card-v2 .trial-card-kind {
+  background: var(--art-label-bg);
+  border: 1px solid var(--art-label-border);
+  border-radius: 3px;
+  color: var(--art-label-ink);
+  font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", system-ui, sans-serif;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.trial .trial-card-v2 .trial-card-kind::before,
+.trial .trial-card-v2 .trial-card-kind::after {
+  background: currentColor;
+  opacity: 0.35;
+}
+
+/* Rules box: modest warm paper, strong dark Noto Sans TC, <=4 lines fully visible at 88px */
+.trial .trial-card-v2 .trial-card-text {
+  width: 92%;
+  margin: 0 0 2.5%;
+  padding: 2% 4%;
+  border: 1px solid var(--art-paper-border);
+  border-radius: 3px 3px 5px 5px;
+  background: linear-gradient(180deg, #f8f0df 0%, var(--art-paper-bg) 100%);
+  color: var(--art-ink);
+  font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", system-ui, sans-serif;
+  font-size: clamp(10.5px, 11.9cqi, 15px);
+  font-weight: 700;
+  line-height: 1.13;
+  text-shadow: none;
+  overflow: visible;
+}
+
+.trial .trial-card-v2[data-dense] .trial-card-text,
+.trial .trial-card-v2[data-v4-long] .trial-card-text {
+  padding: 1.5% 3.5%;
+  font-size: clamp(10px, 11.3cqi, 14.5px);
+  line-height: 1.1;
+}
+
+.trial .trial-card-v2 .trial-card-text b {
+  color: var(--art-accent-ink);
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+
+.trial .trial-card-v2[data-upgraded=true] .trial-card-name{color:#bff1a0;font-size:clamp(11.5px,13cqi,18px);}
+.trial .trial-card-v2[data-card-type="status"]{--art-frame:#726c61;--art-banner-top:#4c5149;--art-banner-bot:#33372f;--art-label-bg:#dad8cb;--art-label-border:#868273;--art-label-ink:#35352d;}

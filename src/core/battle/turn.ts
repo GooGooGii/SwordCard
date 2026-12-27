@@ -8,6 +8,11 @@ import { actorFor, aliveEnemies, aliveParty, createBattle, effectiveCard, type B
 import { THOUGHT_CARD_ID } from "../cards";
 import { ctl } from "./control";
 import { addPower, fireTriggers } from "./triggers";
+import { v4Exhausted, v4Played, v4TurnStart } from "./effectsV4";
+import { applyHandChoice, validateHandChoice } from "./handChoice";
+import {pulseConstructs} from "./constructs";
+import {applyMartialChange,endMartialTurn} from "./stances";
+import {afterVarietyCard,carriedVarietyBlock,resetEnemyVariety} from "./varietyEnemies";
 
 export type BattleStep = { state: BattleState; events: BattleEvent[] };
 
@@ -24,6 +29,7 @@ function startPlayerTurn(ctx: Ctx): void {
   const { s } = ctx;
   if (s.outcome !== "ongoing") return;
   s.turn += 1;
+  resetEnemyVariety(ctx);
   // 求生戰：撐過指定回合數
   if (s.survive !== null && s.turn > s.survive) {
     s.outcome = "survived";
@@ -33,8 +39,11 @@ function startPlayerTurn(ctx: Ctx): void {
   ctx.events.push({ type: "turn_start", turn: s.turn });
   s.qi = s.maxQi;
   s.chain = { last: null, count: 0 };
+  v4TurnStart(ctx);
+  if(s.v5){s.v5.retainOnce=[];s.v5.discounts={};}
   for (const m of s.party) {
-    m.block = 0;
+    // v4 不動如山：護體保留（只有 v4 戰鬥會有 keepBlock）
+    if (!s.v4?.keepBlock) m.block = 0;
     m.counter = 0;
   }
   for (const i of aliveParty(s)) {
@@ -56,6 +65,7 @@ function startPlayerTurn(ctx: Ctx): void {
     if (checkOutcome(ctx)) return;
   }
   drawCards(ctx, s.handSize);
+  pulseConstructs(ctx,"start");
   fireTriggers(ctx, "turn_start");
   if (checkOutcome(ctx)) return;
   chooseIntents(ctx);
@@ -99,15 +109,16 @@ export function canPlay(db: ContentDb, state: BattleState, uid: number, target: 
   return null;
 }
 
-export function playCard(db: ContentDb, state: BattleState, uid: number, target: number | null = null): BattleStep {
+export function playCard(db: ContentDb, state: BattleState, uid: number, target: number | null = null, pickUid?:number): BattleStep {
   // target 可能因混亂改變（見下方），所以是 let 語意的參數
-  const reason = canPlay(db, state, uid, target);
+  const reason = canPlay(db, state, uid, target)??validateHandChoice(db,state,uid,pickUid);
   if (reason) throw new Error(`playCard: ${reason}`);
   const ctx = makeCtx(db, state);
   const { s } = ctx;
   const handIndex = s.hand.findIndex((c) => c.uid === uid);
   const card = s.hand.splice(handIndex, 1)[0]!;
   const def = effectiveCard(db, s, card);
+  if(s.v5){delete s.v5.discounts[card.uid];s.v5.retainOnce=s.v5.retainOnce.filter(id=>id!==card.uid);}
   const isThought = def.id === THOUGHT_CARD_ID;
   s.qi -= def.cost;
   const actor = actorFor(s, def);
@@ -132,14 +143,17 @@ export function playCard(db: ContentDb, state: BattleState, uid: number, target:
 
   const targetRef = target === null ? null : def.target === "ally" ? partyRef(target) : def.target === "enemy" ? enemyRef(target) : null;
   ctx.events.push({ type: "card_played", uid: card.uid, defId: def.id, actor: actor === null ? null : partyRef(actor), target: targetRef });
+  applyHandChoice(ctx,def.handChoice,pickUid);
   const result = resolveEffects(ctx, { card: def, actor, target, chainBonus });
 
   // 心法：打出後整場常駐，牌本身移出（殺戮尖塔的能力牌）
   if (def.type === "power" && def.power) {
     addPower(ctx, { id: def.id, name: def.name, source: "card", owner: def.owner, triggers: def.power.triggers });
   }
+  v4Played(ctx, def);
   if (def.exhaust || def.type === "combo" || def.type === "power") s.exhaust.push(card);
   else s.discard.push(card);
+  if (def.exhaust && def.type !== "power" && s.outcome === "ongoing") v4Exhausted(ctx, 1);
   if (!isThought && s.outcome === "ongoing") fireTriggers(ctx, "play", { card: def });
 
   // 合擊氣：換人出手就 +1；滿了，最後出手的人的合擊牌加入手牌
@@ -157,7 +171,7 @@ export function playCard(db: ContentDb, state: BattleState, uid: number, target:
     }
   }
 
-  if (!checkOutcome(ctx) && result.endTurn) endPlayerTurn(ctx);
+  if (!checkOutcome(ctx)) {const forced=!isThought&&afterVarietyCard(ctx,def);if(result.endTurn||forced)endPlayerTurn(ctx);}
   return finish(ctx);
 }
 
@@ -171,7 +185,10 @@ export function endTurn(db: ContentDb, state: BattleState): BattleStep {
 function endPlayerTurn(ctx: Ctx): void {
   const { s } = ctx;
   fireTriggers(ctx, "turn_end");
+  if(checkOutcome(ctx))return;
+  pulseConstructs(ctx,"end");
   if (checkOutcome(ctx)) return;
+  if(s.v7)applyMartialChange(ctx,endMartialTurn(s.v7,s.turn));
   // 阿奴的蠱：每隻蠱讓最前面的敵人中毒 1 層
   if (s.gu > 0) {
     const front = aliveEnemies(ctx.db, s)[0];
@@ -188,8 +205,17 @@ function endPlayerTurn(ctx: Ctx): void {
     resolveEffects(ctx, { card, actor: actorFor(s, card), target: null, chainBonus: 0 });
     if (checkOutcome(ctx)) return;
   }
-  const kept = s.hand.filter((c) => db(ctx, c.defId)?.retain);
-  s.discard.push(...s.hand.filter((c) => !db(ctx, c.defId)?.retain));
+  // 消散的牌（蝕影）移出這場戰鬥；優先於保留
+  const fading = s.hand.filter((c) => db(ctx, c.defId)?.fade);
+  if (fading.length) {
+    s.exhaust.push(...fading);
+    s.hand = s.hand.filter((c) => !fading.includes(c));
+    v4Exhausted(ctx, fading.length);
+    if (s.v4 && checkOutcome(ctx)) return;
+  }
+  const keep=(c:typeof s.hand[number])=>db(ctx,c.defId)?.retain||s.v5?.retainOnce.includes(c.uid);
+  const kept = s.hand.filter(keep);
+  s.discard.push(...s.hand.filter(c=>!keep(c)));
   s.hand = kept;
   for (const m of s.party) decayStatus(m.status, true);
 
@@ -197,7 +223,7 @@ function endPlayerTurn(ctx: Ctx): void {
   for (let i = 0; i < s.enemies.length; i++) {
     const enemy = s.enemies[i]!;
     if (enemy.dead || ctx.db.enemies[enemy.defId]!.isField) continue;
-    enemy.block = 0;
+    enemy.block = carriedVarietyBlock(enemy);
     tickPoison(ctx, "enemy", i);
     if (checkOutcome(ctx)) return;
     executeIntent(ctx, i);

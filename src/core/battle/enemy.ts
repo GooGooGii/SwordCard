@@ -3,6 +3,7 @@ import { enemyRef, partyRef, type Ctx } from "./context";
 import { ctl, grantSteady } from "./control";
 import { applyToMember, fieldAlive, hitEnemy, hitMember } from "./mechanics";
 import { aliveEnemies, aliveParty, MAX_ENEMIES, newEnemy } from "./setup";
+import { forcedVarietyMove } from "./varietyEnemies";
 
 export function moveDef(ctx: Ctx, enemyIndex: number, moveId: string): MoveDef {
   const def = ctx.db.enemies[ctx.s.enemies[enemyIndex]!.defId]!;
@@ -65,7 +66,7 @@ export function pickMove(ctx: Ctx, enemyIndex: number, pool: MoveDef[]): MoveDef
   const heal = candidates.find((m) => m.intent === "heal");
   if (heal && enemy.hp <= enemy.maxHp * URGENT_HEAL_BELOW) return heal;
 
-  const scripted = pool.some((m) => m.intent === "charge");
+  const scripted = def.scriptedCycle === true || pool.some((m) => m.intent === "charge");
   const randomized = def.pattern === "weighted" || (!def.isBoss && !scripted && pool.length >= 3 && !enemy.phase2);
   if (randomized) {
     const weights = def.weights;
@@ -114,13 +115,16 @@ export function chooseIntents(ctx: Ctx): void {
     const enemy = s.enemies[i]!;
     const def = ctx.db.enemies[enemy.defId]!;
     const phase2 = def.passives?.find((p) => p.kind === "phase2");
-    if (phase2 && !enemy.phase2 && enemy.hp * 2 < enemy.maxHp) {
+    const trigger = phase2?.kind === "phase2" && phase2.when === "alone" ? aliveEnemies(ctx.db, s).length === 1 : enemy.hp * 2 < enemy.maxHp;
+    if (phase2 && !enemy.phase2 && trigger) {
       enemy.phase2 = true;
       enemy.moveCursor = 0;
     }
     const pool = movePool(ctx, i);
     if (pool.length === 0) continue;
-    const move = pickMove(ctx, i, pool);
+    // A mantis that was knocked down last turn recovers first; the cycle cursor is left where it was.
+    const forced = forcedVarietyMove(enemy);
+    const move = (forced && pool.find((m) => m.id === forced)) || pickMove(ctx, i, pool);
     enemy.history = [move.id, ...(enemy.history ?? [])].slice(0, 2);
     const needsTarget = move.intent === "attack" || (move.intent === "debuff" && move.apply?.to === "target");
     enemy.intent = {
@@ -205,12 +209,18 @@ export function executeIntent(ctx: Ctx, enemyIndex: number): void {
       break;
     }
     case "block":
-      enemy.block += scale(move.block ?? 0);
-      ctx.events.push({ type: "block", target: enemyRef(enemyIndex), amount: scale(move.block ?? 0) });
+      // 全隊護體：每個活著的非場地敵人（含自己）；其餘照舊只給自己
+      for (const j of move.team ? aliveEnemies(ctx.db, s) : [enemyIndex]) {
+        s.enemies[j]!.block += scale(move.block ?? 0);
+        ctx.events.push({ type: "block", target: enemyRef(j), amount: scale(move.block ?? 0) });
+      }
       break;
     case "buff":
-      enemy.status.strength += scale(move.strength ?? 0);
-      ctx.events.push({ type: "status", target: enemyRef(enemyIndex), status: "strength", amount: enemy.status.strength });
+      for (const j of move.team ? aliveEnemies(ctx.db, s) : [enemyIndex]) {
+        const ally = s.enemies[j]!;
+        ally.status.strength += scale(move.strength ?? 0);
+        ctx.events.push({ type: "status", target: enemyRef(j), status: "strength", amount: ally.status.strength });
+      }
       break;
     case "debuff": {
       if (!move.apply) break;
@@ -242,9 +252,10 @@ export function executeIntent(ctx: Ctx, enemyIndex: number): void {
     case "charge":
       break;
   }
-  // 把狀態牌塞進我方棄牌堆（纏絲、屍毒…）
+  // 把狀態牌塞進我方棄牌堆（纏絲、屍毒…）；to:"draw" 放抽牌堆頂（drawCards 從尾端抽，所以 push）
   if (move.addCard && s.outcome === "ongoing") {
-    for (let n = 0; n < move.addCard.count; n++) s.discard.push({ uid: s.nextUid++, defId: move.addCard.card, upgraded: false });
+    const pile = move.addCard.to === "draw" ? s.draw : s.discard;
+    for (let n = 0; n < move.addCard.count; n++) pile.push({ uid: s.nextUid++, defId: move.addCard.card, upgraded: false });
   }
 }
 

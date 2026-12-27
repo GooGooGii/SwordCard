@@ -3,6 +3,11 @@ import { enemyRef, partyRef, type Ctx } from "./context";
 import { addBreak, applyToEnemy, drawCards, GU_LIMIT, HAND_LIMIT, hitEnemy, settleEnemyHp, settleMemberHp } from "./mechanics";
 import { aliveEnemies, aliveParty } from "./setup";
 import { clearControl } from "./control";
+import { resolveV4, stackBonus, v4Exhausted } from "./effectsV4";
+import {deployConstruct,releaseConstruct,tuneConstructs,expandConstructs,rotateConstructs} from "./constructs";
+import {attackStanceMultiplier,applyMartialChange,switchMartialStance,gainMartialInsight} from "./stances";
+import {commitWhetstone,varietySwordConsume,varietyPoisonDetonate} from "./varietyRelics";
+import {directAttack,flightMultiplier,afterVarietyHit} from "./varietyEnemies";
 
 export interface PlayContext {
   card: CardDef;
@@ -40,24 +45,26 @@ function partyScope(ctx: Ctx, play: PlayContext, to: EffectScope | undefined): n
 function strike(ctx: Ctx, play: PlayContext, index: number, base: number, broke: Set<number>): void {
   const attacker = play.actor !== null ? ctx.s.party[play.actor]!.status : null;
   const effective = hitEnemy(ctx, index, {
-    base,
+    base:base+(play.actor!==null?commitWhetstone(ctx,play.card):0),
     attacker,
     element: play.card.element,
     chainBonus: play.chainBonus,
     sourceIndex: play.actor,
+    stanceMultiplier:play.actor!==null?(play.card.type==="attack"?attackStanceMultiplier(ctx.s.v7?.stance):1)*(directAttack(play.card)?flightMultiplier(ctx.s.enemies[index]):1):undefined,
   });
   if (effective === "strong" && !broke.has(index)) {
     broke.add(index);
     addBreak(ctx, index, 1);
   }
+  if(directAttack(play.card)&&play.actor!==null)afterVarietyHit(ctx,index,play.actor);
 }
 
 /** 傷害依流派層數加成（指勁、劍意…） */
 /** 特殊 key「qi」＝目前剩下的真氣（酒神：用全身真氣爆發） */
-function withStacks(ctx: Ctx, base: number, per: StackBonus | undefined): number {
+/** v4 牌另有虛擬數值（目前護體、本回合攻擊數…）與加成上限，見 effectsV4 */
+function withStacks(ctx: Ctx, base: number, per: StackBonus | undefined, play: PlayContext): number {
   if (!per) return base;
-  const n = per.key === "qi" ? ctx.s.qi : (ctx.s.stacks?.[per.key] ?? 0);
-  return base + n * per.amount;
+  return base + stackBonus(ctx, play, per);
 }
 
 function consumeStacks(ctx: Ctx, per: StackBonus | undefined): void {
@@ -68,6 +75,7 @@ function consumeStacks(ctx: Ctx, per: StackBonus | undefined): void {
   if (per?.consume && ctx.s.stacks?.[per.key]) {
     ctx.s.stacks[per.key] = 0;
     ctx.events.push({ type: "stack", key: per.key, amount: 0 });
+    if(per.key==="trial_edge")varietySwordConsume(ctx);
   }
 }
 
@@ -77,19 +85,20 @@ function resolveOne(ctx: Ctx, play: PlayContext, effect: Effect, broke: Set<numb
   const { s } = ctx;
   switch (effect.kind) {
     case "damage": {
-      const amount = withStacks(ctx, effect.amount, effect.per);
+      const amount = withStacks(ctx, effect.amount, effect.per, play);
       for (let h = 0; h < (effect.hits ?? 1); h++) {
         const t = play.target;
         if (t === null || s.enemies[t]?.dead) break;
         strike(ctx, play, t, amount, broke);
+        if(s.outcome!=="ongoing"&&s.enemies.some(e=>e.variety?.rule==="reflect"))break;
       }
       consumeStacks(ctx, effect.per);
       return;
     }
     case "damage_all": {
-      const amount = withStacks(ctx, effect.amount, effect.per);
+      const amount = withStacks(ctx, effect.amount, effect.per, play);
       for (let h = 0; h < (effect.hits ?? 1); h++) {
-        for (const i of aliveEnemies(ctx.db, s, true)) strike(ctx, play, i, amount, broke);
+        for (const i of aliveEnemies(ctx.db, s, true)){strike(ctx, play, i, amount, broke);if(s.outcome!=="ongoing"&&s.enemies.some(e=>e.variety?.rule==="reflect"))break;}
         if (s.outcome !== "ongoing") break;
       }
       consumeStacks(ctx, effect.per);
@@ -117,6 +126,7 @@ function resolveOne(ctx: Ctx, play: PlayContext, effect: Effect, broke: Set<numb
       if (t === null || !enemy || enemy.dead || enemy.status.poison <= 0) return;
       const amount = enemy.status.poison * effect.multiplier;
       enemy.status.poison = 0;
+      varietyPoisonDetonate(ctx);
       ctx.events.push({ type: "status", target: enemyRef(t), status: "poison", amount: 0 });
       hitEnemy(ctx, t, { base: amount, attacker: null, sourceIndex: play.actor });
       return;
@@ -151,12 +161,14 @@ function resolveOne(ctx: Ctx, play: PlayContext, effect: Effect, broke: Set<numb
     }
     case "block": {
       const bonus = play.card.element ? play.chainBonus : 0;
+      const base = withStacks(ctx, effect.amount, effect.per, play);
       for (const i of partyScope(ctx, play, effect.to)) {
         const m = s.party[i]!;
         if (m.downed) continue;
-        m.block += effect.amount + bonus;
-        ctx.events.push({ type: "block", target: partyRef(i), amount: effect.amount + bonus });
+        m.block += base + bonus;
+        ctx.events.push({ type: "block", target: partyRef(i), amount: base + bonus });
       }
+      consumeStacks(ctx, effect.per);
       return;
     }
     case "heal": {
@@ -177,7 +189,9 @@ function resolveOne(ctx: Ctx, play: PlayContext, effect: Effect, broke: Set<numb
       return;
     case "apply": {
       const targets = effect.to === "all_enemies" ? aliveEnemies(ctx.db, s) : play.target !== null ? [play.target] : [];
-      for (const i of targets) applyToEnemy(ctx, i, effect.status, effect.amount);
+      const amount = withStacks(ctx, effect.amount, effect.per, play);
+      for (const i of targets) applyToEnemy(ctx, i, effect.status, amount);
+      consumeStacks(ctx, effect.per);
       return;
     }
     case "strength": {
@@ -202,6 +216,7 @@ function resolveOne(ctx: Ctx, play: PlayContext, effect: Effect, broke: Set<numb
       if (junk.length) {
         s.hand = s.hand.filter((c) => !junk.includes(c));
         s.exhaust.push(...junk);
+        v4Exhausted(ctx, junk.length);
       }
       return;
     }
@@ -283,5 +298,27 @@ function resolveOne(ctx: Ctx, play: PlayContext, effect: Effect, broke: Set<numb
       for (const c of s.hand) if (ctx.db.cards[c.defId]?.upgrade) c.upgraded = true;
       return;
     }
+    case "construct_deploy":deployConstruct(ctx,effect.construct);return;
+    case "construct_release":for(let n=0;n<Math.min(5,effect.count??1)&&s.outcome==="ongoing";n++){if(!releaseConstruct(ctx))break;}return;
+    case "construct_tune":tuneConstructs(ctx,effect.amount);return;
+    case "construct_expand":expandConstructs(ctx);return;
+    case "construct_rotate":rotateConstructs(ctx);return;
+    case "stance":if(s.v7)applyMartialChange(ctx,switchMartialStance(s.v7,effect.stance,s.turn));return;
+    case "insight":if(s.v7)applyMartialChange(ctx,gainMartialInsight(s.v7,effect.amount,s.turn));return;
+    case "if":
+    case "discard":
+    case "recall":
+    case "keep_block":
+    case "purge":
+      resolveV4(ctx, play, effect, {
+        list: (effects) => {
+          for (const e of effects) {
+            if (s.outcome !== "ongoing") break;
+            resolveOne(ctx, play, e, broke, result);
+          }
+        },
+        card: (card) => resolveEffects(ctx, { card, actor: play.actor, target: null, chainBonus: 0 }),
+      });
+      return;
   }
 }

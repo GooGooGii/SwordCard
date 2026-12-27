@@ -1,0 +1,7 @@
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"></head><body><main id="qa-cards" class="trial" style="display:grid;grid-template-columns:repeat(5,88px);gap:14px;align-content:start;padding:16px"></main><script type="module">
+import {createElement} from "react";import{createRoot}from"react-dom/client";import{GAME_DB}from"/src/content/index.ts";import{trialDb}from"/src/core/trial/run.ts";import{cardDef}from"/src/core/cards.ts";import{TrialCard}from"/src/ui/trial/TrialBattle.tsx";
+import "/src/ui/trial/trial.css";import "/src/ui/trial/spire-layout.css";import "/src/ui/trial/trial-card-v2.css";import "/src/ui/trial/trial-finish.css";import "/src/ui/trial/trial-reference-ratio.css";import "/src/ui/trial/trial-card-art-pass.css";
+const u=new URLSearchParams(location.search),upgrades=u.get("upgrades")==="1",full=u.get("all")==="1",old=u.get("old")==="1";const d6=trialDb(GAME_DB,true,"v3","v6","variety","variety","expanded"),d7=trialDb(GAME_DB,true,"v3","v7","variety","variety","expanded");const db={...d7,cards:{...d6.cards,...d7.cards}};
+const all=Object.values(db.cards).filter(c=>(full?c.id.startsWith("tr_")&&(!old||!c.id.startsWith("tr_xp_")):c.id.startsWith("tr_xp_"))&&!c.unplayable&&(!upgrades||!!c.upgrade)).map(c=>upgrades?cardDef(db,c.id,true):c);
+createRoot(document.querySelector("#qa-cards")).render(all.map(def=>createElement(TrialCard,{key:def.id,def,db,onClick:()=>{}})));
+</script></body></html>

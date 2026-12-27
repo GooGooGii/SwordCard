@@ -1,5 +1,6 @@
 import { cardDef, THOUGHT_CARD } from "../cards";
 import { Rng } from "../rng";
+import {newEnemyVariety} from "../trial/expeditionEncounterVariety";
 import type { BattleState, CardDef, CardInstance, CharId, ContentDb, EnemyState, PartyMemberState, StatusBag } from "../types";
 
 export const QI_PER_TURN = 3;
@@ -26,6 +27,7 @@ export function newEnemy(db: ContentDb, defId: string, uid: number, hpScale: num
   const def = db.enemies[defId];
   if (!def) throw new Error(`unknown enemy: ${defId}`);
   const maxHp = Math.max(1, Math.round(def.maxHp * (def.isField ? 1 : hpScale)));
+  const variety=newEnemyVariety(defId);
   return {
     uid,
     defId,
@@ -41,6 +43,7 @@ export function newEnemy(db: ContentDb, defId: string, uid: number, hpScale: num
     phase2: false,
     stolen: 0,
     dead: false,
+    ...(variety?{variety}:{}),
   };
 }
 
@@ -91,7 +94,8 @@ export function createBattle(db: ContentDb, setup: BattleSetup): BattleState {
 export function effectiveCard(db: ContentDb, state: BattleState, card: CardInstance): CardDef {
   const def = cardDef(db, card);
   if (def.owner && isDowned(state, def.owner)) return THOUGHT_CARD;
-  return def;
+  const discount=state.v5?.discounts[card.uid]??0;
+  return discount>0?{...def,cost:Math.max(0,def.cost-discount)}:def;
 }
 
 export function isDowned(state: BattleState, charId: CharId): boolean {

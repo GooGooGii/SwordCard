@@ -1,0 +1,21 @@
+.trial-battle .trial-motion-actor{position:relative;display:block;animation:none!important;flex-shrink:0;pointer-events:none;isolation:isolate}
+.trial-motion-base,.trial-motion-atlas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.trial-motion-base{object-fit:contain;object-position:center bottom}
+.trial-motion-actor[data-ready=true] .trial-motion-base{visibility:hidden}
+.trial-motion-atlas{display:block;background-size:800% 600%;background-position:0 var(--motion-row);background-repeat:no-repeat;
+ animation:trial-motion-frames var(--motion-duration) steps(1,end) var(--motion-delay) 1 both}
+.trial-motion-atlas[data-motion-clip=idle]{animation-iteration-count:infinite;animation-timing-function:steps(1,end);animation-name:trial-motion-frames}
+@keyframes trial-motion-frames{0%{background-position-x:0}12.5%{background-position-x:14.285714%}25%{background-position-x:28.571429%}37.5%{background-position-x:42.857143%}50%{background-position-x:57.142857%}62.5%{background-position-x:71.428571%}75%{background-position-x:85.714286%}87.5%,100%{background-position-x:100%}}
+/* Eight evenly held cells; no fractional sprite-sheet frame. */
+.trial-motion-reduced .trial-motion-atlas{animation:none!important;background-position-x:0!important}
+@media(prefers-reduced-motion:reduce){.trial-motion-atlas{animation:none!important;background-position-x:0!important}}
+
+/* Split the existing local-mesh cells at the real engine contact: no return to idle mid-strike. */
+.trial-motion-atlas[data-attack-phase=windup]:is([data-motion-clip=attack],[data-motion-clip=cast]){animation-name:trial-mesh-windup}
+.trial-motion-atlas:is([data-attack-phase=impact],[data-attack-phase=impact2],[data-attack-phase=impact3]):is([data-motion-clip=attack],[data-motion-clip=cast]){animation-name:trial-mesh-impact}
+@keyframes trial-mesh-windup{0%{background-position-x:0}33.333%{background-position-x:14.285714%}66.666%,100%{background-position-x:28.571429%}}
+@keyframes trial-mesh-impact{0%{background-position-x:42.857143%}24%{background-position-x:57.142857%}49%{background-position-x:71.428571%}74%{background-position-x:85.714286%}96%,100%{background-position-x:100%}}
+@keyframes trial-summon-in{from{opacity:0;scale:.84}to{opacity:1;scale:1}}
+.trial-battle .trial-foe[data-summoned=true] .trial-motion-actor{animation:trial-summon-in 220ms ease-out both!important}
+.trial-motion-reduced .trial-foe[data-summoned=true] .trial-motion-actor{animation:none!important}
+@media(prefers-reduced-motion:reduce){.trial-battle .trial-foe[data-summoned=true] .trial-motion-actor{animation:none!important}}

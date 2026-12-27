@@ -1,0 +1,53 @@
+{
+  "name": "kiln",
+  "base": "public/assets/trial-v1/kiln-warden-v3.webp",
+  "width": 640,
+  "base_width": 252,
+  "base_foot_x": 441.1247833622184,
+  "poses": [
+    {
+      "file": "tools/trial-action-art/kiln-v3-keyposes.png",
+      "crop": [
+        650,
+        0,
+        1254,
+        635
+      ],
+      "foot_x": 1146,
+      "scale": 0.4
+    },
+    {
+      "file": "tools/trial-action-art/kiln-v3-keyposes.png",
+      "crop": [
+        0,
+        635,
+        650,
+        1254
+      ],
+      "foot_x": 568,
+      "scale": 0.412
+    },
+    {
+      "file": "tools/trial-action-art/kiln-v3-keyposes.png",
+      "crop": [
+        650,
+        635,
+        1254,
+        1254
+      ],
+      "foot_x": 1190,
+      "scale": 0.412
+    }
+  ],
+  "timeline": [
+    0,
+    1,
+    1,
+    2,
+    2,
+    3,
+    3,
+    0
+  ],
+  "output_dir": "tools/trial-action-art/action"
+}

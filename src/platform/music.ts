@@ -42,6 +42,11 @@ export const TRACKS: Record<string, TrackDef> = {
   finale: { mode: "yu", root: 62, tempo: 70, lead: "both", density: 0.45, drums: "light", drone: true, bass: true },
   battle: { mode: "shang", root: 64, tempo: 132, lead: "pluck", density: 0.7, drums: "battle", bass: true },
   boss: { mode: "yu", root: 62, tempo: 140, lead: "pluck", density: 0.75, drums: "boss", drone: true, bass: true },
+  "trial-elite": { mode: "jue", root: 55, tempo: 120, lead: "both", density: 0.65, drums: "battle", drone: true, bass: true },
+  "trial-act-two-battle": { mode: "yu", root: 57, tempo: 118, lead: "both", density: 0.60, drums: "battle", drone: true, bass: true },
+  "trial-act-three-battle": { mode: "jue", root: 51, tempo: 126, lead: "both", density: 0.64, drums: "battle", drone: true, bass: true },
+  "trial-act-three-journey": { mode: "yu", root: 47, tempo: 56, lead: "flute", density: 0.34, drums: "light", drone: true, bass: true },
+  "trial-act-three-boss": { mode: "jue", root: 50, tempo: 142, lead: "pluck", density: 0.73, drums: "boss", drone: true, bass: true },
   sad: { mode: "yu", root: 57, tempo: 56, lead: "flute", density: 0.35, drums: "none", bass: true },
   ending: { mode: "gong", root: 60, tempo: 64, lead: "both", density: 0.45, drums: "none", bass: true },
 };

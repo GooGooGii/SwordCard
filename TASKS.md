@@ -1,5 +1,11 @@
 # SwordCard 共用任務分派清單 — Codex × Claude Code
 
+> POOL-V4-001｜1.32 選用 v4 牌池 Phase A（2026-12-21，Claude 核心進行中；Dot 介面／發布，AGY 美術）：只新增 `expedition.poolSet:"v4"`，舊 v3 與所有舊模式不變（golden130＋新 golden131 含 epic33 鎖定）。範圍限 `src/core/`、`tests/`、`tools/qa/`、`docs/`，不碰 `src/ui`、美術、Android、不提交。卡牌 id／美術路徑清單：[docs/POOL_V4_ASSETS.json](docs/POOL_V4_ASSETS.json)。狀態與缺口見 docs/POOL_V4.md。
+
+> TRIAL-001｜十里坡試煉（2026-12-20）：獨立七戰試玩，兩種起始牌組、兩處風險分岔、戰後選牌、法寶與十四張試煉專用美術。原劇情存檔不受影響；已驗證瀏覽器與種子模擬，待使用者試玩。詳見 [試煉與驗證](docs/TRIAL_001.md)。
+
+> COMBAT-OVERVIEW-001（2026-12-19，Dot 統籌／Claude 核心／AGY 介面／Codex 整合驗證）：戰鬥新增「戰況」。敵方行動顯示招式、對象與定身／昏睡／封印／破勢結果；戰報回看引擎已結算的傷害、護體、回復與破勢（當場最近 80 筆），不改規則或存檔。167 tests passed／2 skipped，build 通過；844×390 Chromium 驗證敵方目標、實際戰報、Esc、焦點回到入口與快捷鍵隔離。未做 Android 實機、未部署。下一步先收集實際試玩回饋，再調整資訊密度或觸控手感。
+
 > 2026-10-06 CHARACTER-004–006（Codex，本輪四人製作／本地接入 4/4，100%）：依最新授權先生成 2D，再與 DOS 原作比對身份特徵，主觀評估靈兒 94%、月如 94%、阿奴 95%、巫后 93%，不是量測相似度。月如首版高髻已撤回，改低束髮／肩側髮束後重建 v4；其他三人 v3。四人真正動畫 GLB、六方向與 60 動畫影格、四張 production 桌機／手機滿 UI 驗證通過，119 tests passed／1 skipped、build 通過。主角 STYLE D 已 5/5；未發布線上，使用者美術與實體手機待驗收，guard/cast 仍另案。詳見 [四角色重製](docs/FOUR_CHARACTERS_STYLE_D.md)。
 
 > PORTRAIT-001（Codex，首批 5 名製作／接入／發布完成 100%，全角色底圖 5/23 約 22%）：依實際查看／展示的 DOS 原作對話頭像校正逍遙／靈兒／月如／阿奴／酒劍仙，正式 canon-v1 新圖與 StoryPortraits 接入，build 通過、正式劇情桌機／手機尺寸驗收。原私人網址部署 appgdep_6ac3b330e3ac8191af832895a2b8aee0 succeeded，Sites SHA acf65af1bb278789c9629ef16261b055d860b656。新表情未完成時共用校正底圖，不回退舊錯誤造型；其他 18 人及表情仍待重製，詳見 [劇情角色校正](docs/STORY_PORTRAIT_REVIEW.md)，使用者美術待試玩細調。

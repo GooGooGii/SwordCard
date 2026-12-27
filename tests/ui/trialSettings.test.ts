@@ -1,0 +1,8 @@
+import {describe,expect,it} from "vitest";
+import {loadTrialSettings,saveTrialSettings,TRIAL_SETTINGS_KEY} from "../../src/ui/trial/trialSettings";
+const mem=new Map<string,string>();const storage={getItem:(k:string)=>mem.get(k)??null,setItem:(k:string,v:string)=>{mem.set(k,v);}};
+describe("trial options",()=>{
+ it("only writes its own key and clamps invalid saved levels",()=>{mem.set("xiaoyao.settings","original");mem.set(TRIAL_SETTINGS_KEY,JSON.stringify({music:-1,sfx:10,reduceMotion:true}));expect(loadTrialSettings(storage)).toEqual({music:0,sfx:1,reduceMotion:true,showPerformance:false});expect(saveTrialSettings(storage,{music:.2,sfx:.6,reduceMotion:false,showPerformance:true})).toBe(true);expect(loadTrialSettings(storage)).toEqual({music:.2,sfx:.6,reduceMotion:false,showPerformance:true});expect(mem.get("xiaoyao.settings")).toBe("original");});
+ it("inherits existing story mute on first use, then stores independent trial preferences",()=>{const m=new Map<string,string>([["xiaoyao.settings",JSON.stringify({music:0,sfx:0})]]);const store={getItem:(k:string)=>m.get(k)??null,setItem:(k:string,v:string)=>{m.set(k,v);}};expect(loadTrialSettings(store)).toMatchObject({music:0,sfx:0});saveTrialSettings(store,{music:.4,sfx:.5,reduceMotion:false,showPerformance:false});expect(loadTrialSettings(store)).toMatchObject({music:.4,sfx:.5});expect(JSON.parse(m.get("xiaoyao.settings")!)).toEqual({music:0,sfx:0});});
+ it("handles denied storage",()=>{const fail=()=>{throw Error("denied");};expect(loadTrialSettings({getItem:fail,setItem:fail}).reduceMotion).toBe(false);expect(saveTrialSettings({getItem:fail,setItem:fail},{music:0,sfx:0,reduceMotion:true,showPerformance:false})).toBe(false);});
+});

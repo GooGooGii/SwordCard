@@ -1,0 +1,53 @@
+{
+  "width": 640,
+  "timeline": [
+    0,
+    1,
+    1,
+    2,
+    2,
+    3,
+    3,
+    0
+  ],
+  "base": "public/assets/trial-v1/a2-red-oni.webp",
+  "base_foot_x": 610,
+  "poses": [
+    {
+      "file": "tools/trial-action-art/act2-oni-keyposes.png",
+      "foot_x": 1180,
+      "crop": [
+        650,
+        0,
+        1247,
+        600
+      ],
+      "scale": 0.42
+    },
+    {
+      "file": "tools/trial-action-art/act2-oni-keyposes.png",
+      "foot_x": 620,
+      "crop": [
+        0,
+        600,
+        676,
+        1261
+      ],
+      "scale": 0.43
+    },
+    {
+      "file": "tools/trial-action-art/act2-oni-keyposes.png",
+      "foot_x": 1190,
+      "crop": [
+        678,
+        590,
+        1247,
+        1261
+      ],
+      "scale": 0.36
+    }
+  ],
+  "output_dir": "C:/Users/USER/AppData/Local/Temp/SwordCard129-AGY/oni-action",
+  "name": "a2-red-oni",
+  "base_width": 269
+}

@@ -1,0 +1,3 @@
+import {createServer} from 'vite';
+const v=await createServer({server:{middlewareMode:true,watch:{ignored:['**/android/**','**/dist/**']}},appType:'custom'});
+try{const {newGoldenRun,runBot}=await v.ssrLoadModule('/tests/core/expeditionGolden.ts'),{expeditionActThreeMap}=await v.ssrLoadModule('/src/core/trial/expeditionMap.ts');for(let seed=0;seed<32;seed++){if(expeditionActThreeMap(seed).rows[11][0].encounter!=='twins')continue;const r=runBot(newGoldenRun('epic33',seed,'talisman',0),seed);console.log(JSON.stringify({seed,lane:seed%3,result:r.final.phase,act:r.final.expedition.map.act??1,floor:r.final.floor,hp:r.final.hp}));if(r.final.phase==='won')break;}}finally{await v.close();}

@@ -1,0 +1,44 @@
+{
+  "name": "a3-censer",
+  "width": 640,
+  "base_width": 225,
+  "base": "public/assets/trial-v1/a3-censer.webp",
+  "base_foot_x": 430,
+  "poses": [
+    {
+      "file": "tools\\trial-action-art\\a3-elite-pose-2.png",
+      "crop": [
+        0,
+        0,
+        1199,
+        1312
+      ],
+      "foot_x": 446,
+      "scale": 0.37,
+      "rear_offset": 0
+    },
+    {
+      "file": "tools\\trial-action-art\\a3-elite-pose-3.png",
+      "crop": [
+        0,
+        0,
+        1199,
+        1312
+      ],
+      "foot_x": 1153,
+      "scale": 0.4,
+      "rear_offset": -10
+    }
+  ],
+  "timeline": [
+    0,
+    1,
+    1,
+    2,
+    2,
+    2,
+    0,
+    0
+  ],
+  "output_dir": "C:/Users/USER/AppData/Local/Temp/SwordCard131-AGY/pose-atlases"
+}

@@ -1,0 +1,53 @@
+{
+  "name": "crimson",
+  "base": "public/assets/trial-v1/crimson-duelist-v3.webp",
+  "width": 640,
+  "base_width": 247,
+  "base_foot_x": 405.8659217877095,
+  "poses": [
+    {
+      "file": "tools/trial-action-art/crimson-v3-keyposes.png",
+      "crop": [
+        650,
+        0,
+        1254,
+        635
+      ],
+      "foot_x": 1000,
+      "scale": 0.42
+    },
+    {
+      "file": "tools/trial-action-art/crimson-v3-keyposes.png",
+      "crop": [
+        0,
+        635,
+        650,
+        1254
+      ],
+      "foot_x": 608,
+      "scale": 0.42
+    },
+    {
+      "file": "tools/trial-action-art/crimson-v3-keyposes.png",
+      "crop": [
+        650,
+        635,
+        1254,
+        1254
+      ],
+      "foot_x": 1130,
+      "scale": 0.42
+    }
+  ],
+  "timeline": [
+    0,
+    1,
+    1,
+    2,
+    2,
+    3,
+    3,
+    0
+  ],
+  "output_dir": "tools/trial-action-art/action"
+}

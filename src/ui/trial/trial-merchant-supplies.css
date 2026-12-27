@@ -1,0 +1,18 @@
+.trial-supply-preview{display:grid;gap:8px;text-align:center;padding:3px;line-height:1.35}
+.trial-supply-relic-info{display:grid;grid-template-columns:80px 1fr;align-items:center;gap:10px;text-align:left;background:#25352b;border:1px solid #857b57;padding:8px;border-radius:5px}
+.trial-supply-relic-info>.trial-relic-art{width:80px;height:80px}
+.trial-supply-relic-info strong{color:#f0cc86;font-size:18px}
+.trial-supply-relic-info small,.trial-supply-gold{color:#e5d3aa;font-size:13px}
+.trial-supply-confirm{min-height:44px;min-width:156px;justify-self:center}
+.trial-supply-slot-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
+.trial-supply-slot-list button{display:grid;justify-items:center;gap:3px;min-height:62px;padding:4px;border-color:#917b57}
+.trial-supply-slot-list button[aria-pressed=true]{border:2px solid #f0ce87;background:#404637}
+.trial-supply-slot-list .trial-potion-art{width:28px;height:28px}
+.trial-supply-slot-list small{font-size:11px}
+/* Preserve confirmation but leave the actual seven-card shelf visible for comparison. */
+@media(orientation:landscape){
+ .trial .trial-pile-panel:has(.trial-supply-preview){width:min(340px,52vw);max-width:52vw;margin:auto max(8px,3vw) auto auto;padding:8px;max-height:calc(100dvh - 20px);}
+ .trial .trial-pile-panel:has(.trial-supply-preview)::backdrop{background:#111a1655;}
+ .trial .trial-pile-panel:has(.trial-supply-preview) header h2{font-size:18px;}
+ .trial-supply-preview{gap:6px;}.trial-supply-relic-info{grid-template-columns:60px 1fr;gap:8px;padding:6px;}.trial-supply-relic-info>.trial-relic-art{width:60px;height:60px;}.trial-supply-relic-info strong{font-size:16px;}.trial-supply-relic-info p{font-size:14px;line-height:1.35;margin:3px 0;}
+}

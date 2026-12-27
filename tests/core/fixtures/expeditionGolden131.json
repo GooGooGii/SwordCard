@@ -1,0 +1,2882 @@
+{
+ "short7/blade/0/t0/pass": {
+  "hash": 4095303898,
+  "moves": 90,
+  "phase": "won",
+  "floor": 7
+ },
+ "short7/blade/1/t0/pass": {
+  "hash": 1551395245,
+  "moves": 90,
+  "phase": "won",
+  "floor": 7
+ },
+ "short7/blade/2/t0/pass": {
+  "hash": 741246219,
+  "moves": 106,
+  "phase": "won",
+  "floor": 7
+ },
+ "short7/blade/3/t0/pass": {
+  "hash": 3403179504,
+  "moves": 88,
+  "phase": "won",
+  "floor": 7
+ },
+ "short7/blade/4/t0/pass": {
+  "hash": 4155380647,
+  "moves": 88,
+  "phase": "won",
+  "floor": 7
+ },
+ "short7/blade/5/t0/pass": {
+  "hash": 134136214,
+  "moves": 104,
+  "phase": "won",
+  "floor": 7
+ },
+ "short7/blade/6/t0/pass": {
+  "hash": 602206333,
+  "moves": 86,
+  "phase": "won",
+  "floor": 7
+ },
+ "short7/blade/7/t0/pass": {
+  "hash": 3635331283,
+  "moves": 90,
+  "phase": "won",
+  "floor": 7
+ },
+ "short7/blade/8/t0/pass": {
+  "hash": 3339444551,
+  "moves": 104,
+  "phase": "won",
+  "floor": 7
+ },
+ "short7/blade/9/t0/pass": {
+  "hash": 2585986350,
+  "moves": 89,
+  "phase": "won",
+  "floor": 7
+ },
+ "short7/blade/10/t0/pass": {
+  "hash": 2317170575,
+  "moves": 85,
+  "phase": "won",
+  "floor": 7
+ },
+ "short7/blade/11/t0/pass": {
+  "hash": 3933341997,
+  "moves": 96,
+  "phase": "won",
+  "floor": 7
+ },
+ "short7/talisman/0/t0/pass": {
+  "hash": 1134282368,
+  "moves": 92,
+  "phase": "won",
+  "floor": 7
+ },
+ "short7/talisman/1/t0/pass": {
+  "hash": 3534946939,
+  "moves": 92,
+  "phase": "won",
+  "floor": 7
+ },
+ "short7/talisman/2/t0/pass": {
+  "hash": 3164543662,
+  "moves": 113,
+  "phase": "won",
+  "floor": 7
+ },
+ "short7/talisman/3/t0/pass": {
+  "hash": 2710421985,
+  "moves": 87,
+  "phase": "won",
+  "floor": 7
+ },
+ "short7/talisman/4/t0/pass": {
+  "hash": 3973249403,
+  "moves": 95,
+  "phase": "won",
+  "floor": 7
+ },
+ "short7/talisman/5/t0/pass": {
+  "hash": 1211001699,
+  "moves": 121,
+  "phase": "won",
+  "floor": 7
+ },
+ "short7/talisman/6/t0/pass": {
+  "hash": 258609845,
+  "moves": 86,
+  "phase": "won",
+  "floor": 7
+ },
+ "short7/talisman/7/t0/pass": {
+  "hash": 2347628806,
+  "moves": 91,
+  "phase": "won",
+  "floor": 7
+ },
+ "short7/talisman/8/t0/pass": {
+  "hash": 4239505861,
+  "moves": 110,
+  "phase": "won",
+  "floor": 7
+ },
+ "short7/talisman/9/t0/pass": {
+  "hash": 738155476,
+  "moves": 90,
+  "phase": "won",
+  "floor": 7
+ },
+ "short7/talisman/10/t0/pass": {
+  "hash": 3721249676,
+  "moves": 86,
+  "phase": "won",
+  "floor": 7
+ },
+ "short7/talisman/11/t0/pass": {
+  "hash": 1117001605,
+  "moves": 96,
+  "phase": "won",
+  "floor": 7
+ },
+ "v1_11/blade/0/t0/pass": {
+  "hash": 3427179328,
+  "moves": 111,
+  "phase": "won",
+  "floor": 11
+ },
+ "v1_11/blade/0/t0/aid": {
+  "hash": 1866838576,
+  "moves": 113,
+  "phase": "won",
+  "floor": 11
+ },
+ "v1_11/blade/0/t2/pass": {
+  "hash": 2138796615,
+  "moves": 107,
+  "phase": "lost",
+  "floor": 11
+ },
+ "v1_11/blade/0/t2/aid": {
+  "hash": 3126207303,
+  "moves": 112,
+  "phase": "won",
+  "floor": 11
+ },
+ "v1_11/blade/1/t0/pass": {
+  "hash": 374668120,
+  "moves": 111,
+  "phase": "won",
+  "floor": 11
+ },
+ "v1_11/blade/1/t0/aid": {
+  "hash": 2688642506,
+  "moves": 108,
+  "phase": "won",
+  "floor": 11
+ },
+ "v1_11/blade/1/t2/pass": {
+  "hash": 1287688532,
+  "moves": 112,
+  "phase": "won",
+  "floor": 11
+ },
+ "v1_11/blade/1/t2/aid": {
+  "hash": 2009395422,
+  "moves": 89,
+  "phase": "lost",
+  "floor": 9
+ },
+ "v1_11/blade/2/t0/pass": {
+  "hash": 347366515,
+  "moves": 95,
+  "phase": "won",
+  "floor": 11
+ },
+ "v1_11/blade/2/t0/aid": {
+  "hash": 347366515,
+  "moves": 95,
+  "phase": "won",
+  "floor": 11
+ },
+ "v1_11/blade/2/t2/pass": {
+  "hash": 3168929910,
+  "moves": 100,
+  "phase": "won",
+  "floor": 11
+ },
+ "v1_11/blade/2/t2/aid": {
+  "hash": 3168929910,
+  "moves": 100,
+  "phase": "won",
+  "floor": 11
+ },
+ "v1_11/blade/3/t0/pass": {
+  "hash": 2487780396,
+  "moves": 113,
+  "phase": "won",
+  "floor": 11
+ },
+ "v1_11/blade/3/t0/aid": {
+  "hash": 2962755711,
+  "moves": 111,
+  "phase": "won",
+  "floor": 11
+ },
+ "v1_11/blade/3/t2/pass": {
+  "hash": 2599610809,
+  "moves": 111,
+  "phase": "won",
+  "floor": 11
+ },
+ "v1_11/blade/3/t2/aid": {
+  "hash": 982602566,
+  "moves": 111,
+  "phase": "won",
+  "floor": 11
+ },
+ "v1_11/blade/4/t0/pass": {
+  "hash": 3416401600,
+  "moves": 95,
+  "phase": "won",
+  "floor": 11
+ },
+ "v1_11/blade/4/t0/aid": {
+  "hash": 3416401600,
+  "moves": 95,
+  "phase": "won",
+  "floor": 11
+ },
+ "v1_11/blade/4/t2/pass": {
+  "hash": 1717714944,
+  "moves": 97,
+  "phase": "won",
+  "floor": 11
+ },
+ "v1_11/blade/4/t2/aid": {
+  "hash": 1717714944,
+  "moves": 97,
+  "phase": "won",
+  "floor": 11
+ },
+ "v1_11/blade/5/t0/pass": {
+  "hash": 4231587456,
+  "moves": 98,
+  "phase": "won",
+  "floor": 11
+ },
+ "v1_11/blade/5/t0/aid": {
+  "hash": 2316222906,
+  "moves": 97,
+  "phase": "won",
+  "floor": 11
+ },
+ "v1_11/blade/5/t2/pass": {
+  "hash": 771165501,
+  "moves": 102,
+  "phase": "won",
+  "floor": 11
+ },
+ "v1_11/blade/5/t2/aid": {
+  "hash": 3344188148,
+  "moves": 102,
+  "phase": "won",
+  "floor": 11
+ },
+ "v1_11/blade/6/t0/pass": {
+  "hash": 1067931609,
+  "moves": 88,
+  "phase": "won",
+  "floor": 11
+ },
+ "v1_11/blade/6/t2/pass": {
+  "hash": 4152203435,
+  "moves": 91,
+  "phase": "won",
+  "floor": 11
+ },
+ "v1_11/blade/7/t0/pass": {
+  "hash": 2762627472,
+  "moves": 139,
+  "phase": "won",
+  "floor": 11
+ },
+ "v1_11/blade/7/t2/pass": {
+  "hash": 3181223094,
+  "moves": 99,
+  "phase": "lost",
+  "floor": 9
+ },
+ "v1_11/blade/8/t0/pass": {
+  "hash": 2217360115,
+  "moves": 89,
+  "phase": "won",
+  "floor": 11
+ },
+ "v1_11/blade/8/t2/pass": {
+  "hash": 2899337528,
+  "moves": 94,
+  "phase": "won",
+  "floor": 11
+ },
+ "v1_11/blade/9/t0/pass": {
+  "hash": 1495772099,
+  "moves": 91,
+  "phase": "won",
+  "floor": 11
+ },
+ "v1_11/blade/9/t2/pass": {
+  "hash": 1836652409,
+  "moves": 95,
+  "phase": "won",
+  "floor": 11
+ },
+ "v1_11/blade/10/t0/pass": {
+  "hash": 42277532,
+  "moves": 93,
+  "phase": "won",
+  "floor": 11
+ },
+ "v1_11/blade/10/t2/pass": {
+  "hash": 1492360829,
+  "moves": 93,
+  "phase": "won",
+  "floor": 11
+ },
+ "v1_11/blade/11/t0/pass": {
+  "hash": 2104020760,
+  "moves": 98,
+  "phase": "won",
+  "floor": 11
+ },
+ "v1_11/blade/11/t2/pass": {
+  "hash": 265964042,
+  "moves": 103,
+  "phase": "won",
+  "floor": 11
+ },
+ "v1_11/talisman/0/t0/pass": {
+  "hash": 1519667397,
+  "moves": 109,
+  "phase": "won",
+  "floor": 11
+ },
+ "v1_11/talisman/0/t0/aid": {
+  "hash": 2065269895,
+  "moves": 113,
+  "phase": "won",
+  "floor": 11
+ },
+ "v1_11/talisman/0/t2/pass": {
+  "hash": 662645922,
+  "moves": 101,
+  "phase": "lost",
+  "floor": 11
+ },
+ "v1_11/talisman/0/t2/aid": {
+  "hash": 1520530400,
+  "moves": 118,
+  "phase": "won",
+  "floor": 11
+ },
+ "v1_11/talisman/1/t0/pass": {
+  "hash": 1235718541,
+  "moves": 120,
+  "phase": "won",
+  "floor": 11
+ },
+ "v1_11/talisman/1/t0/aid": {
+  "hash": 843035527,
+  "moves": 115,
+  "phase": "won",
+  "floor": 11
+ },
+ "v1_11/talisman/1/t2/pass": {
+  "hash": 1510150350,
+  "moves": 62,
+  "phase": "lost",
+  "floor": 8
+ },
+ "v1_11/talisman/1/t2/aid": {
+  "hash": 4224058183,
+  "moves": 65,
+  "phase": "lost",
+  "floor": 8
+ },
+ "v1_11/talisman/2/t0/pass": {
+  "hash": 3017402913,
+  "moves": 109,
+  "phase": "won",
+  "floor": 11
+ },
+ "v1_11/talisman/2/t0/aid": {
+  "hash": 3017402913,
+  "moves": 109,
+  "phase": "won",
+  "floor": 11
+ },
+ "v1_11/talisman/2/t2/pass": {
+  "hash": 3237163879,
+  "moves": 106,
+  "phase": "lost",
+  "floor": 11
+ },
+ "v1_11/talisman/2/t2/aid": {
+  "hash": 3237163879,
+  "moves": 106,
+  "phase": "lost",
+  "floor": 11
+ },
+ "v1_11/talisman/3/t0/pass": {
+  "hash": 2778411565,
+  "moves": 123,
+  "phase": "won",
+  "floor": 11
+ },
+ "v1_11/talisman/3/t0/aid": {
+  "hash": 173199942,
+  "moves": 122,
+  "phase": "won",
+  "floor": 11
+ },
+ "v1_11/talisman/3/t2/pass": {
+  "hash": 3051645568,
+  "moves": 68,
+  "phase": "lost",
+  "floor": 8
+ },
+ "v1_11/talisman/3/t2/aid": {
+  "hash": 203862763,
+  "moves": 119,
+  "phase": "won",
+  "floor": 11
+ },
+ "v1_11/talisman/4/t0/pass": {
+  "hash": 511817094,
+  "moves": 104,
+  "phase": "won",
+  "floor": 11
+ },
+ "v1_11/talisman/4/t0/aid": {
+  "hash": 511817094,
+  "moves": 104,
+  "phase": "won",
+  "floor": 11
+ },
+ "v1_11/talisman/4/t2/pass": {
+  "hash": 2581952278,
+  "moves": 103,
+  "phase": "won",
+  "floor": 11
+ },
+ "v1_11/talisman/4/t2/aid": {
+  "hash": 2581952278,
+  "moves": 103,
+  "phase": "won",
+  "floor": 11
+ },
+ "v1_11/talisman/5/t0/pass": {
+  "hash": 544769628,
+  "moves": 108,
+  "phase": "won",
+  "floor": 11
+ },
+ "v1_11/talisman/5/t0/aid": {
+  "hash": 2350478803,
+  "moves": 108,
+  "phase": "won",
+  "floor": 11
+ },
+ "v1_11/talisman/5/t2/pass": {
+  "hash": 2998173246,
+  "moves": 107,
+  "phase": "lost",
+  "floor": 11
+ },
+ "v1_11/talisman/5/t2/aid": {
+  "hash": 776108676,
+  "moves": 109,
+  "phase": "lost",
+  "floor": 11
+ },
+ "v1_11/talisman/6/t0/pass": {
+  "hash": 3582668131,
+  "moves": 91,
+  "phase": "won",
+  "floor": 11
+ },
+ "v1_11/talisman/6/t2/pass": {
+  "hash": 1380998235,
+  "moves": 92,
+  "phase": "won",
+  "floor": 11
+ },
+ "v1_11/talisman/7/t0/pass": {
+  "hash": 425597223,
+  "moves": 137,
+  "phase": "lost",
+  "floor": 11
+ },
+ "v1_11/talisman/7/t2/pass": {
+  "hash": 727252242,
+  "moves": 90,
+  "phase": "lost",
+  "floor": 8
+ },
+ "v1_11/talisman/8/t0/pass": {
+  "hash": 4043828453,
+  "moves": 105,
+  "phase": "won",
+  "floor": 11
+ },
+ "v1_11/talisman/8/t2/pass": {
+  "hash": 3031979358,
+  "moves": 99,
+  "phase": "won",
+  "floor": 11
+ },
+ "v1_11/talisman/9/t0/pass": {
+  "hash": 1156036571,
+  "moves": 89,
+  "phase": "won",
+  "floor": 11
+ },
+ "v1_11/talisman/9/t2/pass": {
+  "hash": 2084250832,
+  "moves": 91,
+  "phase": "won",
+  "floor": 11
+ },
+ "v1_11/talisman/10/t0/pass": {
+  "hash": 2632022943,
+  "moves": 97,
+  "phase": "won",
+  "floor": 11
+ },
+ "v1_11/talisman/10/t2/pass": {
+  "hash": 3489580867,
+  "moves": 99,
+  "phase": "won",
+  "floor": 11
+ },
+ "v1_11/talisman/11/t0/pass": {
+  "hash": 3628100791,
+  "moves": 115,
+  "phase": "won",
+  "floor": 11
+ },
+ "v1_11/talisman/11/t2/pass": {
+  "hash": 436416953,
+  "moves": 118,
+  "phase": "won",
+  "floor": 11
+ },
+ "v2_11/blade/0/t0/pass": {
+  "hash": 526773662,
+  "moves": 112,
+  "phase": "won",
+  "floor": 11
+ },
+ "v2_11/blade/0/t0/aid": {
+  "hash": 655267408,
+  "moves": 110,
+  "phase": "won",
+  "floor": 11
+ },
+ "v2_11/blade/0/t2/pass": {
+  "hash": 4269765555,
+  "moves": 112,
+  "phase": "won",
+  "floor": 11
+ },
+ "v2_11/blade/0/t2/aid": {
+  "hash": 3031984663,
+  "moves": 112,
+  "phase": "won",
+  "floor": 11
+ },
+ "v2_11/blade/1/t0/pass": {
+  "hash": 2725554869,
+  "moves": 116,
+  "phase": "won",
+  "floor": 11
+ },
+ "v2_11/blade/1/t0/aid": {
+  "hash": 1214284355,
+  "moves": 118,
+  "phase": "won",
+  "floor": 11
+ },
+ "v2_11/blade/1/t2/pass": {
+  "hash": 1847939248,
+  "moves": 119,
+  "phase": "won",
+  "floor": 11
+ },
+ "v2_11/blade/1/t2/aid": {
+  "hash": 344339033,
+  "moves": 120,
+  "phase": "won",
+  "floor": 11
+ },
+ "v2_11/blade/2/t0/pass": {
+  "hash": 3872867866,
+  "moves": 101,
+  "phase": "won",
+  "floor": 11
+ },
+ "v2_11/blade/2/t0/aid": {
+  "hash": 3872867866,
+  "moves": 101,
+  "phase": "won",
+  "floor": 11
+ },
+ "v2_11/blade/2/t2/pass": {
+  "hash": 3375251168,
+  "moves": 111,
+  "phase": "won",
+  "floor": 11
+ },
+ "v2_11/blade/2/t2/aid": {
+  "hash": 3375251168,
+  "moves": 111,
+  "phase": "won",
+  "floor": 11
+ },
+ "v2_11/blade/3/t0/pass": {
+  "hash": 747498780,
+  "moves": 118,
+  "phase": "won",
+  "floor": 11
+ },
+ "v2_11/blade/3/t0/aid": {
+  "hash": 4222390104,
+  "moves": 116,
+  "phase": "won",
+  "floor": 11
+ },
+ "v2_11/blade/3/t2/pass": {
+  "hash": 2851053356,
+  "moves": 119,
+  "phase": "won",
+  "floor": 11
+ },
+ "v2_11/blade/3/t2/aid": {
+  "hash": 2445871491,
+  "moves": 120,
+  "phase": "won",
+  "floor": 11
+ },
+ "v2_11/blade/4/t0/pass": {
+  "hash": 3730341020,
+  "moves": 98,
+  "phase": "won",
+  "floor": 11
+ },
+ "v2_11/blade/4/t0/aid": {
+  "hash": 3730341020,
+  "moves": 98,
+  "phase": "won",
+  "floor": 11
+ },
+ "v2_11/blade/4/t2/pass": {
+  "hash": 959593726,
+  "moves": 99,
+  "phase": "won",
+  "floor": 11
+ },
+ "v2_11/blade/4/t2/aid": {
+  "hash": 959593726,
+  "moves": 99,
+  "phase": "won",
+  "floor": 11
+ },
+ "v2_11/blade/5/t0/pass": {
+  "hash": 2909027076,
+  "moves": 100,
+  "phase": "won",
+  "floor": 11
+ },
+ "v2_11/blade/5/t0/aid": {
+  "hash": 1985097136,
+  "moves": 100,
+  "phase": "won",
+  "floor": 11
+ },
+ "v2_11/blade/5/t2/pass": {
+  "hash": 1492207440,
+  "moves": 104,
+  "phase": "won",
+  "floor": 11
+ },
+ "v2_11/blade/5/t2/aid": {
+  "hash": 1227990508,
+  "moves": 104,
+  "phase": "won",
+  "floor": 11
+ },
+ "v2_11/blade/6/t0/pass": {
+  "hash": 3828983425,
+  "moves": 94,
+  "phase": "won",
+  "floor": 11
+ },
+ "v2_11/blade/6/t2/pass": {
+  "hash": 2212510566,
+  "moves": 92,
+  "phase": "won",
+  "floor": 11
+ },
+ "v2_11/blade/7/t0/pass": {
+  "hash": 1110034359,
+  "moves": 145,
+  "phase": "won",
+  "floor": 11
+ },
+ "v2_11/blade/7/t2/pass": {
+  "hash": 191388526,
+  "moves": 90,
+  "phase": "lost",
+  "floor": 8
+ },
+ "v2_11/blade/8/t0/pass": {
+  "hash": 3231090248,
+  "moves": 92,
+  "phase": "won",
+  "floor": 11
+ },
+ "v2_11/blade/8/t2/pass": {
+  "hash": 2968136261,
+  "moves": 95,
+  "phase": "won",
+  "floor": 11
+ },
+ "v2_11/blade/9/t0/pass": {
+  "hash": 1935930701,
+  "moves": 91,
+  "phase": "won",
+  "floor": 11
+ },
+ "v2_11/blade/9/t2/pass": {
+  "hash": 154231436,
+  "moves": 92,
+  "phase": "won",
+  "floor": 11
+ },
+ "v2_11/blade/10/t0/pass": {
+  "hash": 1535586725,
+  "moves": 95,
+  "phase": "won",
+  "floor": 11
+ },
+ "v2_11/blade/10/t2/pass": {
+  "hash": 1855280250,
+  "moves": 95,
+  "phase": "won",
+  "floor": 11
+ },
+ "v2_11/blade/11/t0/pass": {
+  "hash": 1389376755,
+  "moves": 110,
+  "phase": "won",
+  "floor": 11
+ },
+ "v2_11/blade/11/t2/pass": {
+  "hash": 1520794354,
+  "moves": 116,
+  "phase": "won",
+  "floor": 11
+ },
+ "v2_11/talisman/0/t0/pass": {
+  "hash": 2029880247,
+  "moves": 117,
+  "phase": "won",
+  "floor": 11
+ },
+ "v2_11/talisman/0/t0/aid": {
+  "hash": 3963509530,
+  "moves": 118,
+  "phase": "won",
+  "floor": 11
+ },
+ "v2_11/talisman/0/t2/pass": {
+  "hash": 1696303631,
+  "moves": 115,
+  "phase": "won",
+  "floor": 11
+ },
+ "v2_11/talisman/0/t2/aid": {
+  "hash": 1038920879,
+  "moves": 119,
+  "phase": "won",
+  "floor": 11
+ },
+ "v2_11/talisman/1/t0/pass": {
+  "hash": 4184948734,
+  "moves": 113,
+  "phase": "won",
+  "floor": 11
+ },
+ "v2_11/talisman/1/t0/aid": {
+  "hash": 739225263,
+  "moves": 120,
+  "phase": "won",
+  "floor": 11
+ },
+ "v2_11/talisman/1/t2/pass": {
+  "hash": 3161605322,
+  "moves": 118,
+  "phase": "won",
+  "floor": 11
+ },
+ "v2_11/talisman/1/t2/aid": {
+  "hash": 1399156234,
+  "moves": 65,
+  "phase": "lost",
+  "floor": 8
+ },
+ "v2_11/talisman/2/t0/pass": {
+  "hash": 502670190,
+  "moves": 117,
+  "phase": "won",
+  "floor": 11
+ },
+ "v2_11/talisman/2/t0/aid": {
+  "hash": 502670190,
+  "moves": 117,
+  "phase": "won",
+  "floor": 11
+ },
+ "v2_11/talisman/2/t2/pass": {
+  "hash": 2383097392,
+  "moves": 114,
+  "phase": "won",
+  "floor": 11
+ },
+ "v2_11/talisman/2/t2/aid": {
+  "hash": 2383097392,
+  "moves": 114,
+  "phase": "won",
+  "floor": 11
+ },
+ "v2_11/talisman/3/t0/pass": {
+  "hash": 580730152,
+  "moves": 117,
+  "phase": "won",
+  "floor": 11
+ },
+ "v2_11/talisman/3/t0/aid": {
+  "hash": 1094792696,
+  "moves": 117,
+  "phase": "won",
+  "floor": 11
+ },
+ "v2_11/talisman/3/t2/pass": {
+  "hash": 1025292429,
+  "moves": 72,
+  "phase": "lost",
+  "floor": 8
+ },
+ "v2_11/talisman/3/t2/aid": {
+  "hash": 2279674756,
+  "moves": 69,
+  "phase": "lost",
+  "floor": 8
+ },
+ "v2_11/talisman/4/t0/pass": {
+  "hash": 3508202484,
+  "moves": 104,
+  "phase": "won",
+  "floor": 11
+ },
+ "v2_11/talisman/4/t0/aid": {
+  "hash": 3508202484,
+  "moves": 104,
+  "phase": "won",
+  "floor": 11
+ },
+ "v2_11/talisman/4/t2/pass": {
+  "hash": 1578554674,
+  "moves": 102,
+  "phase": "won",
+  "floor": 11
+ },
+ "v2_11/talisman/4/t2/aid": {
+  "hash": 1578554674,
+  "moves": 102,
+  "phase": "won",
+  "floor": 11
+ },
+ "v2_11/talisman/5/t0/pass": {
+  "hash": 1954586059,
+  "moves": 112,
+  "phase": "won",
+  "floor": 11
+ },
+ "v2_11/talisman/5/t0/aid": {
+  "hash": 836630023,
+  "moves": 112,
+  "phase": "won",
+  "floor": 11
+ },
+ "v2_11/talisman/5/t2/pass": {
+  "hash": 994155059,
+  "moves": 114,
+  "phase": "lost",
+  "floor": 11
+ },
+ "v2_11/talisman/5/t2/aid": {
+  "hash": 1655488270,
+  "moves": 118,
+  "phase": "won",
+  "floor": 11
+ },
+ "v2_11/talisman/6/t0/pass": {
+  "hash": 3012412079,
+  "moves": 100,
+  "phase": "won",
+  "floor": 11
+ },
+ "v2_11/talisman/6/t2/pass": {
+  "hash": 3307091286,
+  "moves": 108,
+  "phase": "won",
+  "floor": 11
+ },
+ "v2_11/talisman/7/t0/pass": {
+  "hash": 1770752464,
+  "moves": 149,
+  "phase": "lost",
+  "floor": 11
+ },
+ "v2_11/talisman/7/t2/pass": {
+  "hash": 805701198,
+  "moves": 96,
+  "phase": "lost",
+  "floor": 8
+ },
+ "v2_11/talisman/8/t0/pass": {
+  "hash": 2327070465,
+  "moves": 105,
+  "phase": "won",
+  "floor": 11
+ },
+ "v2_11/talisman/8/t2/pass": {
+  "hash": 3103200179,
+  "moves": 98,
+  "phase": "won",
+  "floor": 11
+ },
+ "v2_11/talisman/9/t0/pass": {
+  "hash": 3269941366,
+  "moves": 85,
+  "phase": "won",
+  "floor": 11
+ },
+ "v2_11/talisman/9/t2/pass": {
+  "hash": 1809755208,
+  "moves": 91,
+  "phase": "won",
+  "floor": 11
+ },
+ "v2_11/talisman/10/t0/pass": {
+  "hash": 3009722662,
+  "moves": 94,
+  "phase": "won",
+  "floor": 11
+ },
+ "v2_11/talisman/10/t2/pass": {
+  "hash": 163602790,
+  "moves": 96,
+  "phase": "won",
+  "floor": 11
+ },
+ "v2_11/talisman/11/t0/pass": {
+  "hash": 2621758639,
+  "moves": 115,
+  "phase": "won",
+  "floor": 11
+ },
+ "v2_11/talisman/11/t2/pass": {
+  "hash": 960716525,
+  "moves": 89,
+  "phase": "lost",
+  "floor": 10
+ },
+ "long22/blade/0/t0/pass": {
+  "hash": 1583072103,
+  "moves": 294,
+  "phase": "won",
+  "floor": 11
+ },
+ "long22/blade/0/t0/aid": {
+  "hash": 2957720337,
+  "moves": 297,
+  "phase": "won",
+  "floor": 11
+ },
+ "long22/blade/0/t2/pass": {
+  "hash": 577546497,
+  "moves": 167,
+  "phase": "lost",
+  "floor": 4
+ },
+ "long22/blade/0/t2/aid": {
+  "hash": 4159406699,
+  "moves": 151,
+  "phase": "lost",
+  "floor": 2
+ },
+ "long22/blade/1/t0/pass": {
+  "hash": 1555168811,
+  "moves": 249,
+  "phase": "won",
+  "floor": 11
+ },
+ "long22/blade/1/t0/aid": {
+  "hash": 711465013,
+  "moves": 238,
+  "phase": "won",
+  "floor": 11
+ },
+ "long22/blade/1/t2/pass": {
+  "hash": 1369205051,
+  "moves": 253,
+  "phase": "won",
+  "floor": 11
+ },
+ "long22/blade/1/t2/aid": {
+  "hash": 3524989052,
+  "moves": 245,
+  "phase": "won",
+  "floor": 11
+ },
+ "long22/blade/2/t0/pass": {
+  "hash": 53597857,
+  "moves": 234,
+  "phase": "lost",
+  "floor": 11
+ },
+ "long22/blade/2/t0/aid": {
+  "hash": 3839246393,
+  "moves": 229,
+  "phase": "lost",
+  "floor": 11
+ },
+ "long22/blade/2/t2/pass": {
+  "hash": 3968940476,
+  "moves": 216,
+  "phase": "lost",
+  "floor": 9
+ },
+ "long22/blade/2/t2/aid": {
+  "hash": 3811392417,
+  "moves": 258,
+  "phase": "lost",
+  "floor": 11
+ },
+ "long22/blade/3/t0/pass": {
+  "hash": 1764085804,
+  "moves": 293,
+  "phase": "won",
+  "floor": 11
+ },
+ "long22/blade/3/t0/aid": {
+  "hash": 2686456250,
+  "moves": 295,
+  "phase": "won",
+  "floor": 11
+ },
+ "long22/blade/3/t2/pass": {
+  "hash": 1980316426,
+  "moves": 248,
+  "phase": "lost",
+  "floor": 9
+ },
+ "long22/blade/3/t2/aid": {
+  "hash": 892336115,
+  "moves": 300,
+  "phase": "won",
+  "floor": 11
+ },
+ "long22/blade/4/t0/pass": {
+  "hash": 3871956191,
+  "moves": 203,
+  "phase": "won",
+  "floor": 11
+ },
+ "long22/blade/4/t0/aid": {
+  "hash": 1866197556,
+  "moves": 206,
+  "phase": "won",
+  "floor": 11
+ },
+ "long22/blade/4/t2/pass": {
+  "hash": 2818630006,
+  "moves": 209,
+  "phase": "lost",
+  "floor": 11
+ },
+ "long22/blade/4/t2/aid": {
+  "hash": 36006424,
+  "moves": 206,
+  "phase": "won",
+  "floor": 11
+ },
+ "long22/blade/5/t0/pass": {
+  "hash": 4015759893,
+  "moves": 217,
+  "phase": "won",
+  "floor": 11
+ },
+ "long22/blade/5/t0/aid": {
+  "hash": 3370539230,
+  "moves": 215,
+  "phase": "won",
+  "floor": 11
+ },
+ "long22/blade/5/t2/pass": {
+  "hash": 2993948597,
+  "moves": 221,
+  "phase": "lost",
+  "floor": 11
+ },
+ "long22/blade/5/t2/aid": {
+  "hash": 1261023310,
+  "moves": 232,
+  "phase": "won",
+  "floor": 11
+ },
+ "long22/blade/6/t0/pass": {
+  "hash": 2962049029,
+  "moves": 223,
+  "phase": "won",
+  "floor": 11
+ },
+ "long22/blade/6/t2/pass": {
+  "hash": 147473785,
+  "moves": 214,
+  "phase": "won",
+  "floor": 11
+ },
+ "long22/blade/7/t0/pass": {
+  "hash": 1097035616,
+  "moves": 308,
+  "phase": "won",
+  "floor": 11
+ },
+ "long22/blade/7/t2/pass": {
+  "hash": 1979313518,
+  "moves": 90,
+  "phase": "lost",
+  "floor": 8
+ },
+ "long22/blade/8/t0/pass": {
+  "hash": 3018387565,
+  "moves": 271,
+  "phase": "won",
+  "floor": 11
+ },
+ "long22/blade/8/t2/pass": {
+  "hash": 930760081,
+  "moves": 220,
+  "phase": "lost",
+  "floor": 7
+ },
+ "long22/blade/9/t0/pass": {
+  "hash": 1558757283,
+  "moves": 234,
+  "phase": "won",
+  "floor": 11
+ },
+ "long22/blade/9/t2/pass": {
+  "hash": 2331040707,
+  "moves": 218,
+  "phase": "lost",
+  "floor": 11
+ },
+ "long22/blade/10/t0/pass": {
+  "hash": 177246571,
+  "moves": 249,
+  "phase": "won",
+  "floor": 11
+ },
+ "long22/blade/10/t2/pass": {
+  "hash": 1152227557,
+  "moves": 224,
+  "phase": "lost",
+  "floor": 9
+ },
+ "long22/blade/11/t0/pass": {
+  "hash": 1244061537,
+  "moves": 262,
+  "phase": "won",
+  "floor": 11
+ },
+ "long22/blade/11/t2/pass": {
+  "hash": 1176350771,
+  "moves": 191,
+  "phase": "lost",
+  "floor": 5
+ },
+ "long22/talisman/0/t0/pass": {
+  "hash": 1344869612,
+  "moves": 169,
+  "phase": "lost",
+  "floor": 4
+ },
+ "long22/talisman/0/t0/aid": {
+  "hash": 3381451908,
+  "moves": 308,
+  "phase": "won",
+  "floor": 11
+ },
+ "long22/talisman/0/t2/pass": {
+  "hash": 1206222029,
+  "moves": 150,
+  "phase": "lost",
+  "floor": 2
+ },
+ "long22/talisman/0/t2/aid": {
+  "hash": 2351652288,
+  "moves": 157,
+  "phase": "lost",
+  "floor": 2
+ },
+ "long22/talisman/1/t0/pass": {
+  "hash": 3718418429,
+  "moves": 237,
+  "phase": "won",
+  "floor": 11
+ },
+ "long22/talisman/1/t0/aid": {
+  "hash": 606181126,
+  "moves": 242,
+  "phase": "won",
+  "floor": 11
+ },
+ "long22/talisman/1/t2/pass": {
+  "hash": 131192342,
+  "moves": 241,
+  "phase": "won",
+  "floor": 11
+ },
+ "long22/talisman/1/t2/aid": {
+  "hash": 2740279106,
+  "moves": 65,
+  "phase": "lost",
+  "floor": 8
+ },
+ "long22/talisman/2/t0/pass": {
+  "hash": 4176040228,
+  "moves": 240,
+  "phase": "lost",
+  "floor": 11
+ },
+ "long22/talisman/2/t0/aid": {
+  "hash": 2158504445,
+  "moves": 250,
+  "phase": "lost",
+  "floor": 11
+ },
+ "long22/talisman/2/t2/pass": {
+  "hash": 144609742,
+  "moves": 209,
+  "phase": "lost",
+  "floor": 8
+ },
+ "long22/talisman/2/t2/aid": {
+  "hash": 3871267524,
+  "moves": 209,
+  "phase": "lost",
+  "floor": 8
+ },
+ "long22/talisman/3/t0/pass": {
+  "hash": 1175093511,
+  "moves": 299,
+  "phase": "won",
+  "floor": 11
+ },
+ "long22/talisman/3/t0/aid": {
+  "hash": 2587764274,
+  "moves": 296,
+  "phase": "won",
+  "floor": 11
+ },
+ "long22/talisman/3/t2/pass": {
+  "hash": 2735776113,
+  "moves": 72,
+  "phase": "lost",
+  "floor": 8
+ },
+ "long22/talisman/3/t2/aid": {
+  "hash": 699711428,
+  "moves": 69,
+  "phase": "lost",
+  "floor": 8
+ },
+ "long22/talisman/4/t0/pass": {
+  "hash": 2391540743,
+  "moves": 228,
+  "phase": "won",
+  "floor": 11
+ },
+ "long22/talisman/4/t0/aid": {
+  "hash": 1562747550,
+  "moves": 235,
+  "phase": "won",
+  "floor": 11
+ },
+ "long22/talisman/4/t2/pass": {
+  "hash": 1109745967,
+  "moves": 227,
+  "phase": "won",
+  "floor": 11
+ },
+ "long22/talisman/4/t2/aid": {
+  "hash": 1135726245,
+  "moves": 234,
+  "phase": "won",
+  "floor": 11
+ },
+ "long22/talisman/5/t0/pass": {
+  "hash": 1309350890,
+  "moves": 183,
+  "phase": "lost",
+  "floor": 5
+ },
+ "long22/talisman/5/t0/aid": {
+  "hash": 1672199124,
+  "moves": 234,
+  "phase": "won",
+  "floor": 11
+ },
+ "long22/talisman/5/t2/pass": {
+  "hash": 1962264343,
+  "moves": 114,
+  "phase": "lost",
+  "floor": 11
+ },
+ "long22/talisman/5/t2/aid": {
+  "hash": 1441113712,
+  "moves": 188,
+  "phase": "lost",
+  "floor": 5
+ },
+ "long22/talisman/6/t0/pass": {
+  "hash": 292872061,
+  "moves": 233,
+  "phase": "won",
+  "floor": 11
+ },
+ "long22/talisman/6/t2/pass": {
+  "hash": 3407352928,
+  "moves": 249,
+  "phase": "won",
+  "floor": 11
+ },
+ "long22/talisman/7/t0/pass": {
+  "hash": 1525585924,
+  "moves": 149,
+  "phase": "lost",
+  "floor": 11
+ },
+ "long22/talisman/7/t2/pass": {
+  "hash": 2841001278,
+  "moves": 96,
+  "phase": "lost",
+  "floor": 8
+ },
+ "long22/talisman/8/t0/pass": {
+  "hash": 1129809256,
+  "moves": 270,
+  "phase": "lost",
+  "floor": 11
+ },
+ "long22/talisman/8/t2/pass": {
+  "hash": 1188020130,
+  "moves": 228,
+  "phase": "lost",
+  "floor": 8
+ },
+ "long22/talisman/9/t0/pass": {
+  "hash": 4154143499,
+  "moves": 180,
+  "phase": "lost",
+  "floor": 9
+ },
+ "long22/talisman/9/t2/pass": {
+  "hash": 688115277,
+  "moves": 146,
+  "phase": "lost",
+  "floor": 4
+ },
+ "long22/talisman/10/t0/pass": {
+  "hash": 2786078544,
+  "moves": 258,
+  "phase": "won",
+  "floor": 11
+ },
+ "long22/talisman/10/t2/pass": {
+  "hash": 2567208997,
+  "moves": 247,
+  "phase": "lost",
+  "floor": 11
+ },
+ "long22/talisman/11/t0/pass": {
+  "hash": 2763507395,
+  "moves": 279,
+  "phase": "won",
+  "floor": 11
+ },
+ "long22/talisman/11/t2/pass": {
+  "hash": 2452269121,
+  "moves": 89,
+  "phase": "lost",
+  "floor": 10
+ },
+ "v3_11/blade/0/t0/pass": {
+  "hash": 2901817708,
+  "moves": 129,
+  "phase": "won",
+  "floor": 11
+ },
+ "v3_11/blade/0/t0/aid": {
+  "hash": 357567752,
+  "moves": 132,
+  "phase": "won",
+  "floor": 11
+ },
+ "v3_11/blade/0/t2/pass": {
+  "hash": 2553281737,
+  "moves": 131,
+  "phase": "won",
+  "floor": 11
+ },
+ "v3_11/blade/0/t2/aid": {
+  "hash": 72830649,
+  "moves": 137,
+  "phase": "won",
+  "floor": 11
+ },
+ "v3_11/blade/1/t0/pass": {
+  "hash": 1668478915,
+  "moves": 117,
+  "phase": "won",
+  "floor": 11
+ },
+ "v3_11/blade/1/t0/aid": {
+  "hash": 424976579,
+  "moves": 101,
+  "phase": "won",
+  "floor": 11
+ },
+ "v3_11/blade/1/t2/pass": {
+  "hash": 2330469107,
+  "moves": 119,
+  "phase": "won",
+  "floor": 11
+ },
+ "v3_11/blade/1/t2/aid": {
+  "hash": 1100162982,
+  "moves": 103,
+  "phase": "won",
+  "floor": 11
+ },
+ "v3_11/blade/2/t0/pass": {
+  "hash": 4125468502,
+  "moves": 127,
+  "phase": "won",
+  "floor": 11
+ },
+ "v3_11/blade/2/t0/aid": {
+  "hash": 4125468502,
+  "moves": 127,
+  "phase": "won",
+  "floor": 11
+ },
+ "v3_11/blade/2/t2/pass": {
+  "hash": 2498615319,
+  "moves": 124,
+  "phase": "won",
+  "floor": 11
+ },
+ "v3_11/blade/2/t2/aid": {
+  "hash": 2498615319,
+  "moves": 124,
+  "phase": "won",
+  "floor": 11
+ },
+ "v3_11/blade/3/t0/pass": {
+  "hash": 2515596195,
+  "moves": 130,
+  "phase": "won",
+  "floor": 11
+ },
+ "v3_11/blade/3/t0/aid": {
+  "hash": 278897066,
+  "moves": 111,
+  "phase": "won",
+  "floor": 11
+ },
+ "v3_11/blade/3/t2/pass": {
+  "hash": 232758850,
+  "moves": 128,
+  "phase": "lost",
+  "floor": 11
+ },
+ "v3_11/blade/3/t2/aid": {
+  "hash": 845637072,
+  "moves": 114,
+  "phase": "won",
+  "floor": 11
+ },
+ "v3_11/blade/4/t0/pass": {
+  "hash": 974750368,
+  "moves": 112,
+  "phase": "won",
+  "floor": 11
+ },
+ "v3_11/blade/4/t0/aid": {
+  "hash": 974750368,
+  "moves": 112,
+  "phase": "won",
+  "floor": 11
+ },
+ "v3_11/blade/4/t2/pass": {
+  "hash": 3994810398,
+  "moves": 112,
+  "phase": "won",
+  "floor": 11
+ },
+ "v3_11/blade/4/t2/aid": {
+  "hash": 3994810398,
+  "moves": 112,
+  "phase": "won",
+  "floor": 11
+ },
+ "v3_11/blade/5/t0/pass": {
+  "hash": 32039460,
+  "moves": 117,
+  "phase": "won",
+  "floor": 11
+ },
+ "v3_11/blade/5/t0/aid": {
+  "hash": 1266738047,
+  "moves": 116,
+  "phase": "won",
+  "floor": 11
+ },
+ "v3_11/blade/5/t2/pass": {
+  "hash": 4263913500,
+  "moves": 114,
+  "phase": "lost",
+  "floor": 11
+ },
+ "v3_11/blade/5/t2/aid": {
+  "hash": 749058331,
+  "moves": 123,
+  "phase": "won",
+  "floor": 11
+ },
+ "v3_11/blade/6/t0/pass": {
+  "hash": 2039475525,
+  "moves": 112,
+  "phase": "won",
+  "floor": 11
+ },
+ "v3_11/blade/6/t2/pass": {
+  "hash": 3915437514,
+  "moves": 114,
+  "phase": "won",
+  "floor": 11
+ },
+ "v3_11/blade/7/t0/pass": {
+  "hash": 3071903171,
+  "moves": 150,
+  "phase": "won",
+  "floor": 11
+ },
+ "v3_11/blade/7/t2/pass": {
+  "hash": 1332578898,
+  "moves": 145,
+  "phase": "lost",
+  "floor": 11
+ },
+ "v3_11/blade/8/t0/pass": {
+  "hash": 2885546553,
+  "moves": 107,
+  "phase": "won",
+  "floor": 11
+ },
+ "v3_11/blade/8/t2/pass": {
+  "hash": 3563352839,
+  "moves": 110,
+  "phase": "won",
+  "floor": 11
+ },
+ "v3_11/blade/9/t0/pass": {
+  "hash": 3668900265,
+  "moves": 109,
+  "phase": "won",
+  "floor": 11
+ },
+ "v3_11/blade/9/t2/pass": {
+  "hash": 2363503621,
+  "moves": 115,
+  "phase": "won",
+  "floor": 11
+ },
+ "v3_11/blade/10/t0/pass": {
+  "hash": 1756680168,
+  "moves": 103,
+  "phase": "won",
+  "floor": 11
+ },
+ "v3_11/blade/10/t2/pass": {
+  "hash": 1817773611,
+  "moves": 102,
+  "phase": "won",
+  "floor": 11
+ },
+ "v3_11/blade/11/t0/pass": {
+  "hash": 1786927645,
+  "moves": 136,
+  "phase": "won",
+  "floor": 11
+ },
+ "v3_11/blade/11/t2/pass": {
+  "hash": 3793481791,
+  "moves": 144,
+  "phase": "won",
+  "floor": 11
+ },
+ "v3_11/talisman/0/t0/pass": {
+  "hash": 1943489127,
+  "moves": 123,
+  "phase": "won",
+  "floor": 11
+ },
+ "v3_11/talisman/0/t0/aid": {
+  "hash": 771604393,
+  "moves": 133,
+  "phase": "won",
+  "floor": 11
+ },
+ "v3_11/talisman/0/t2/pass": {
+  "hash": 4015950649,
+  "moves": 121,
+  "phase": "lost",
+  "floor": 11
+ },
+ "v3_11/talisman/0/t2/aid": {
+  "hash": 1949853773,
+  "moves": 136,
+  "phase": "won",
+  "floor": 11
+ },
+ "v3_11/talisman/1/t0/pass": {
+  "hash": 2087173209,
+  "moves": 90,
+  "phase": "lost",
+  "floor": 9
+ },
+ "v3_11/talisman/1/t0/aid": {
+  "hash": 2075237894,
+  "moves": 122,
+  "phase": "won",
+  "floor": 11
+ },
+ "v3_11/talisman/1/t2/pass": {
+  "hash": 940715379,
+  "moves": 46,
+  "phase": "lost",
+  "floor": 6
+ },
+ "v3_11/talisman/1/t2/aid": {
+  "hash": 4175777564,
+  "moves": 69,
+  "phase": "lost",
+  "floor": 8
+ },
+ "v3_11/talisman/2/t0/pass": {
+  "hash": 2755301400,
+  "moves": 116,
+  "phase": "won",
+  "floor": 11
+ },
+ "v3_11/talisman/2/t0/aid": {
+  "hash": 2755301400,
+  "moves": 116,
+  "phase": "won",
+  "floor": 11
+ },
+ "v3_11/talisman/2/t2/pass": {
+  "hash": 860391518,
+  "moves": 118,
+  "phase": "won",
+  "floor": 11
+ },
+ "v3_11/talisman/2/t2/aid": {
+  "hash": 860391518,
+  "moves": 118,
+  "phase": "won",
+  "floor": 11
+ },
+ "v3_11/talisman/3/t0/pass": {
+  "hash": 1702843719,
+  "moves": 127,
+  "phase": "won",
+  "floor": 11
+ },
+ "v3_11/talisman/3/t0/aid": {
+  "hash": 2905105325,
+  "moves": 129,
+  "phase": "won",
+  "floor": 11
+ },
+ "v3_11/talisman/3/t2/pass": {
+  "hash": 1467678282,
+  "moves": 117,
+  "phase": "lost",
+  "floor": 11
+ },
+ "v3_11/talisman/3/t2/aid": {
+  "hash": 194241564,
+  "moves": 130,
+  "phase": "won",
+  "floor": 11
+ },
+ "v3_11/talisman/4/t0/pass": {
+  "hash": 3234617617,
+  "moves": 123,
+  "phase": "won",
+  "floor": 11
+ },
+ "v3_11/talisman/4/t0/aid": {
+  "hash": 3234617617,
+  "moves": 123,
+  "phase": "won",
+  "floor": 11
+ },
+ "v3_11/talisman/4/t2/pass": {
+  "hash": 1395650971,
+  "moves": 120,
+  "phase": "won",
+  "floor": 11
+ },
+ "v3_11/talisman/4/t2/aid": {
+  "hash": 1395650971,
+  "moves": 120,
+  "phase": "won",
+  "floor": 11
+ },
+ "v3_11/talisman/5/t0/pass": {
+  "hash": 4126486732,
+  "moves": 127,
+  "phase": "won",
+  "floor": 11
+ },
+ "v3_11/talisman/5/t0/aid": {
+  "hash": 2033203401,
+  "moves": 127,
+  "phase": "won",
+  "floor": 11
+ },
+ "v3_11/talisman/5/t2/pass": {
+  "hash": 3199049776,
+  "moves": 123,
+  "phase": "lost",
+  "floor": 11
+ },
+ "v3_11/talisman/5/t2/aid": {
+  "hash": 3969065314,
+  "moves": 128,
+  "phase": "won",
+  "floor": 11
+ },
+ "v3_11/talisman/6/t0/pass": {
+  "hash": 1953482238,
+  "moves": 112,
+  "phase": "won",
+  "floor": 11
+ },
+ "v3_11/talisman/6/t2/pass": {
+  "hash": 3101380816,
+  "moves": 115,
+  "phase": "won",
+  "floor": 11
+ },
+ "v3_11/talisman/7/t0/pass": {
+  "hash": 2681803761,
+  "moves": 160,
+  "phase": "won",
+  "floor": 11
+ },
+ "v3_11/talisman/7/t2/pass": {
+  "hash": 3608629251,
+  "moves": 163,
+  "phase": "won",
+  "floor": 11
+ },
+ "v3_11/talisman/8/t0/pass": {
+  "hash": 3464388574,
+  "moves": 99,
+  "phase": "won",
+  "floor": 11
+ },
+ "v3_11/talisman/8/t2/pass": {
+  "hash": 2162409887,
+  "moves": 98,
+  "phase": "won",
+  "floor": 11
+ },
+ "v3_11/talisman/9/t0/pass": {
+  "hash": 3333988445,
+  "moves": 98,
+  "phase": "won",
+  "floor": 11
+ },
+ "v3_11/talisman/9/t2/pass": {
+  "hash": 370851344,
+  "moves": 102,
+  "phase": "won",
+  "floor": 11
+ },
+ "v3_11/talisman/10/t0/pass": {
+  "hash": 2556375763,
+  "moves": 100,
+  "phase": "won",
+  "floor": 11
+ },
+ "v3_11/talisman/10/t2/pass": {
+  "hash": 4208966646,
+  "moves": 101,
+  "phase": "won",
+  "floor": 11
+ },
+ "v3_11/talisman/11/t0/pass": {
+  "hash": 2955402356,
+  "moves": 123,
+  "phase": "won",
+  "floor": 11
+ },
+ "v3_11/talisman/11/t2/pass": {
+  "hash": 2484281232,
+  "moves": 127,
+  "phase": "won",
+  "floor": 11
+ },
+ "v3_22/blade/0/t0/pass": {
+  "hash": 410939450,
+  "moves": 339,
+  "phase": "won",
+  "floor": 11
+ },
+ "v3_22/blade/0/t0/aid": {
+  "hash": 2708801361,
+  "moves": 321,
+  "phase": "won",
+  "floor": 11
+ },
+ "v3_22/blade/0/t2/pass": {
+  "hash": 2819774142,
+  "moves": 187,
+  "phase": "lost",
+  "floor": 4
+ },
+ "v3_22/blade/0/t2/aid": {
+  "hash": 1820752450,
+  "moves": 341,
+  "phase": "won",
+  "floor": 11
+ },
+ "v3_22/blade/1/t0/pass": {
+  "hash": 2727450160,
+  "moves": 235,
+  "phase": "won",
+  "floor": 11
+ },
+ "v3_22/blade/1/t0/aid": {
+  "hash": 4263876830,
+  "moves": 214,
+  "phase": "won",
+  "floor": 11
+ },
+ "v3_22/blade/1/t2/pass": {
+  "hash": 3966405539,
+  "moves": 235,
+  "phase": "lost",
+  "floor": 11
+ },
+ "v3_22/blade/1/t2/aid": {
+  "hash": 3235979605,
+  "moves": 220,
+  "phase": "won",
+  "floor": 11
+ },
+ "v3_22/blade/2/t0/pass": {
+  "hash": 3853573014,
+  "moves": 279,
+  "phase": "won",
+  "floor": 11
+ },
+ "v3_22/blade/2/t0/aid": {
+  "hash": 393170792,
+  "moves": 272,
+  "phase": "won",
+  "floor": 11
+ },
+ "v3_22/blade/2/t2/pass": {
+  "hash": 2091693353,
+  "moves": 276,
+  "phase": "won",
+  "floor": 11
+ },
+ "v3_22/blade/2/t2/aid": {
+  "hash": 2451786534,
+  "moves": 270,
+  "phase": "won",
+  "floor": 11
+ },
+ "v3_22/blade/3/t0/pass": {
+  "hash": 134615774,
+  "moves": 304,
+  "phase": "won",
+  "floor": 11
+ },
+ "v3_22/blade/3/t0/aid": {
+  "hash": 2884358795,
+  "moves": 270,
+  "phase": "won",
+  "floor": 11
+ },
+ "v3_22/blade/3/t2/pass": {
+  "hash": 3632665490,
+  "moves": 128,
+  "phase": "lost",
+  "floor": 11
+ },
+ "v3_22/blade/3/t2/aid": {
+  "hash": 3632542199,
+  "moves": 274,
+  "phase": "won",
+  "floor": 11
+ },
+ "v3_22/blade/4/t0/pass": {
+  "hash": 2245133572,
+  "moves": 255,
+  "phase": "won",
+  "floor": 11
+ },
+ "v3_22/blade/4/t0/aid": {
+  "hash": 735098758,
+  "moves": 252,
+  "phase": "won",
+  "floor": 11
+ },
+ "v3_22/blade/4/t2/pass": {
+  "hash": 1645751716,
+  "moves": 256,
+  "phase": "won",
+  "floor": 11
+ },
+ "v3_22/blade/4/t2/aid": {
+  "hash": 216936619,
+  "moves": 251,
+  "phase": "won",
+  "floor": 11
+ },
+ "v3_22/blade/5/t0/pass": {
+  "hash": 1754128572,
+  "moves": 279,
+  "phase": "won",
+  "floor": 11
+ },
+ "v3_22/blade/5/t0/aid": {
+  "hash": 3285986142,
+  "moves": 275,
+  "phase": "won",
+  "floor": 11
+ },
+ "v3_22/blade/5/t2/pass": {
+  "hash": 3502863764,
+  "moves": 114,
+  "phase": "lost",
+  "floor": 11
+ },
+ "v3_22/blade/5/t2/aid": {
+  "hash": 3991087661,
+  "moves": 267,
+  "phase": "lost",
+  "floor": 11
+ },
+ "v3_22/blade/6/t0/pass": {
+  "hash": 1184652349,
+  "moves": 248,
+  "phase": "won",
+  "floor": 11
+ },
+ "v3_22/blade/6/t2/pass": {
+  "hash": 3607973418,
+  "moves": 261,
+  "phase": "won",
+  "floor": 11
+ },
+ "v3_22/blade/7/t0/pass": {
+  "hash": 2994022021,
+  "moves": 307,
+  "phase": "won",
+  "floor": 11
+ },
+ "v3_22/blade/7/t2/pass": {
+  "hash": 723635042,
+  "moves": 145,
+  "phase": "lost",
+  "floor": 11
+ },
+ "v3_22/blade/8/t0/pass": {
+  "hash": 1732648718,
+  "moves": 310,
+  "phase": "won",
+  "floor": 11
+ },
+ "v3_22/blade/8/t2/pass": {
+  "hash": 643274949,
+  "moves": 334,
+  "phase": "lost",
+  "floor": 11
+ },
+ "v3_22/blade/9/t0/pass": {
+  "hash": 328271757,
+  "moves": 274,
+  "phase": "won",
+  "floor": 11
+ },
+ "v3_22/blade/9/t2/pass": {
+  "hash": 413743385,
+  "moves": 222,
+  "phase": "lost",
+  "floor": 9
+ },
+ "v3_22/blade/10/t0/pass": {
+  "hash": 3828599360,
+  "moves": 267,
+  "phase": "won",
+  "floor": 11
+ },
+ "v3_22/blade/10/t2/pass": {
+  "hash": 3557833265,
+  "moves": 287,
+  "phase": "lost",
+  "floor": 11
+ },
+ "v3_22/blade/11/t0/pass": {
+  "hash": 2599260392,
+  "moves": 340,
+  "phase": "won",
+  "floor": 11
+ },
+ "v3_22/blade/11/t2/pass": {
+  "hash": 1978139867,
+  "moves": 251,
+  "phase": "lost",
+  "floor": 5
+ },
+ "v3_22/talisman/0/t0/pass": {
+  "hash": 1577790313,
+  "moves": 202,
+  "phase": "lost",
+  "floor": 4
+ },
+ "v3_22/talisman/0/t0/aid": {
+  "hash": 3458711305,
+  "moves": 199,
+  "phase": "lost",
+  "floor": 4
+ },
+ "v3_22/talisman/0/t2/pass": {
+  "hash": 2559587297,
+  "moves": 121,
+  "phase": "lost",
+  "floor": 11
+ },
+ "v3_22/talisman/0/t2/aid": {
+  "hash": 263317330,
+  "moves": 187,
+  "phase": "lost",
+  "floor": 2
+ },
+ "v3_22/talisman/1/t0/pass": {
+  "hash": 1334090821,
+  "moves": 90,
+  "phase": "lost",
+  "floor": 9
+ },
+ "v3_22/talisman/1/t0/aid": {
+  "hash": 515991198,
+  "moves": 254,
+  "phase": "lost",
+  "floor": 11
+ },
+ "v3_22/talisman/1/t2/pass": {
+  "hash": 3344760999,
+  "moves": 46,
+  "phase": "lost",
+  "floor": 6
+ },
+ "v3_22/talisman/1/t2/aid": {
+  "hash": 3709849336,
+  "moves": 69,
+  "phase": "lost",
+  "floor": 8
+ },
+ "v3_22/talisman/2/t0/pass": {
+  "hash": 3048860253,
+  "moves": 209,
+  "phase": "lost",
+  "floor": 8
+ },
+ "v3_22/talisman/2/t0/aid": {
+  "hash": 1326363790,
+  "moves": 209,
+  "phase": "lost",
+  "floor": 8
+ },
+ "v3_22/talisman/2/t2/pass": {
+  "hash": 3239429533,
+  "moves": 270,
+  "phase": "lost",
+  "floor": 11
+ },
+ "v3_22/talisman/2/t2/aid": {
+  "hash": 3802031119,
+  "moves": 263,
+  "phase": "lost",
+  "floor": 11
+ },
+ "v3_22/talisman/3/t0/pass": {
+  "hash": 209791906,
+  "moves": 274,
+  "phase": "lost",
+  "floor": 9
+ },
+ "v3_22/talisman/3/t0/aid": {
+  "hash": 1286593276,
+  "moves": 309,
+  "phase": "lost",
+  "floor": 11
+ },
+ "v3_22/talisman/3/t2/pass": {
+  "hash": 3489115534,
+  "moves": 117,
+  "phase": "lost",
+  "floor": 11
+ },
+ "v3_22/talisman/3/t2/aid": {
+  "hash": 3190543633,
+  "moves": 195,
+  "phase": "lost",
+  "floor": 4
+ },
+ "v3_22/talisman/4/t0/pass": {
+  "hash": 1424828585,
+  "moves": 278,
+  "phase": "won",
+  "floor": 11
+ },
+ "v3_22/talisman/4/t0/aid": {
+  "hash": 1866609429,
+  "moves": 278,
+  "phase": "won",
+  "floor": 11
+ },
+ "v3_22/talisman/4/t2/pass": {
+  "hash": 4097552765,
+  "moves": 289,
+  "phase": "won",
+  "floor": 11
+ },
+ "v3_22/talisman/4/t2/aid": {
+  "hash": 655715906,
+  "moves": 283,
+  "phase": "won",
+  "floor": 11
+ },
+ "v3_22/talisman/5/t0/pass": {
+  "hash": 4164229755,
+  "moves": 272,
+  "phase": "lost",
+  "floor": 11
+ },
+ "v3_22/talisman/5/t0/aid": {
+  "hash": 2983376770,
+  "moves": 278,
+  "phase": "won",
+  "floor": 11
+ },
+ "v3_22/talisman/5/t2/pass": {
+  "hash": 3276374712,
+  "moves": 123,
+  "phase": "lost",
+  "floor": 11
+ },
+ "v3_22/talisman/5/t2/aid": {
+  "hash": 4121091970,
+  "moves": 283,
+  "phase": "won",
+  "floor": 11
+ },
+ "v3_22/talisman/6/t0/pass": {
+  "hash": 1006723529,
+  "moves": 286,
+  "phase": "won",
+  "floor": 11
+ },
+ "v3_22/talisman/6/t2/pass": {
+  "hash": 482177403,
+  "moves": 288,
+  "phase": "won",
+  "floor": 11
+ },
+ "v3_22/talisman/7/t0/pass": {
+  "hash": 1719340990,
+  "moves": 339,
+  "phase": "won",
+  "floor": 11
+ },
+ "v3_22/talisman/7/t2/pass": {
+  "hash": 769865553,
+  "moves": 349,
+  "phase": "won",
+  "floor": 11
+ },
+ "v3_22/talisman/8/t0/pass": {
+  "hash": 2582289419,
+  "moves": 293,
+  "phase": "won",
+  "floor": 11
+ },
+ "v3_22/talisman/8/t2/pass": {
+  "hash": 3474564472,
+  "moves": 183,
+  "phase": "lost",
+  "floor": 5
+ },
+ "v3_22/talisman/9/t0/pass": {
+  "hash": 3738128290,
+  "moves": 240,
+  "phase": "lost",
+  "floor": 11
+ },
+ "v3_22/talisman/9/t2/pass": {
+  "hash": 4183697423,
+  "moves": 161,
+  "phase": "lost",
+  "floor": 4
+ },
+ "v3_22/talisman/10/t0/pass": {
+  "hash": 2715512644,
+  "moves": 286,
+  "phase": "won",
+  "floor": 11
+ },
+ "v3_22/talisman/10/t2/pass": {
+  "hash": 1946440981,
+  "moves": 283,
+  "phase": "lost",
+  "floor": 11
+ },
+ "v3_22/talisman/11/t0/pass": {
+  "hash": 1971453191,
+  "moves": 233,
+  "phase": "lost",
+  "floor": 5
+ },
+ "v3_22/talisman/11/t2/pass": {
+  "hash": 843468830,
+  "moves": 206,
+  "phase": "lost",
+  "floor": 4
+ },
+ "epic33/blade/0/t0/pass": {
+  "hash": 4024223180,
+  "moves": 509,
+  "phase": "lost",
+  "floor": 11
+ },
+ "epic33/blade/0/t0/aid": {
+  "hash": 3725897377,
+  "moves": 511,
+  "phase": "won",
+  "floor": 11
+ },
+ "epic33/blade/0/t2/pass": {
+  "hash": 677013676,
+  "moves": 187,
+  "phase": "lost",
+  "floor": 4
+ },
+ "epic33/blade/0/t2/aid": {
+  "hash": 702022285,
+  "moves": 516,
+  "phase": "lost",
+  "floor": 11
+ },
+ "epic33/blade/1/t0/pass": {
+  "hash": 3924985407,
+  "moves": 414,
+  "phase": "won",
+  "floor": 11
+ },
+ "epic33/blade/1/t0/aid": {
+  "hash": 2447582092,
+  "moves": 362,
+  "phase": "won",
+  "floor": 11
+ },
+ "epic33/blade/1/t2/pass": {
+  "hash": 1382109309,
+  "moves": 235,
+  "phase": "lost",
+  "floor": 11
+ },
+ "epic33/blade/1/t2/aid": {
+  "hash": 1354188679,
+  "moves": 366,
+  "phase": "won",
+  "floor": 11
+ },
+ "epic33/blade/2/t0/pass": {
+  "hash": 1014320411,
+  "moves": 465,
+  "phase": "won",
+  "floor": 11
+ },
+ "epic33/blade/2/t0/aid": {
+  "hash": 490080746,
+  "moves": 467,
+  "phase": "won",
+  "floor": 11
+ },
+ "epic33/blade/2/t2/pass": {
+  "hash": 1319407839,
+  "moves": 467,
+  "phase": "won",
+  "floor": 11
+ },
+ "epic33/blade/2/t2/aid": {
+  "hash": 3064543618,
+  "moves": 472,
+  "phase": "won",
+  "floor": 11
+ },
+ "epic33/blade/3/t0/pass": {
+  "hash": 3761577102,
+  "moves": 459,
+  "phase": "lost",
+  "floor": 11
+ },
+ "epic33/blade/3/t0/aid": {
+  "hash": 3502980638,
+  "moves": 393,
+  "phase": "won",
+  "floor": 11
+ },
+ "epic33/blade/3/t2/pass": {
+  "hash": 811857861,
+  "moves": 128,
+  "phase": "lost",
+  "floor": 11
+ },
+ "epic33/blade/3/t2/aid": {
+  "hash": 4034826595,
+  "moves": 406,
+  "phase": "won",
+  "floor": 11
+ },
+ "epic33/blade/4/t0/pass": {
+  "hash": 909878931,
+  "moves": 390,
+  "phase": "lost",
+  "floor": 11
+ },
+ "epic33/blade/4/t0/aid": {
+  "hash": 3549081290,
+  "moves": 407,
+  "phase": "won",
+  "floor": 11
+ },
+ "epic33/blade/4/t2/pass": {
+  "hash": 2477132413,
+  "moves": 377,
+  "phase": "lost",
+  "floor": 11
+ },
+ "epic33/blade/4/t2/aid": {
+  "hash": 2740480618,
+  "moves": 417,
+  "phase": "won",
+  "floor": 11
+ },
+ "epic33/blade/5/t0/pass": {
+  "hash": 10219107,
+  "moves": 424,
+  "phase": "lost",
+  "floor": 11
+ },
+ "epic33/blade/5/t0/aid": {
+  "hash": 4018359843,
+  "moves": 416,
+  "phase": "lost",
+  "floor": 11
+ },
+ "epic33/blade/5/t2/pass": {
+  "hash": 648008443,
+  "moves": 114,
+  "phase": "lost",
+  "floor": 11
+ },
+ "epic33/blade/5/t2/aid": {
+  "hash": 3500963873,
+  "moves": 267,
+  "phase": "lost",
+  "floor": 11
+ },
+ "epic33/blade/6/t0/pass": {
+  "hash": 3687952919,
+  "moves": 429,
+  "phase": "won",
+  "floor": 11
+ },
+ "epic33/blade/6/t2/pass": {
+  "hash": 3303487284,
+  "moves": 382,
+  "phase": "lost",
+  "floor": 7
+ },
+ "epic33/blade/7/t0/pass": {
+  "hash": 2575166483,
+  "moves": 443,
+  "phase": "won",
+  "floor": 11
+ },
+ "epic33/blade/7/t2/pass": {
+  "hash": 1826442532,
+  "moves": 145,
+  "phase": "lost",
+  "floor": 11
+ },
+ "epic33/blade/8/t0/pass": {
+  "hash": 3008834813,
+  "moves": 452,
+  "phase": "won",
+  "floor": 11
+ },
+ "epic33/blade/8/t2/pass": {
+  "hash": 1337151480,
+  "moves": 334,
+  "phase": "lost",
+  "floor": 11
+ },
+ "epic33/blade/9/t0/pass": {
+  "hash": 1940211579,
+  "moves": 453,
+  "phase": "won",
+  "floor": 11
+ },
+ "epic33/blade/9/t2/pass": {
+  "hash": 369122072,
+  "moves": 222,
+  "phase": "lost",
+  "floor": 9
+ },
+ "epic33/blade/10/t0/pass": {
+  "hash": 1604026861,
+  "moves": 487,
+  "phase": "won",
+  "floor": 11
+ },
+ "epic33/blade/10/t2/pass": {
+  "hash": 508725389,
+  "moves": 287,
+  "phase": "lost",
+  "floor": 11
+ },
+ "epic33/blade/11/t0/pass": {
+  "hash": 3617473914,
+  "moves": 461,
+  "phase": "won",
+  "floor": 11
+ },
+ "epic33/blade/11/t2/pass": {
+  "hash": 1115539789,
+  "moves": 251,
+  "phase": "lost",
+  "floor": 5
+ },
+ "epic33/talisman/0/t0/pass": {
+  "hash": 2378907038,
+  "moves": 202,
+  "phase": "lost",
+  "floor": 4
+ },
+ "epic33/talisman/0/t0/aid": {
+  "hash": 3506496141,
+  "moves": 199,
+  "phase": "lost",
+  "floor": 4
+ },
+ "epic33/talisman/0/t2/pass": {
+  "hash": 2678424025,
+  "moves": 121,
+  "phase": "lost",
+  "floor": 11
+ },
+ "epic33/talisman/0/t2/aid": {
+  "hash": 4113811434,
+  "moves": 187,
+  "phase": "lost",
+  "floor": 2
+ },
+ "epic33/talisman/1/t0/pass": {
+  "hash": 4090125970,
+  "moves": 90,
+  "phase": "lost",
+  "floor": 9
+ },
+ "epic33/talisman/1/t0/aid": {
+  "hash": 2356750503,
+  "moves": 254,
+  "phase": "lost",
+  "floor": 11
+ },
+ "epic33/talisman/1/t2/pass": {
+  "hash": 3211743532,
+  "moves": 46,
+  "phase": "lost",
+  "floor": 6
+ },
+ "epic33/talisman/1/t2/aid": {
+  "hash": 1175364032,
+  "moves": 69,
+  "phase": "lost",
+  "floor": 8
+ },
+ "epic33/talisman/2/t0/pass": {
+  "hash": 3733215843,
+  "moves": 209,
+  "phase": "lost",
+  "floor": 8
+ },
+ "epic33/talisman/2/t0/aid": {
+  "hash": 3451497308,
+  "moves": 209,
+  "phase": "lost",
+  "floor": 8
+ },
+ "epic33/talisman/2/t2/pass": {
+  "hash": 3687873794,
+  "moves": 270,
+  "phase": "lost",
+  "floor": 11
+ },
+ "epic33/talisman/2/t2/aid": {
+  "hash": 1739277797,
+  "moves": 263,
+  "phase": "lost",
+  "floor": 11
+ },
+ "epic33/talisman/3/t0/pass": {
+  "hash": 959875779,
+  "moves": 274,
+  "phase": "lost",
+  "floor": 9
+ },
+ "epic33/talisman/3/t0/aid": {
+  "hash": 2231479576,
+  "moves": 309,
+  "phase": "lost",
+  "floor": 11
+ },
+ "epic33/talisman/3/t2/pass": {
+  "hash": 461982302,
+  "moves": 117,
+  "phase": "lost",
+  "floor": 11
+ },
+ "epic33/talisman/3/t2/aid": {
+  "hash": 2721849461,
+  "moves": 195,
+  "phase": "lost",
+  "floor": 4
+ },
+ "epic33/talisman/4/t0/pass": {
+  "hash": 2669303042,
+  "moves": 440,
+  "phase": "won",
+  "floor": 11
+ },
+ "epic33/talisman/4/t0/aid": {
+  "hash": 1061973022,
+  "moves": 433,
+  "phase": "won",
+  "floor": 11
+ },
+ "epic33/talisman/4/t2/pass": {
+  "hash": 1518843601,
+  "moves": 476,
+  "phase": "won",
+  "floor": 11
+ },
+ "epic33/talisman/4/t2/aid": {
+  "hash": 443753334,
+  "moves": 468,
+  "phase": "won",
+  "floor": 11
+ },
+ "epic33/talisman/5/t0/pass": {
+  "hash": 31755646,
+  "moves": 272,
+  "phase": "lost",
+  "floor": 11
+ },
+ "epic33/talisman/5/t0/aid": {
+  "hash": 121554696,
+  "moves": 399,
+  "phase": "lost",
+  "floor": 11
+ },
+ "epic33/talisman/5/t2/pass": {
+  "hash": 1515586172,
+  "moves": 123,
+  "phase": "lost",
+  "floor": 11
+ },
+ "epic33/talisman/5/t2/aid": {
+  "hash": 1866393343,
+  "moves": 403,
+  "phase": "lost",
+  "floor": 11
+ },
+ "epic33/talisman/6/t0/pass": {
+  "hash": 249791121,
+  "moves": 487,
+  "phase": "won",
+  "floor": 11
+ },
+ "epic33/talisman/6/t2/pass": {
+  "hash": 2478427615,
+  "moves": 493,
+  "phase": "won",
+  "floor": 11
+ },
+ "epic33/talisman/7/t0/pass": {
+  "hash": 3942378071,
+  "moves": 501,
+  "phase": "won",
+  "floor": 11
+ },
+ "epic33/talisman/7/t2/pass": {
+  "hash": 3115238850,
+  "moves": 518,
+  "phase": "lost",
+  "floor": 11
+ },
+ "epic33/talisman/8/t0/pass": {
+  "hash": 1946142680,
+  "moves": 436,
+  "phase": "won",
+  "floor": 11
+ },
+ "epic33/talisman/8/t2/pass": {
+  "hash": 2197005556,
+  "moves": 183,
+  "phase": "lost",
+  "floor": 5
+ },
+ "epic33/talisman/9/t0/pass": {
+  "hash": 2344526449,
+  "moves": 240,
+  "phase": "lost",
+  "floor": 11
+ },
+ "epic33/talisman/9/t2/pass": {
+  "hash": 1031331393,
+  "moves": 161,
+  "phase": "lost",
+  "floor": 4
+ },
+ "epic33/talisman/10/t0/pass": {
+  "hash": 2826830346,
+  "moves": 514,
+  "phase": "lost",
+  "floor": 11
+ },
+ "epic33/talisman/10/t2/pass": {
+  "hash": 1083667663,
+  "moves": 283,
+  "phase": "lost",
+  "floor": 11
+ },
+ "epic33/talisman/11/t0/pass": {
+  "hash": 4064703887,
+  "moves": 233,
+  "phase": "lost",
+  "floor": 5
+ },
+ "epic33/talisman/11/t2/pass": {
+  "hash": 1101419653,
+  "moves": 206,
+  "phase": "lost",
+  "floor": 4
+ },
+ "draft/balanced/blade/0": {
+  "hash": 4024223180,
+  "moves": 509,
+  "phase": "lost",
+  "floor": 33
+ },
+ "draft/balanced/blade/1": {
+  "hash": 3924985407,
+  "moves": 414,
+  "phase": "won",
+  "floor": 33
+ },
+ "draft/balanced/blade/2": {
+  "hash": 1014320411,
+  "moves": 465,
+  "phase": "won",
+  "floor": 33
+ },
+ "draft/balanced/blade/3": {
+  "hash": 3761577102,
+  "moves": 459,
+  "phase": "lost",
+  "floor": 33
+ },
+ "draft/tempo/blade/0": {
+  "hash": 1246769325,
+  "moves": 491,
+  "phase": "won",
+  "floor": 33
+ },
+ "draft/tempo/blade/1": {
+  "hash": 1075947061,
+  "moves": 401,
+  "phase": "won",
+  "floor": 33
+ },
+ "draft/tempo/blade/2": {
+  "hash": 799274402,
+  "moves": 434,
+  "phase": "won",
+  "floor": 33
+ },
+ "draft/tempo/blade/3": {
+  "hash": 2649334776,
+  "moves": 451,
+  "phase": "won",
+  "floor": 33
+ },
+ "draft/engine/blade/0": {
+  "hash": 1188140723,
+  "moves": 479,
+  "phase": "won",
+  "floor": 33
+ },
+ "draft/engine/blade/1": {
+  "hash": 3259495432,
+  "moves": 409,
+  "phase": "won",
+  "floor": 33
+ },
+ "draft/engine/blade/2": {
+  "hash": 1992262471,
+  "moves": 469,
+  "phase": "won",
+  "floor": 33
+ },
+ "draft/engine/blade/3": {
+  "hash": 3216399204,
+  "moves": 458,
+  "phase": "won",
+  "floor": 33
+ },
+ "draft/balanced/talisman/0": {
+  "hash": 2378907038,
+  "moves": 202,
+  "phase": "lost",
+  "floor": 15
+ },
+ "draft/balanced/talisman/1": {
+  "hash": 4090125970,
+  "moves": 90,
+  "phase": "lost",
+  "floor": 9
+ },
+ "draft/balanced/talisman/2": {
+  "hash": 3733215843,
+  "moves": 209,
+  "phase": "lost",
+  "floor": 19
+ },
+ "draft/balanced/talisman/3": {
+  "hash": 959875779,
+  "moves": 274,
+  "phase": "lost",
+  "floor": 20
+ },
+ "draft/tempo/talisman/0": {
+  "hash": 631326685,
+  "moves": 496,
+  "phase": "won",
+  "floor": 33
+ },
+ "draft/tempo/talisman/1": {
+  "hash": 3128684390,
+  "moves": 415,
+  "phase": "won",
+  "floor": 33
+ },
+ "draft/tempo/talisman/2": {
+  "hash": 2744181358,
+  "moves": 407,
+  "phase": "lost",
+  "floor": 30
+ },
+ "draft/tempo/talisman/3": {
+  "hash": 2103697326,
+  "moves": 289,
+  "phase": "lost",
+  "floor": 20
+ },
+ "draft/engine/talisman/0": {
+  "hash": 586991747,
+  "moves": 400,
+  "phase": "won",
+  "floor": 33
+ },
+ "draft/engine/talisman/1": {
+  "hash": 1549749681,
+  "moves": 326,
+  "phase": "won",
+  "floor": 33
+ },
+ "draft/engine/talisman/2": {
+  "hash": 2960597693,
+  "moves": 329,
+  "phase": "lost",
+  "floor": 31
+ },
+ "draft/engine/talisman/3": {
+  "hash": 2452427446,
+  "moves": 345,
+  "phase": "lost",
+  "floor": 33
+ }
+}

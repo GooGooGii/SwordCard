@@ -1,6 +1,7 @@
 import type { DebuffStatus, Element, StatusBag } from "../types";
 import { checkOutcome, enemyRef, partyRef, type Ctx } from "./context";
 import { absorb, computeDamage } from "./damage";
+import {incomingStanceMultiplier} from "./stances";
 import { addCtl, grantSteady, isControl, resistsDisable, wake } from "./control";
 import { fireTriggers } from "./triggers";
 import { newEnemy } from "./setup";
@@ -40,6 +41,7 @@ export interface HitOptions {
   element?: Element;
   chainBonus?: number;
   sourceIndex: number | null;
+  stanceMultiplier?:number;
 }
 
 /** 攻擊一名敵人；回傳相剋結果（強／弱／一般），敵人已死回傳 null。 */
@@ -54,6 +56,7 @@ export function hitEnemy(ctx: Ctx, index: number, opts: HitOptions): "strong" | 
     attackElement: opts.element,
     defendElement: def.element,
     chainBonus: opts.chainBonus,
+    stanceMultiplier:opts.stanceMultiplier,
   });
   const { hpLoss, blocked } = absorb(enemy, amount);
   if (hpLoss > 0) wake(enemy.status);
@@ -135,11 +138,12 @@ export function hitMember(ctx: Ctx, memberIndex: number, base: number, enemyInde
   const member = ctx.s.party[memberIndex];
   const enemy = ctx.s.enemies[enemyIndex];
   if (!member || member.downed || !enemy) return 0;
-  const { amount } = computeDamage({ base, attacker: enemy.status, defender: member.status, halved });
+  const { amount } = computeDamage({ base, attacker: enemy.status, defender: member.status, halved,stanceMultiplier:incomingStanceMultiplier(ctx.s.v7?.stance) });
   const { hpLoss, blocked } = absorb(member, amount);
   if (hpLoss > 0) wake(member.status);
   ctx.events.push({ type: "damage", target: partyRef(memberIndex), amount: hpLoss, blocked, effective: "normal", source: enemyRef(enemyIndex) });
-  if (member.counter > 0 && !enemy.dead) {
+  // Trial defeat takes priority: a lethal hit cannot trigger a posthumous riposte.
+  if (member.counter > 0 && !enemy.dead && (!(enemy.defId.startsWith("trial_") || enemy.defId.startsWith("expedition_")) || member.hp > 0)) {
     const counter = member.counter;
     const loss = absorb(enemy, counter);
     ctx.events.push({ type: "counter", actor: partyRef(memberIndex), target: enemyRef(enemyIndex), amount: loss.hpLoss });

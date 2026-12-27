@@ -26,11 +26,38 @@ export interface StackBonus {
   key: StackKey;
   amount: number;
   consume?: boolean;
+  /** 加成上限（只有 v4 牌池用；沒有＝不設限） */
+  max?: number;
 }
 
+/** v4 牌池的條件（封閉集合）：played＝本回合在這張之前已打出幾張牌 */
+export type EffectCond =
+  | { stack: StackKey; min: number }
+  | { target: "vulnerable" | "poison" | "weak"; min?: number }
+  | { hpBelow: number }
+  | { played: number }
+  | { handEmpty: true };
+
 export type Effect =
+  | {kind:"stance";stance:"neutral"|"calm"|"wrath"}
+  | {kind:"insight";amount:number}
+  | {kind:"construct_deploy";construct:ConstructKind}
+  | {kind:"construct_release";count?:number}
+  | {kind:"construct_tune";amount:number}
+  | {kind:"construct_expand"}
+  | {kind:"construct_rotate"}
   | { kind: "damage"; amount: number; hits?: number; per?: StackBonus }
   | { kind: "damage_all"; amount: number; hits?: number; per?: StackBonus }
+  // ── v4 牌池（1.32）：只有 tr_v4_* 牌與 v4 戰鬥用得到；舊牌不含這些效果 ──
+  /** 棄牌：random 從手牌隨機棄 amount 張、hand 棄掉整手；有 drawBonus 時再抽「棄掉張數＋drawBonus」 */
+  | { kind: "discard"; mode: "random" | "hand"; amount?: number; drawBonus?: number }
+  /** 回收：從棄牌堆／消耗堆取回最近的 count 張（可限牌型；不含心法、狀態牌、同名牌） */
+  | { kind: "recall"; from: "discard" | "exhaust"; type?: CardType; count: number }
+  | { kind: "if"; cond: EffectCond; then: Effect[]; else?: Effect[] }
+  /** 護體不再於回合開始歸零（這場戰鬥） */
+  | { kind: "keep_block" }
+  /** 把手牌與棄牌堆的狀態牌全部消耗，每張 +blockEach 護體 */
+  | { kind: "purge"; blockEach: number }
   /** 累積流派層數 */
   | { kind: "stack"; key: StackKey; amount: number }
   /** 得到銅錢（戰後帶回行程） */
@@ -43,11 +70,11 @@ export type Effect =
   | { kind: "execute"; below: number; fallback: number }
   /** 收妖煉藥：非頭目且血量低於 below% 時收進葫蘆（擊倒並得到一瓶藥）（靈葫咒） */
   | { kind: "capture"; below: number }
-  | { kind: "block"; amount: number; to?: EffectScope }
+  | { kind: "block"; amount: number; to?: EffectScope; per?: StackBonus }
   | { kind: "heal"; amount: number; to?: EffectScope }
   | { kind: "draw"; amount: number }
   | { kind: "gain_qi"; amount: number }
-  | { kind: "apply"; status: DebuffStatus; amount: number; to?: "target" | "all_enemies" }
+  | { kind: "apply"; status: DebuffStatus; amount: number; to?: "target" | "all_enemies"; per?: StackBonus }
   | { kind: "strength"; amount: number; to?: EffectScope }
   | { kind: "cleanse"; to?: EffectScope }
   | { kind: "steal" }
@@ -68,7 +95,9 @@ export type Effect =
  * 觸發時機：turn_start／turn_end 我方回合開始、結束；play 打出一張牌（可篩選）；
  * kill 擊倒敵人；hurt 隊員受到傷害；poison_tick 敵人中毒結算；counter 隊員反擊。
  */
-export type TriggerOn = "turn_start" | "turn_end" | "play" | "kill" | "hurt" | "poison_tick" | "counter";
+export type TriggerOn = "turn_start" | "turn_end" | "play" | "kill" | "hurt" | "poison_tick" | "counter"
+  /** v4 戰鬥限定：效果造成的棄牌（回合結束的正常棄牌不算）、牌被消耗（打出的消耗牌、消散、洗髓） */
+  | "discard" | "exhaust";
 
 export interface Trigger {
   on: TriggerOn;
@@ -98,13 +127,19 @@ export interface ActivePower {
   counters: number[];
 }
 
+/** Phase B：一張牌需要挑選另一張現有手牌，確認前不結算。 */
+export type HandChoice = { kind:"discard"|"exhaust"|"retain" } | {kind:"discount";amount:number};
+
 export interface CardCore {
+  handChoice?: HandChoice;
   cost: number;
   effects: Effect[];
   /** 心法牌的常駐效果 */
   power?: PowerDef;
   exhaust?: boolean;
   retain?: boolean;
+  /** 消散（殺戮尖塔的 Ethereal）：回合結束時還在手上就移出這場戰鬥；優先於保留 */
+  fade?: boolean;
 }
 
 export interface CardDef extends CardCore {
@@ -132,6 +167,8 @@ export interface CardDef extends CardCore {
   unplayable?: boolean;
   /** 回合結束時還在手上會發生的事（例：纏絲讓持有者失去生命） */
   inHandAtTurnEnd?: Effect[];
+  /** v4：被效果棄掉時發生的事（回合結束的正常棄牌不算） */
+  onDiscard?: Effect[];
 }
 
 export interface CardInstance {
@@ -174,8 +211,10 @@ export interface MoveDef {
   apply?: { status: DebuffStatus; amount: number; to: "target" | "party" };
   heal?: number;
   summon?: string;
-  /** 把狀態牌塞進我方棄牌堆（殺戮尖塔的傷口、暈眩、詛咒） */
-  addCard?: { card: string; count: number };
+  /** 把狀態牌塞進我方棄牌堆（殺戮尖塔的傷口、暈眩、詛咒）；to:"draw" 改放抽牌堆頂（下一張就抽到） */
+  addCard?: { card: string; count: number; to?: "draw" };
+  /** 全隊：buff／block 套用到每個活著的非場地敵人（含自己） */
+  team?: true;
 }
 
 export type Passive =
@@ -183,8 +222,8 @@ export type Passive =
   | { kind: "undying_while"; fieldId: string }
   /** 每回合開始回復 amount（只要 fieldId 還在；沒寫 fieldId 就無條件） */
   | { kind: "regen"; amount: number; fieldId?: string }
-  /** HP 低於一半時換成 phase2Moves */
-  | { kind: "phase2"; moves: string[] };
+  /** HP 低於一半時換成 phase2Moves；when:"alone" 改成「場上只剩自己（非場地）」時才換 */
+  | { kind: "phase2"; moves: string[]; when?: "alone" };
 
 export interface EnemyDef {
   id: string;
@@ -200,6 +239,8 @@ export interface EnemyDef {
   moves: MoveDef[];
   /** cycle：依序輪流；weighted：依權重亂數（意圖仍會提前攤開） */
   pattern: "cycle" | "weighted";
+  /** Explicit authored cycle; legacy enemies keep their normal move selection. */
+  scriptedCycle?: true;
   weights?: number[];
   passives?: Passive[];
   /** 可以被「偷」走的東西（無主牌 id），依序偷 */
@@ -265,6 +306,7 @@ export interface EnemyState {
   dead: boolean;
   /** 最近出過的招式（新到舊，最多 2 個）：避免同一招連出三次 */
   history?: string[];
+  variety?: import("./trial/expeditionEncounterVariety").EnemyVarietyState;
 }
 
 export interface ChainState {
@@ -309,6 +351,26 @@ export interface BattleState {
   stacks?: Record<StackKey, number>;
   /** 戰鬥開始時身上的銅錢（花銅錢的牌從這裡扣；結算時以 coinsGained 帶回行程，可為負） */
   purse?: number;
+  /** v4 牌池戰鬥才有（舊戰鬥、舊存檔沒有這個欄位；引擎讀之前一律先確認存在） */
+  v4?: PoolV4Battle;
+  /** Phase B 專用，本場舊 v4 戰鬥不存在。 */
+  v5?: { retainOnce:number[]; discounts:Record<number,number> };
+  /** 第三職業原型的獨立機關陣；舊模式絕不建立。 */
+  v6?: MechanistBattle;
+  v7?: import("./battle/stances").MartialBattle;
+  itemState?: import("./trial/expeditionRelicVariety").RelicVarietyBattle;
+}
+
+export type ConstructKind="wood"|"lantern"|"wheel";
+export interface ConstructSlot {uid:number;kind:ConstructKind;ticks:number}
+export interface MechanistBattle {slots:ConstructSlot[];capacity:number;tune:number;nextUid:number}
+export interface PoolV4Battle {
+  /** 本回合計數（我方回合開始歸零）：打出的牌、攻擊牌、效果棄牌 */
+  tally: { cards: number; attacks: number; discards: number };
+  /** 本回合已觸發的心法次數 */
+  fires: number;
+  /** 不動如山：護體保留到下回合 */
+  keepBlock?: true;
 }
 
 // ── 事件（給 3D 舞台與 HUD 播放） ─────────────────────────────────────────────
@@ -321,6 +383,10 @@ export interface Ref {
 
 export type BattleEvent =
   | { type: "turn_start"; turn: number }
+  | { type:"construct"; action:"deploy"|"release"|"pulse"|"rotate"|"tune"|"expand"; uid:number|null; kind:ConstructKind|null; state:MechanistBattle }
+  | { type:"stance"; state:import("./battle/stances").MartialBattle; previous:import("./battle/stances").MartialStance; qiGain:number }
+  | { type:"relic_proc"; id:import("./trial/expeditionRelicVariety").VarietyRelic; name:string; state:import("./trial/expeditionRelicVariety").RelicVarietyBattle }
+  | { type:"enemy_rule"; target:Ref; state:import("./trial/expeditionEncounterVariety").EnemyVarietyState; label:string; strength?:number; block?:number; grounded?:boolean }
   | { type: "card_played"; uid: number; defId: string; actor: Ref | null; target: Ref | null }
   | { type: "damage"; target: Ref; amount: number; blocked: number; effective: "strong" | "weak" | "normal"; source: Ref | null }
   | { type: "block"; target: Ref; amount: number }
@@ -343,7 +409,9 @@ export type BattleEvent =
   | { type: "power"; id: string; name: string; actor: Ref | null }
   | { type: "stack"; key: StackKey; amount: number }
   | { type: "capture"; target: Ref; potion: string | null }
-  | { type: "potion"; id: string; actor: Ref | null; target: Ref | null };
+  | { type: "potion"; id: string; actor: Ref | null; target: Ref | null }
+  /** v4：本回合心法觸發次數用完，之後的觸發不再生效 */
+  | { type: "budget"; fires: number };
 
 /** 藥品：不佔牌組、不花真氣，隨時可用一次（REDESIGN 戰鬥強化） */
 export interface PotionDef {

@@ -1,0 +1,68 @@
+{
+  "name": "a3-sun-cast",
+  "width": 640,
+  "base_width": 226,
+  "base": "public/assets/trial-v1/a3-sun.webp",
+  "base_foot_x": 253,
+  "poses": [
+    {
+      "file": "tools\\trial-action-art\\sun-keyposes.png",
+      "crop": [
+        0,
+        0,
+        498,
+        548
+      ],
+      "foot_x": 377,
+      "scale": 0.43,
+      "rear_offset": -5
+    },
+    {
+      "file": "tools\\trial-action-art\\sun-keyposes.png",
+      "crop": [
+        498,
+        0,
+        1131,
+        548
+      ],
+      "foot_x": 1000,
+      "scale": 0.44,
+      "rear_offset": -12
+    },
+    {
+      "file": "tools\\trial-action-art\\sun-keyposes.png",
+      "crop": [
+        0,
+        548,
+        518,
+        1391
+      ],
+      "foot_x": 300,
+      "scale": 0.32,
+      "rear_offset": 0
+    },
+    {
+      "file": "tools\\trial-action-art\\sun-keyposes.png",
+      "crop": [
+        518,
+        548,
+        1131,
+        1391
+      ],
+      "foot_x": 925,
+      "scale": 0.37,
+      "rear_offset": 0
+    }
+  ],
+  "timeline": [
+    0,
+    1,
+    1,
+    3,
+    3,
+    3,
+    4,
+    0
+  ],
+  "output_dir": "C:/Users/USER/AppData/Local/Temp/SwordCard131-AGY/pose-atlases"
+}

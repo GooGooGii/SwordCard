@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"></head>
+<body>
+<main id="qa-cards" class="trial" style="display:grid;grid-template-columns:repeat(5,88px);gap:14px;align-content:start;padding:16px;"></main>
+<script type="module">
+import { createElement } from "react";
+import { createRoot } from "react-dom/client";
+import { GAME_DB } from "/src/content/index.ts";
+import { trialDb } from "/src/core/trial/run.ts";
+import { cardDef } from "/src/core/cards.ts";
+import { TrialCard } from "/src/ui/trial/TrialBattle.tsx";
+import "/src/ui/trial/trial.css";
+import "/src/ui/trial/spire-layout.css";
+import "/src/ui/trial/trial-card-v2.css";
+import "/src/ui/trial/trial-finish.css";
+import "/src/ui/trial/trial-upgrade-inspector.css";
+const upgrades=new URLSearchParams(location.search).get("upgrades")==="1";
+const poolParam=new URLSearchParams(location.search).get("pool");
+const poolMode=poolParam==="v4"||poolParam==="v5"||poolParam==="v6"||poolParam==="v7";
+const classMode=poolMode||new URLSearchParams(location.search).get("class")==="1";
+const db=trialDb(GAME_DB,classMode||upgrades||new URLSearchParams(location.search).get("expedition")==="1",classMode?"v3":undefined,poolMode?poolParam:undefined);
+const all=Object.values(db.cards).filter(card=>card.id.startsWith(poolMode?`tr_${poolParam}_`:classMode?"tr_class_":"tr_")&&!card.unplayable&&(!poolMode||!upgrades||!!card.upgrade)).map(card=>upgrades?cardDef(db,card.id,true):card);
+createRoot(document.querySelector("#qa-cards")).render(all.map(def=>createElement(TrialCard,{key:def.id,def,db,onClick:()=>{}})));
+</script>
+</body></html>

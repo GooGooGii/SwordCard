@@ -1,4 +1,4 @@
-import type { CardDef, CardType, ContentDb, DebuffStatus, Effect, EffectScope, IntentKind, MoveDef, Trigger } from "./types";
+import type { CardDef, CardType, ContentDb, DebuffStatus, Effect, EffectCond, EffectScope, IntentKind, MoveDef, Trigger } from "./types";
 import { ELEMENT_NAME } from "./elements";
 
 /**
@@ -18,12 +18,23 @@ export const STATUS_NAME: Record<DebuffStatus | "strength", string> = {
 };
 
 /** 流派層數的名稱（資料用的 key → 牌面文字） */
-export const STACK_NAME: Record<string, string> = { zhijin: "指勁", swordqi: "劍意", qi: "剩餘真氣" };
+export const STACK_NAME: Record<string, string> = { zhijin: "指勁", swordqi: "劍意", qi: "剩餘真氣", trial_edge: "劍勢", trial_ink: "符勢" };
 const stackName = (key: string) => STACK_NAME[key] ?? key;
 
-function perText(per: { key: string; amount: number; consume?: boolean } | undefined): string {
+/** v4 虛擬數值：「每 ___ +n」的單位 */
+const VIRTUAL_PER: Record<string, string> = {
+  v4_block: "點目前護體",
+  v4_attacks: "張本回合先前打出的攻擊牌",
+  v4_cards: "張本回合先前打出的牌",
+  v4_hand: "張手牌",
+  v6_slots:"機關數",v6_wood:"木衛數",v6_lantern:"靈燈數",v6_wheel:"風輪數",
+  v4_target_poison: "層目標中毒",
+};
+
+function perText(per: { key: string; amount: number; consume?: boolean; max?: number } | undefined): string {
   if (!per) return "";
   if (per.key === "qi") return `（每點剩餘真氣 +${per.amount}${per.consume ? "，用光所有真氣" : ""}）`;
+  if (VIRTUAL_PER[per.key]) return `（每${VIRTUAL_PER[per.key]} +${per.amount}${per.max !== undefined ? `，最多 +${per.max}` : ""}）`;
   return `（每層${stackName(per.key)} +${per.amount}${per.consume ? "，用完清空" : ""}）`;
 }
 
@@ -53,7 +64,7 @@ export function describeEffect(effect: Effect, db: ContentDb | null, numbers?: {
     case "block": {
       const n = numbers?.block ?? effect.amount;
       const who = scopeText(effect.to, "");
-      return who ? `${who}獲得 ${n} 點護體` : `獲得 ${n} 點護體`;
+      return (who ? `${who}獲得 ${n} 點護體` : `獲得 ${n} 點護體`) + perText(effect.per);
     }
     case "heal": {
       const who = scopeText(effect.to, "");
@@ -65,7 +76,7 @@ export function describeEffect(effect: Effect, db: ContentDb | null, numbers?: {
       return `獲得 ${effect.amount} 點真氣`;
     case "apply": {
       const who = effect.to === "all_enemies" ? "所有敵人" : "目標";
-      return `使${who}${STATUS_NAME[effect.status]} ${effect.amount}`;
+      return `使${who}${STATUS_NAME[effect.status]} ${effect.amount}` + perText(effect.per);
     }
     case "strength": {
       const who = scopeText(effect.to, "");
@@ -110,7 +121,39 @@ export function describeEffect(effect: Effect, db: ContentDb | null, numbers?: {
       return `目標（非頭目）生命低於 ${effect.below}% 時直接擊倒，否則造成 ${effect.fallback} 點傷害`;
     case "capture":
       return `目標（非頭目）生命低於 ${effect.below}% 時收進葫蘆，煉成一瓶藥`;
+    case "discard": {
+      const what = effect.mode === "hand" ? "棄掉所有手牌" : `隨機棄 ${effect.amount ?? 1} 張手牌`;
+      return effect.drawBonus === undefined ? what : `${what}，再抽「棄掉的張數${effect.drawBonus ? ` +${effect.drawBonus}` : ""}」張牌`;
+    }
+    case "recall": {
+      const kind = effect.type ? `${TYPE_WORD[effect.type]}牌` : "牌";
+      return `從${effect.from === "discard" ? "棄牌堆" : "消耗堆"}回收最近的 ${effect.count} 張${kind}（心法、狀態牌與同名牌除外）`;
+    }
+    case "if": {
+      const then = effect.then.map((e) => describeEffect(e, db, numbers)).join("、");
+      const other = effect.else?.length ? `；否則${effect.else.map((e) => describeEffect(e, db, numbers)).join("、")}` : "";
+      return `若${condText(effect.cond)}：${then}${other}`;
+    }
+    case "construct_deploy":return `裝配${{wood:"木衛",lantern:"靈燈",wheel:"風輪"}[effect.construct]}（陣滿時先引動最舊機關）`;
+    case "construct_release":return `引動前${effect.count??1}個機關`;
+    case "construct_tune":return `機巧+${effect.amount}（強化木衛及靈燈，最多3）`;
+    case "construct_expand":return "擴充一格機關槽（最多5）";
+    case "construct_rotate":return "將下一個機關移至陣尾，不引動";
+    case "stance":return effect.stance==="calm"?"進入定心":effect.stance==="wrath"?"進入破勢":"退出姿態";
+    case "insight":return `明悟 +${effect.amount}`;
+    case "keep_block":
+      return "這場戰鬥中，護體不會在回合開始時消失";
+    case "purge":
+      return `消耗手牌與棄牌堆中所有狀態牌，每張獲得 ${effect.blockEach} 點護體`;
   }
+}
+
+function condText(cond: EffectCond): string {
+  if ("stack" in cond) return `${stackName(cond.stack)}至少 ${cond.min} 層`;
+  if ("target" in cond) return `目標${STATUS_NAME[cond.target]}${cond.min && cond.min > 1 ? `至少 ${cond.min}` : ""}`;
+  if ("hpBelow" in cond) return `生命低於 ${cond.hpBelow}%`;
+  if ("played" in cond) return `本回合已打出至少 ${cond.played} 張牌`;
+  return "手牌為空";
 }
 
 const TYPE_WORD: Record<CardType, string> = { attack: "攻擊", skill: "技能", spell: "仙術", item: "道具", combo: "合擊", power: "心法" };
@@ -145,6 +188,12 @@ export function describeTrigger(trigger: Trigger, db: ContentDb | null): string 
       break;
     case "counter":
       when = "每次反擊時";
+      break;
+    case "discard":
+      when = n ? `每被效果棄掉 ${n} 張牌時` : "每有一張牌被效果棄掉時";
+      break;
+    case "exhaust":
+      when = n ? `每消耗 ${n} 張牌時` : "每有一張牌被消耗時";
       break;
   }
   const target = TARGET_WORD[trigger.target ?? "front"];

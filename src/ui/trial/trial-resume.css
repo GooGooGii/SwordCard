@@ -1,0 +1,113 @@
+/* 開始新遠征提示：開啟新局將覆蓋目前的續玩進度，不影響正式劇情存檔。 */
+
+.trial-resume-slot {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: min(100%, 440px);
+  min-width: 280px;
+  min-height: 52px;
+  max-height: 66px;
+  margin: 8px auto 12px;
+  padding: 6px 12px;
+  flex-shrink: 0;
+  background: #f5f1e6;
+  border: 1px solid rgba(46, 42, 36, 0.22);
+  border-radius: 4px;
+  box-shadow: none;
+  color: #255a49;
+}
+
+.trial-resume-slot > div {
+  min-width: 0;
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  line-height: 1.25;
+}
+
+.trial-resume-slot strong {
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: #1f5342;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.trial-resume-slot small {
+  font-size: 12px;
+  color: #46665b;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.trial-resume-slot .trial-btn.primary {
+  box-sizing: border-box;
+  flex: 0 0 auto;
+  min-height: 44px;
+  padding: 0 14px;
+  margin: 0;
+  background: #255a49;
+  color: #f5f1e6;
+  border: 1px solid #1e4b3c;
+  border-radius: 3px;
+  box-shadow: none;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  line-height: 1;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.trial-resume-slot .trial-btn.primary:hover,
+.trial-resume-slot .trial-btn.primary:focus-visible {
+  background: #1e4b3c;
+  outline: 1px solid #255a49;
+  outline-offset: 2px;
+}
+
+.trial-resume-slot .trial-btn.primary:active {
+  background: #183d31;
+}
+
+@media (max-width: 350px) {
+  .trial-resume-slot {
+    min-width: 0;
+    max-height: none;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 8px 10px;
+  }
+
+  .trial-resume-slot strong,
+  .trial-resume-slot small {
+    white-space: normal;
+  }
+
+  .trial-resume-slot .trial-btn.primary {
+    width: 100%;
+  }
+}
+
+@media (max-height: 420px) and (orientation: landscape) {
+  .trial-view[data-resumable] { gap: 5px; }
+  .trial-view[data-resumable] .trial-resume-slot { margin-block: 4px; }
+  .trial-view[data-resumable] .trial-option { min-height: 88px; padding: 8px 12px; }
+  .trial-view[data-resumable] .trial-option small { margin-top: 3px; }
+}
+
+/* Three opt-in expedition checkpoints must fit a phone landscape without forcing an implicit wide grid track. */
+.trial .trial-view[data-resumable] {grid-template-columns:minmax(0,1fr); min-width:0;}
+.trial .trial-resume-dual {display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);width:100%;max-width:100%;min-width:0;gap:6px;}
+.trial .trial-resume-dual > .trial-resume-slot {width:100%;min-width:0;max-height:none;margin-inline:0;}
+.trial .trial-resume-dual:has(> :nth-child(3)) > .trial-resume-slot {flex-direction:column;align-items:stretch;gap:5px;padding:5px 7px;}
+.trial .trial-resume-dual:has(> :nth-child(3)) > .trial-resume-slot > div {flex:0 0 auto;}
+.trial .trial-resume-dual:has(> :nth-child(3)) > .trial-resume-slot small {white-space:normal;line-height:1.25;}
+.trial .trial-resume-dual:has(> :nth-child(3)) > .trial-resume-slot .trial-btn {width:100%;min-width:0;min-height:44px;}

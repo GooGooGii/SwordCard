@@ -1,0 +1,19 @@
+.trial .trial-enemy-rule {
+  color:#f5e9c9; background:#242827ed; border:1px solid #b7a175;
+  border-radius:3px; padding:0 4px; line-height:15px; font-size:11px;
+  font-weight:700; white-space:nowrap; letter-spacing:0;
+}
+.trial .trial-enemy-rule[data-rule=flight] { color:#d9f5e4; border-color:#8fbbb0; }
+.trial .trial-enemy-rule[data-rule=reflect] { color:#f4e8b1; border-color:#d6b66d; }
+.trial .trial-enemy-rule[data-rule=timeLimit] { color:#f7c7ae; border-color:#d68862; }
+.trial .trial-enemy-rule[data-spent] { opacity:.83; color:#ced2c8; border-color:#8c978d; }
+.trial .trial-enemy-rule-help {
+  position:absolute; z-index:12; top:20%; left:32%; right:32%; padding:6px 8px;
+  border:1px solid #b8a278; border-radius:4px; background:#18231fed;
+  color:#f8e9cd; text-align:center; font-size:12px; line-height:1.35;
+  pointer-events:none; box-shadow:0 2px 9px #0008;
+}
+
+.trial .trial-enemy-rule[data-danger=true] {border-color:#eb9b65;color:#ffe1bb;background:#522f21f0}
+.trial .trial-enemy-rule[data-forecast=true] {border-color:#f0bd75;color:#fff1c8;background:#503a24f2}
+.trial .trial-enemy-rule[data-rule=flight][data-forecast=true] {border-color:#9dcbb2;color:#e0ffeb;background:#244737eb}

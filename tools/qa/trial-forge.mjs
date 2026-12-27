@@ -1,0 +1,67 @@
+import {createServer} from "vite";
+import {chromium} from "@playwright/test";
+import {existsSync,mkdirSync} from "node:fs";
+import {tmpdir} from "node:os";
+import {join} from "node:path";
+import assert from "node:assert/strict";
+const width=Number(process.env.SWORDCARD_QA_WIDTH??667),height=width===667?375:390;
+const dir=join(tmpdir(),width===667?"SwordCard111-forge":"SwordCard125-camp-wide");mkdirSync(dir,{recursive:true});
+const v=await createServer({server:{host:"127.0.0.1",port:5209,strictPort:true},cacheDir:join(dir,"vite")});
+let browser;
+try {
+  await v.listen();
+  browser=await chromium.launch({headless:true,executablePath:existsSync(chromium.executablePath())?undefined:"C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe"});
+  const page=await browser.newPage({viewport:{width,height},hasTouch:true,isMobile:true,reducedMotion:"reduce"});
+  page.setDefaultTimeout(10000);
+  const btn=name=>page.getByRole("button",{name,exact:typeof name==="string"});
+  const errors=[];page.on("pageerror",e=>errors.push(e.message));
+  await page.goto("http://127.0.0.1:5209/?trial=1&seed=3");
+  const fixture=await page.evaluate(async()=>{
+    const [{GAME_DB},{createTrial},{persistExpeditionSnapshot,EXPEDITION_CHECKPOINT_KEY}]=await Promise.all([
+      import("/src/content/index.ts"),import("/src/core/trial/run.ts"),import("/src/core/trial/expeditionCheckpoint.ts")
+    ]);
+    const entry=createTrial(GAME_DB,3,"talisman","expedition"),map=entry.expedition.map;
+    const camp=map.rows[3].find(n=>n.kind==="camp");
+    const row2=map.rows[2].find(n=>n.exits.includes(camp.id));
+    const row1=map.rows[1].find(n=>n.exits.includes(row2.id));
+    const path=[row1.id,row2.id,camp.id];
+    localStorage.setItem("xiaoyao.save.0","untouched");
+    if(!persistExpeditionSnapshot(GAME_DB,localStorage,{...entry,hp:36,gold:29,floor:3,phase:"camp",expedition:{map,path}}))throw Error("invalid fixture");
+    return {key:EXPEDITION_CHECKPOINT_KEY,before:localStorage.getItem(EXPEDITION_CHECKPOINT_KEY)};
+  });
+  const reopen=async()=>{await page.reload();await btn("繼續遠征").tap();};
+  const snapshot=async()=>JSON.parse(await page.evaluate(k=>localStorage.getItem(k),fixture.key)).state;
+  await reopen();
+  const canonicalBefore=await page.evaluate(k=>localStorage.getItem(k),fixture.key);
+  assert.deepEqual(JSON.parse(canonicalBefore),JSON.parse(fixture.before));
+  assert.equal(await btn(/^休息/).count(),1);
+  const actualArt=await page.evaluate(async()=>{const main=document.querySelector("main.trial-camp-screen"),url=getComputedStyle(main).backgroundImage.match(/url\("?([^"()]+)"?\)/)?.[1],bg=new Image();bg.src=url;await bg.decode();const badges=[...document.querySelectorAll(".trial-camp-badge")];await Promise.all(badges.map(i=>i.decode()));return {url,bg:[bg.naturalWidth,bg.naturalHeight],badges:badges.map(i=>[i.naturalWidth,i.naturalHeight]),choices:[...document.querySelectorAll(".trial-camp-choices button")].map(e=>{const r=e.getBoundingClientRect();return {x:r.x,y:r.y,w:r.width,h:r.height,hit:e.contains(document.elementFromPoint(r.x+r.width/2,r.y+r.height/2))}})};});
+  assert.ok(actualArt.url.endsWith("camp-teahouse.webp")&&actualArt.bg[0]>=1400&&actualArt.badges.length===2&&actualArt.badges.every(b=>b[0]>100)&&actualArt.choices.every(r=>r.w>=44&&r.h>=44&&r.hit&&r.y+r.h<=height),JSON.stringify(actualArt));
+  await page.screenshot({path:join(dir,"111-teahouse.png")});
+  await btn(/^精修一張牌/).tap();
+  assert.ok(await btn("確認精修").isDisabled());
+  await btn(/^淬毒符/).tap();
+  assert.match(await page.locator(".trial-forge-before").innerText(),/中毒 4/);
+  assert.match(await page.locator(".trial-forge-after").innerText(),/中毒 6/);
+  const conf=await btn("確認精修").boundingBox();
+  assert.ok(conf&&conf.height>=44&&conf.y+conf.height<=height);
+  await page.screenshot({path:join(dir,"111-forge-preview.png")});
+  await btn("返回茶寮").tap();
+  assert.equal(await page.evaluate(k=>localStorage.getItem(k),fixture.key),canonicalBefore);
+  await btn(/^精修一張牌/).tap();await btn(/^淬毒符/).tap();await btn("確認精修").tap();
+  const improved=await snapshot();
+  assert.equal(improved.hp,36);assert.equal(improved.gold,29);
+  assert.equal(improved.deck.filter(c=>c.upgraded).length,1);
+  assert.equal(improved.deck.find(c=>c.upgraded).defId,"tr_ink");
+  await reopen();
+  assert.equal(await btn("確認精修").count(),0);
+  assert.deepEqual(await snapshot(),improved);
+  await page.evaluate(({key,before})=>localStorage.setItem(key,before),fixture);
+  await reopen();await btn(/^休息/).tap();
+  const rested=await snapshot();
+  assert.equal(rested.hp,51);assert.equal(rested.gold,29);assert.equal(rested.deck.filter(c=>c.upgraded).length,0);
+  assert.deepEqual(rested.expedition.path,improved.expedition.path);
+  assert.equal(await page.evaluate(()=>localStorage.getItem("xiaoyao.save.0")),"untouched");
+  assert.deepEqual(errors,[]);
+  console.log(`Camp ${width}×${height}: preview 4→6 poison, cancel free; forge spends camp once at 36 HP, rest reaches 51; resume and original save verified.`);
+}finally{await browser?.close();await v.close();}

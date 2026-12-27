@@ -1,0 +1,44 @@
+{
+  "name": "a3-ritualist-cast",
+  "width": 640,
+  "base_width": 198,
+  "base": "public/assets/trial-v1/a3-ritualist.webp",
+  "base_foot_x": 260,
+  "poses": [
+    {
+      "file": "tools\\trial-action-art\\a3-elite-pose-0.png",
+      "crop": [
+        0,
+        0,
+        1199,
+        1312
+      ],
+      "foot_x": 326,
+      "scale": 0.365,
+      "rear_offset": 0
+    },
+    {
+      "file": "tools\\trial-action-art\\a3-elite-pose-1.png",
+      "crop": [
+        0,
+        0,
+        1199,
+        1312
+      ],
+      "foot_x": 1126,
+      "scale": 0.39,
+      "rear_offset": -8
+    }
+  ],
+  "timeline": [
+    0,
+    1,
+    1,
+    2,
+    2,
+    2,
+    0,
+    0
+  ],
+  "output_dir": "C:/Users/USER/AppData/Local/Temp/SwordCard131-AGY/pose-atlases"
+}

@@ -1,0 +1,261 @@
+{
+  "hero": {
+    "width": 263,
+    "height": 256,
+    "frames": 8,
+    "rows": 6,
+    "source": "hero.webp"
+  },
+  "sprout": {
+    "width": 305,
+    "height": 256,
+    "frames": 8,
+    "rows": 6,
+    "source": "sprout.webp"
+  },
+  "mask": {
+    "width": 247,
+    "height": 256,
+    "frames": 8,
+    "rows": 6,
+    "source": "mask.webp"
+  },
+  "idol": {
+    "width": 253,
+    "height": 256,
+    "frames": 8,
+    "rows": 6,
+    "source": "idol.webp"
+  },
+  "venom": {
+    "width": 256,
+    "height": 256,
+    "frames": 8,
+    "rows": 6,
+    "source": "venom-apothecary-v2.webp"
+  },
+  "crimson": {
+    "width": 247,
+    "height": 256,
+    "frames": 8,
+    "rows": 6,
+    "source": "crimson-duelist-v3.webp"
+  },
+  "kiln": {
+    "width": 252,
+    "height": 256,
+    "frames": 8,
+    "rows": 6,
+    "source": "kiln-warden-v3.webp"
+  },
+  "stone-king": {
+    "width": 258,
+    "height": 256,
+    "frames": 8,
+    "rows": 6,
+    "source": "stone-king-v2.webp"
+  },
+  "marshal": {
+    "width": 227,
+    "height": 256,
+    "frames": 8,
+    "rows": 6,
+    "source": "crimson-marshal-v1.webp"
+  },
+  "a2-ghoul": {
+    "width": 332,
+    "height": 256,
+    "frames": 8,
+    "rows": 6,
+    "source": "a2-ghoul.webp"
+  },
+  "a2-owl": {
+    "width": 293,
+    "height": 256,
+    "frames": 8,
+    "rows": 6,
+    "source": "a2-owl.webp"
+  },
+  "a2-shaman": {
+    "width": 218,
+    "height": 256,
+    "frames": 8,
+    "rows": 6,
+    "source": "a2-shaman.webp"
+  },
+  "a2-wisp": {
+    "width": 148,
+    "height": 256,
+    "frames": 8,
+    "rows": 6,
+    "source": "a2-wisp.webp"
+  },
+  "a2-iron-corpse": {
+    "width": 270,
+    "height": 256,
+    "frames": 8,
+    "rows": 6,
+    "source": "a2-iron-corpse.webp"
+  },
+  "a2-red-oni": {
+    "width": 269,
+    "height": 256,
+    "frames": 8,
+    "rows": 6,
+    "source": "a2-red-oni.webp"
+  },
+  "a2-ghost-general": {
+    "width": 247,
+    "height": 256,
+    "frames": 8,
+    "rows": 6,
+    "source": "a2-ghost-general.webp"
+  },
+  "talisman-hero": {
+    "width": 115,
+    "height": 256,
+    "frames": 8,
+    "rows": 6,
+    "source": "talisman-hero.webp"
+  },
+  "a3-sentinel": {
+    "width": 309,
+    "height": 256,
+    "frames": 8,
+    "rows": 6,
+    "source": "a3-sentinel.webp"
+  },
+  "a3-scroll": {
+    "width": 226,
+    "height": 256,
+    "frames": 8,
+    "rows": 6,
+    "source": "a3-scroll.webp"
+  },
+  "a3-moth": {
+    "width": 279,
+    "height": 256,
+    "frames": 8,
+    "rows": 6,
+    "source": "a3-moth.webp"
+  },
+  "a3-ember": {
+    "width": 332,
+    "height": 256,
+    "frames": 8,
+    "rows": 6,
+    "source": "a3-ember.webp"
+  },
+  "a3-ritualist": {
+    "width": 198,
+    "height": 256,
+    "frames": 8,
+    "rows": 6,
+    "source": "a3-ritualist.webp"
+  },
+  "a3-censer": {
+    "width": 225,
+    "height": 256,
+    "frames": 8,
+    "rows": 6,
+    "source": "a3-censer.webp"
+  },
+  "a3-monolith": {
+    "width": 248,
+    "height": 256,
+    "frames": 8,
+    "rows": 6,
+    "source": "a3-monolith.webp"
+  },
+  "a3-sun": {
+    "width": 226,
+    "height": 256,
+    "frames": 8,
+    "rows": 6,
+    "source": "a3-sun.webp"
+  },
+  "a3-moon": {
+    "width": 332,
+    "height": 256,
+    "frames": 8,
+    "rows": 6,
+    "source": "a3-moon.webp"
+  },
+  "mechanist-hero": {
+    "width": 300,
+    "height": 256,
+    "frames": 8,
+    "rows": 6,
+    "source": "mechanist-hero.webp"
+  },
+  "martial-hero": {
+    "width": 380,
+    "height": 280,
+    "frames": 8,
+    "rows": 6,
+    "source": "martial-hero.webp"
+  },
+  "martial-calm": {
+    "width": 380,
+    "height": 280,
+    "frames": 8,
+    "rows": 6,
+    "source": "martial-calm.webp"
+  },
+  "martial-wrath": {
+    "width": 380,
+    "height": 280,
+    "frames": 8,
+    "rows": 6,
+    "source": "martial-wrath.webp"
+  },
+  "martial-insight": {
+    "width": 380,
+    "height": 280,
+    "frames": 8,
+    "rows": 6,
+    "source": "martial-insight.webp"
+  },
+  "x-toad": {
+    "width": 340,
+    "height": 256,
+    "frames": 8,
+    "rows": 6,
+    "source": "x-toad.webp"
+  },
+  "x-bell": {
+    "width": 340,
+    "height": 256,
+    "frames": 8,
+    "rows": 6,
+    "source": "x-bell.webp"
+  },
+  "x-mantis": {
+    "width": 340,
+    "height": 256,
+    "frames": 8,
+    "rows": 6,
+    "source": "x-mantis.webp"
+  },
+  "x-judge": {
+    "width": 340,
+    "height": 256,
+    "frames": 8,
+    "rows": 6,
+    "source": "x-judge.webp"
+  },
+  "x-hourglass": {
+    "width": 340,
+    "height": 256,
+    "frames": 8,
+    "rows": 6,
+    "source": "x-hourglass.webp"
+  },
+  "x-mirror": {
+    "width": 340,
+    "height": 256,
+    "frames": 8,
+    "rows": 6,
+    "source": "x-mirror.webp"
+  }
+}

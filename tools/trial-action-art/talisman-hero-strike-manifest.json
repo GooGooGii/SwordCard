@@ -1,0 +1,56 @@
+{
+  "name": "talisman-hero-strike",
+  "width": 430,
+  "base_width": 115,
+  "base": "public/assets/trial-v1/talisman-hero.webp",
+  "base_foot_x": 45,
+  "poses": [
+    {
+      "file": "tools/trial-action-art/class-talisman-sheet.png",
+      "crop": [
+        627,
+        0,
+        1254,
+        627
+      ],
+      "foot_x": 758,
+      "scale": 0.385,
+      "rear_offset": -15
+    },
+    {
+      "file": "tools/trial-action-art/class-talisman-extra.png",
+      "crop": [
+        0,
+        0,
+        650,
+        650
+      ],
+      "foot_x": 87,
+      "scale": 0.405,
+      "rear_offset": -11
+    },
+    {
+      "file": "tools/trial-action-art/class-talisman-sheet.png",
+      "crop": [
+        627,
+        627,
+        1254,
+        1254
+      ],
+      "foot_x": 773,
+      "scale": 0.38,
+      "rear_offset": -8
+    }
+  ],
+  "timeline": [
+    0,
+    1,
+    1,
+    2,
+    2,
+    2,
+    3,
+    0
+  ],
+  "output_dir": "C:/Users/USER/AppData/Local/Temp/SwordCard130-AGY/talisman-action"
+}

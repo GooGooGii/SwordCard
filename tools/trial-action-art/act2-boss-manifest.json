@@ -1,0 +1,58 @@
+{
+  "output_dir": "C:/Users/USER/AppData/Local/Temp/SwordCard129-AGY/boss-action",
+  "timeline": [
+    0,
+    1,
+    1,
+    2,
+    2,
+    4,
+    3,
+    0
+  ],
+  "name": "a2-ghost-general",
+  "poses": [
+    {
+      "scale": 0.41,
+      "foot_x": 1180,
+      "file": "tools/trial-action-art/act2-boss-keyposes.png",
+      "crop": [
+        760,
+        0,
+        1312,
+        600
+      ]
+    },
+    {
+      "scale": 0.44,
+      "foot_x": 640,
+      "file": "tools/trial-action-art/act2-boss-keyposes.png",
+      "crop": [
+        0,
+        605,
+        724,
+        1199
+      ]
+    },
+    {
+      "scale": 0.41,
+      "foot_x": 1167,
+      "file": "tools/trial-action-art/act2-boss-keyposes.png",
+      "crop": [
+        724,
+        596,
+        1312,
+        1199
+      ]
+    },
+    {
+      "file": "tools/trial-action-art/act2-boss-second.png",
+      "foot_x": 990,
+      "scale": 0.183
+    }
+  ],
+  "width": 640,
+  "base_width": 247,
+  "base": "public/assets/trial-v1/a2-ghost-general.webp",
+  "base_foot_x": 490
+}

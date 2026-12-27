@@ -1,0 +1,20 @@
+.trial-reward-actions{display:flex;align-items:center;justify-content:center;gap:8px}
+.trial-inspect-picks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;margin-bottom:9px}
+.trial-inspect-picks .trial-btn,.trial-inspect-toggle .trial-btn{min-height:44px;padding:4px 8px;font-size:14px;white-space:nowrap;border-radius:4px}
+.trial-inspect-picks button[aria-pressed=true],.trial-inspect-toggle button[aria-pressed=true]{background:#51412c;border-color:#e0b778;color:#fff1d1}
+.trial-inspect-detail{display:grid;grid-template-columns:minmax(102px,136px) minmax(0,1fr);align-items:start;gap:13px;padding:5px 3px 4px 8px}
+.trial-inspect-card{display:grid;align-items:start;justify-items:center;width:100%;min-width:0}
+.trial .trial-inspect-card .trial-card.trial-card-v2{width:100%;max-width:136px;opacity:1;filter:none;pointer-events:none}
+.trial-inspect-body{display:grid;gap:9px;align-content:start;min-width:0;color:#f0e7cf;font-family:"Noto Serif TC",serif}
+.trial-inspect-toggle{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.trial-inspect-body .trial-inspect-rules{font-size:14px;line-height:1.45;font-weight:500;margin:0;overflow-wrap:anywhere}
+.trial-inspect-body .trial-inspect-note{font-size:13px;line-height:1.35;color:#c9dfb7;margin:0}
+.trial-inspect-body .trial-inspect-price{font-size:13px;color:#e4cc9e;line-height:1.25;margin:0}
+.trial-inspect-body .trial-inspect-confirm{min-height:44px;width:100%}
+.trial .trial-card-v2[data-upgraded=true] .trial-card-name{color:#b8f4a1;text-shadow:0 1px 2px #142913}
+@media(max-height:420px) and (orientation:landscape){
+ .trial-inspect-detail{grid-template-columns:minmax(100px,120px) minmax(0,1fr);gap:12px}
+ .trial .trial-inspect-card .trial-card.trial-card-v2{max-width:120px}
+ .trial-inspect-body{gap:6px}
+ .trial-inspect-picks{margin-bottom:6px}
+}

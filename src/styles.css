@@ -93,6 +93,8 @@ body,
   transition: color 0.2s, text-shadow 0.2s;
 }
 .story-choice.new-story { color: #e5c979; }
+.title-trial { position:absolute; top:max(12px,env(safe-area-inset-top)); right:max(12px,env(safe-area-inset-right)); z-index:4; min-height:44px; border:1px solid #b39762; border-radius:7px; padding:6px 14px; color:#f7db9d; background:#1a1f1aea; font:bold 16px "LXGW WenKai TC",serif; cursor:pointer; }
+.title-trial:focus-visible { outline:2px solid #ffe096; outline-offset:2px; }
 .story-choice:not(:disabled):hover,
 .story-choice:focus-visible {
   color: #fff0b3;

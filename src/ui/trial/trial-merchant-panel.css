@@ -1,0 +1,841 @@
+/* Isolated original-style merchant panel:
+   warm dark-green woven cloth mat with 5 illustrated cards above,
+   stacked relics and potions shelves beneath, card removal service tile
+   on the lower right, and a crimson leave banner at the far left.
+   Preserves TrialCard's native 0.70 aspect ratio, class card accents,
+   and upgraded card name contrast without overriding them. */
+
+.trial-merchant-panel {
+  --mp-font: "Noto Serif TC", "LXGW WenKai TC", "PMingLiU", serif;
+  --mp-mat-top: #3e4d3f;
+  --mp-mat-mid: #2f3e33;
+  --mp-mat-deep: #223027;
+  --mp-mat-edge: #6f6549;
+  --mp-stitch: rgba(218, 192, 138, 0.3);
+  --mp-paper: #f3e8ce;
+  --mp-gold: #f0ca72;
+  --mp-price: #f7eed8;
+  --mp-short: #ff8c7a;
+  --mp-short-bg: rgba(114, 34, 28, 0.72);
+  --mp-card-w: clamp(106px, min(calc(var(--u, 1vw) * 15.6), 24dvh), 168px);
+
+  position: relative;
+  isolation: isolate;
+  flex: 1 1 auto;
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(4px, 1.1dvh, 12px) clamp(4px, calc(var(--u, 1vw) * 1.4), 18px);
+  box-sizing: border-box;
+  overflow: hidden;
+  background: radial-gradient(
+    ellipse at 50% 50%,
+    rgba(8, 14, 11, 0.28) 0%,
+    rgba(6, 11, 9, 0.62) 100%
+  );
+  font-family: var(--mp-font);
+  font-synthesis: none;
+  color: var(--mp-paper);
+}
+
+.trial-merchant-panel *,
+.trial-merchant-panel *::before,
+.trial-merchant-panel *::after {
+  box-sizing: border-box;
+}
+
+/* Warm woven dark-green merchant mat */
+.trial-merchant-panel .trial-mp-mat {
+  position: relative;
+  width: min(1040px, 100%);
+  max-height: 100%;
+  min-width: 0;
+  min-height: 0;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  align-content: center;
+  gap: clamp(10px, 2dvh, 18px);
+  padding: clamp(12px, 2.2dvh, 22px) clamp(14px, calc(var(--u, 1vw) * 2.4), 28px) clamp(10px, 1.9dvh, 18px);
+  border-radius: 10px 12px 10px 11px;
+  border: 2px solid var(--mp-mat-edge);
+  background:
+    radial-gradient(ellipse at 50% 8%, rgba(235, 206, 138, 0.14), transparent 62%),
+    repeating-linear-gradient(
+      90deg,
+      rgba(255, 245, 214, 0.025) 0 2px,
+      transparent 2px 9px
+    ),
+    repeating-linear-gradient(
+      0deg,
+      rgba(10, 16, 12, 0.05) 0 2px,
+      transparent 2px 9px
+    ),
+    linear-gradient(172deg, var(--mp-mat-top) 0%, var(--mp-mat-mid) 54%, var(--mp-mat-deep) 100%);
+  box-shadow:
+    0 14px 34px rgba(4, 9, 7, 0.72),
+    0 0 0 1px rgba(15, 20, 16, 0.92),
+    inset 0 1px 0 rgba(242, 218, 164, 0.2),
+    inset 0 0 36px rgba(10, 18, 14, 0.44);
+  overflow: visible;
+}
+
+/* Stitched mat border */
+.trial-merchant-panel .trial-mp-mat::before {
+  content: "";
+  position: absolute;
+  inset: 5px;
+  border-radius: 7px;
+  border: 1px dashed var(--mp-stitch);
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Subtle woven chevron motif on the right margin, echoing a travelling cloth */
+.trial-merchant-panel .trial-mp-mat::after {
+  content: "";
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  bottom: 12px;
+  width: clamp(32px, 10%, 116px);
+  background:
+    repeating-linear-gradient(
+      135deg,
+      rgba(222, 198, 134, 0.055) 0 6px,
+      transparent 6px 26px
+    );
+  pointer-events: none;
+  z-index: 0;
+}
+
+.trial-merchant-panel .trial-mp-cards,
+.trial-merchant-panel .trial-mp-lower {
+  position: relative;
+  z-index: 1;
+  min-width: 0;
+}
+
+/* Top row: 5 illustrated purchasable cards */
+.trial-merchant-panel .trial-mp-cards {
+  display: grid;
+  grid-template-columns: repeat(var(--mp-card-cols, 5), minmax(0, var(--mp-card-w)));
+  justify-content: center;
+  align-items: start;
+  gap: clamp(8px, calc(var(--u, 1vw) * 1.5), 18px);
+  width: 100%;
+}
+
+.trial-merchant-panel .trial-mp-card-slot {
+  display: grid;
+  justify-items: center;
+  align-content: start;
+  gap: clamp(3px, 0.7dvh, 6px);
+  min-width: 0;
+  width: 100%;
+}
+
+.trial-merchant-panel .trial-mp-card-frame {
+  width: 100%;
+  min-width: 0;
+  overflow: visible;
+}
+
+/* Preserve TrialCard's native 0.70 card shape, class seals, and upgraded name contrast */
+.trial-merchant-panel .trial-mp-card-frame .trial-card.trial-card-v2 {
+  width: 100%;
+  max-width: none;
+  height: auto;
+  min-height: 0;
+  aspect-ratio: 0.70;
+  margin: 0;
+  opacity: 1;
+  filter: none;
+  transition: transform 120ms ease-out, box-shadow 140ms ease-out;
+}
+
+@media (hover: hover) {
+  .trial-merchant-panel .trial-mp-card-slot[data-sold="false"]:hover .trial-card.trial-card-v2 {
+    transform: translateY(-4px);
+    box-shadow:
+      0 0 0 1px #f3d796,
+      0 8px 18px rgba(4, 10, 7, 0.76),
+      inset 0 0 0 1px rgba(251, 227, 173, 0.55);
+  }
+}
+
+.trial-merchant-panel .trial-mp-card-slot[data-sold="true"] .trial-card.trial-card-v2 {
+  opacity: 0.34;
+  filter: saturate(0.42) brightness(0.84);
+}
+
+/* Shared price row under cards, relics, potions, and removal tile */
+.trial-merchant-panel .trial-mp-price {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  min-height: 20px;
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: rgba(13, 21, 16, 0.58);
+  border: 1px solid rgba(206, 178, 120, 0.24);
+  color: var(--mp-price);
+  font-size: clamp(12.5px, calc(var(--u, 1vw) * 1.45), 16px);
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: 0.01em;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.85);
+}
+
+.trial-merchant-panel .trial-mp-price[data-short="true"] {
+  color: var(--mp-short);
+  border-color: rgba(235, 114, 96, 0.54);
+  background: rgba(52, 18, 15, 0.72);
+}
+
+.trial-merchant-panel .trial-mp-price[data-sold="true"] {
+  color: #b7b4a2;
+  border-color: rgba(164, 156, 134, 0.24);
+  background: rgba(18, 24, 20, 0.55);
+}
+
+.trial-merchant-panel .trial-mp-coin {
+  width: 11px;
+  height: 11px;
+  flex: none;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #fff0b3 0%, #e9b94e 52%, #9a6d1f 100%);
+  box-shadow: 0 0 0 1px rgba(64, 42, 10, 0.8), 0 1px 2px rgba(0, 0, 0, 0.65);
+}
+
+.trial-merchant-panel .trial-mp-unit {
+  font-size: 0.82em;
+  font-weight: 700;
+  opacity: 0.92;
+}
+
+.trial-merchant-panel .trial-mp-deficit {
+  margin-left: 2px;
+  padding: 0 4px;
+  border-radius: 4px;
+  background: var(--mp-short-bg);
+  color: #ffd3cb;
+  font-size: 0.78em;
+  font-weight: 750;
+  line-height: 1.2;
+}
+
+.trial-merchant-panel .trial-mp-sold-label {
+  font-size: 0.88em;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+
+/* Lower merchant area: Leave (far left) | Relics & Potions (center) | Removal (right) */
+.trial-merchant-panel .trial-mp-lower {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: stretch;
+  gap: clamp(10px, calc(var(--u, 1vw) * 1.8), 22px);
+  width: 100%;
+  min-height: 0;
+}
+
+/* Far-left Leave banner button */
+.trial-merchant-panel .trial-mp-leave-col {
+  display: flex;
+  align-items: flex-end;
+  justify-content: flex-start;
+  min-width: 0;
+}
+
+.trial-merchant-panel .trial-mp-leave {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  min-width: clamp(92px, calc(var(--u, 1vw) * 11), 134px);
+  padding: 8px clamp(16px, calc(var(--u, 1vw) * 2), 24px) 8px clamp(14px, calc(var(--u, 1vw) * 1.8), 20px);
+  border: 2px solid #d5ab63;
+  border-radius: 6px 4px 4px 6px;
+  clip-path: polygon(0 0, 100% 0, calc(100% - 10px) 50%, 100% 100%, 0 100%);
+  background:
+    linear-gradient(180deg, rgba(255, 228, 174, 0.16) 0%, transparent 34%),
+    linear-gradient(180deg, #8b3129 0%, #631e1b 58%, #471412 100%);
+  color: #fff2d4;
+  font-family: var(--mp-font);
+  font-size: clamp(14px, calc(var(--u, 1vw) * 1.55), 18px);
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  line-height: 1.1;
+  white-space: nowrap;
+  cursor: pointer;
+  touch-action: manipulation;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.85);
+  box-shadow:
+    0 5px 14px rgba(0, 0, 0, 0.56),
+    inset 0 1px 0 rgba(255, 232, 184, 0.34);
+  transition: transform 110ms ease-out, filter 120ms ease-out;
+}
+
+@media (min-width: 1120px) and (min-height: 630px) {
+  .trial-merchant-panel .trial-mp-mat {
+    width: min(1020px, calc(100% - 28px));
+  }
+
+  .trial-merchant-panel .trial-mp-leave {
+    margin-left: -24px;
+    padding-left: 24px;
+  }
+}
+
+@media (hover: hover) {
+  .trial-merchant-panel .trial-mp-leave:hover {
+    filter: brightness(1.1);
+    transform: translateX(2px);
+  }
+}
+
+.trial-merchant-panel .trial-mp-leave:active {
+  transform: translateY(1px);
+}
+
+.trial-merchant-panel .trial-mp-leave:focus-visible {
+  outline: 2px solid #ffe49c;
+  outline-offset: 2px;
+}
+
+/* Center shelves: Relics row above Potions row */
+.trial-merchant-panel .trial-mp-shelves {
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: clamp(8px, 1.5dvh, 14px);
+  min-width: 0;
+  min-height: 0;
+}
+
+.trial-merchant-panel .trial-mp-shelf {
+  display: grid;
+  grid-template-columns: repeat(var(--mp-shelf-cols, 3), minmax(0, 1fr));
+  gap: clamp(8px, calc(var(--u, 1vw) * 1.4), 16px);
+  width: min(100%, 540px);
+  min-width: 0;
+}
+
+.trial-merchant-panel .trial-mp-ware {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  min-width: 44px;
+  min-height: 92px;
+  padding: clamp(6px, 1dvh, 9px) clamp(6px, calc(var(--u, 1vw) * 1), 10px);
+  border-radius: 8px;
+  border: 1px solid rgba(206, 178, 122, 0.3);
+  background:
+    radial-gradient(circle at 50% 24%, rgba(235, 206, 138, 0.08), transparent 65%),
+    rgba(16, 26, 20, 0.48);
+  color: var(--mp-paper);
+  font-family: var(--mp-font);
+  text-align: center;
+  cursor: pointer;
+  touch-action: manipulation;
+  box-shadow: inset 0 1px 0 rgba(255, 240, 198, 0.08), 0 3px 8px rgba(0, 0, 0, 0.34);
+  transition: transform 110ms ease-out, border-color 120ms ease-out, background-color 120ms ease-out;
+}
+
+.trial-merchant-panel .trial-mp-ware[data-short="true"] {
+  border-color: rgba(226, 114, 96, 0.46);
+}
+
+.trial-merchant-panel .trial-mp-ware[data-sold="true"] {
+  opacity: 0.36;
+  filter: saturate(0.35);
+  cursor: not-allowed;
+}
+
+@media (hover: hover) {
+  .trial-merchant-panel .trial-mp-ware:not(:disabled):hover {
+    transform: translateY(-2px);
+    border-color: #e7c67e;
+    background: rgba(24, 39, 30, 0.72);
+  }
+}
+
+.trial-merchant-panel .trial-mp-ware:not(:disabled):active {
+  transform: translateY(1px);
+}
+
+.trial-merchant-panel .trial-mp-ware:focus-visible {
+  outline: 2px solid #ffe49c;
+  outline-offset: 2px;
+}
+
+.trial-merchant-panel .trial-relic-art.trial-mp-relic-art {
+  width: clamp(40px, 5.2dvh, 52px);
+  height: clamp(40px, 5.2dvh, 52px);
+  flex: none;
+}
+
+.trial-merchant-panel .trial-mp-potion-frame {
+  display: grid;
+  place-items: center;
+  width: clamp(40px, 5.2dvh, 52px);
+  height: clamp(40px, 5.2dvh, 52px);
+  flex: none;
+  padding: 2px;
+  border-radius: 7px;
+  border: 1px solid rgba(206, 178, 122, 0.42);
+  background: rgba(12, 20, 16, 0.72);
+  overflow: hidden;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.45);
+}
+
+.trial-merchant-panel .trial-mp-ware-meta {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.trial-merchant-panel .trial-mp-ware-name {
+  display: block;
+  max-width: 100%;
+  font-size: clamp(13px, calc(var(--u, 1vw) * 1.35), 15.5px);
+  font-weight: 750;
+  line-height: 1.18;
+  color: #f6e7c4;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.8);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Lower-right Card Removal Service tile */
+.trial-merchant-panel .trial-mp-remove-col {
+  display: flex;
+  align-items: stretch;
+  justify-content: flex-end;
+  min-width: 0;
+}
+
+.trial-merchant-panel .trial-mp-remove-slot {
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  justify-items: center;
+  gap: clamp(3px, 0.7dvh, 6px);
+  width: clamp(128px, calc(var(--u, 1vw) * 15.5), 162px);
+  min-width: 0;
+}
+
+.trial-merchant-panel .trial-mp-remove-tile {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(6px, 1.2dvh, 10px);
+  width: 100%;
+  min-height: 120px;
+  padding: clamp(10px, 1.8dvh, 16px) 10px;
+  border-radius: 9px;
+  border: 2px solid #9b9279;
+  background:
+    radial-gradient(circle at 50% 28%, rgba(242, 222, 174, 0.12), transparent 64%),
+    linear-gradient(168deg, #4b4f51 0%, #34383b 54%, #24282b 100%);
+  color: #f7ebd0;
+  font-family: var(--mp-font);
+  text-align: center;
+  cursor: pointer;
+  touch-action: manipulation;
+  box-shadow:
+    0 6px 16px rgba(4, 9, 7, 0.56),
+    inset 0 1px 0 rgba(255, 244, 214, 0.24),
+    inset 0 0 0 1px rgba(24, 28, 30, 0.7);
+  transition: transform 110ms ease-out, border-color 120ms ease-out, filter 120ms ease-out;
+}
+
+.trial-merchant-panel .trial-mp-remove-tile[data-short="true"] {
+  border-color: rgba(226, 114, 96, 0.65);
+}
+
+.trial-merchant-panel .trial-mp-remove-tile:disabled {
+  cursor: not-allowed;
+  opacity: 0.56;
+  filter: saturate(0.5);
+}
+
+.trial-merchant-panel .trial-mp-remove-tile[data-removed="true"] {
+  opacity: 0.36;
+  filter: saturate(0.32);
+}
+
+@media (hover: hover) {
+  .trial-merchant-panel .trial-mp-remove-tile:not(:disabled):hover {
+    transform: translateY(-3px);
+    border-color: #eed08b;
+    filter: brightness(1.08);
+  }
+}
+
+.trial-merchant-panel .trial-mp-remove-tile:not(:disabled):active {
+  transform: translateY(1px);
+}
+
+.trial-merchant-panel .trial-mp-remove-tile:focus-visible {
+  outline: 2px solid #ffe49c;
+  outline-offset: 2px;
+}
+
+.trial-merchant-panel .trial-mp-remove-emblem {
+  display: grid;
+  place-items: center;
+}
+
+.trial-merchant-panel .trial-mp-remove-card-mark {
+  display: grid;
+  place-items: center;
+  width: clamp(34px, 4.8dvh, 44px);
+  height: clamp(44px, 6.4dvh, 58px);
+  border-radius: 5px;
+  border: 2px solid #d5ba86;
+  background: linear-gradient(160deg, #5d4136 0%, #2f2321 100%);
+  color: #ffb8a4;
+  box-shadow: 0 3px 7px rgba(0, 0, 0, 0.5);
+  transform: rotate(-6deg);
+}
+
+.trial-merchant-panel .trial-mp-remove-card-mark .trial-glyph {
+  width: 66%;
+  height: 66%;
+}
+
+.trial-merchant-panel .trial-mp-remove-title {
+  font-size: clamp(14.5px, calc(var(--u, 1vw) * 1.6), 18px);
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: 0.05em;
+  color: #ffe3a3;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.85);
+}
+
+.trial-merchant-panel .trial-mp-remove-note {
+  font-size: clamp(11.5px, calc(var(--u, 1vw) * 1.15), 13.5px);
+  font-weight: 600;
+  line-height: 1.2;
+  color: #dfd6c1;
+}
+
+/* Compact mobile landscape: 844x390 and 667x375 under 44px HUD — zero scroll */
+@media (max-height: 440px) and (orientation: landscape) {
+  .trial-merchant-panel {
+    --mp-card-w: clamp(92px, min(calc(var(--u, 1vw) * 15.2), 27.5dvh), 114px);
+    padding: 2px 4px;
+  }
+
+  .trial-merchant-panel .trial-mp-mat {
+    width: 100%;
+    max-width: 824px;
+    gap: 6px;
+    padding: 6px 10px;
+    border-radius: 8px;
+  }
+
+  .trial-merchant-panel .trial-mp-mat::before {
+    inset: 3px;
+    border-radius: 5px;
+  }
+
+  .trial-merchant-panel .trial-mp-cards {
+    gap: clamp(6px, calc(var(--u, 1vw) * 1.2), 12px);
+  }
+
+  .trial-merchant-panel .trial-mp-card-slot {
+    gap: 2px;
+  }
+
+  .trial-merchant-panel .trial-mp-price {
+    min-height: 18px;
+    padding: 1px 5px;
+    gap: 2px;
+    font-size: 12.5px;
+  }
+
+  .trial-merchant-panel .trial-mp-coin {
+    width: 9px;
+    height: 9px;
+  }
+
+  .trial-merchant-panel .trial-mp-lower {
+    gap: 8px;
+    align-items: stretch;
+  }
+
+  .trial-merchant-panel .trial-mp-leave {
+    min-height: 46px;
+    min-width: 84px;
+    padding: 6px 14px 6px 12px;
+    font-size: 14px;
+    letter-spacing: 0.04em;
+  }
+
+  .trial-merchant-panel .trial-mp-shelves {
+    gap: 5px;
+    width: 100%;
+  }
+
+  .trial-merchant-panel .trial-mp-shelf {
+    gap: 6px;
+    width: 100%;
+    max-width: none;
+  }
+
+  /* Switch relic/potion tiles to side-by-side compact plaques so both rows fit with >=44px tap */
+  .trial-merchant-panel .trial-mp-ware {
+    flex-direction: row;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 6px;
+    min-height: 52px;
+    padding: 4px 7px;
+    border-radius: 6px;
+    text-align: left;
+  }
+
+  .trial-merchant-panel .trial-relic-art.trial-mp-relic-art,
+  .trial-merchant-panel .trial-mp-potion-frame {
+    width: 36px;
+    height: 36px;
+  }
+
+  .trial-merchant-panel .trial-mp-ware-meta {
+    align-items: flex-start;
+    gap: 2px;
+    flex: 1 1 auto;
+  }
+
+  .trial-merchant-panel .trial-mp-ware-name {
+    font-size: 13px;
+    line-height: 1.15;
+  }
+
+  .trial-merchant-panel .trial-mp-ware .trial-mp-price {
+    padding: 0 4px;
+    min-height: 17px;
+    font-size: 12px;
+  }
+
+  .trial-merchant-panel .trial-mp-remove-slot {
+    width: clamp(106px, calc(var(--u, 1vw) * 15.5), 126px);
+    gap: 2px;
+  }
+
+  .trial-merchant-panel .trial-mp-remove-tile {
+    min-height: 86px;
+    padding: 6px 6px;
+    gap: 4px;
+    border-radius: 7px;
+  }
+
+  .trial-merchant-panel .trial-mp-remove-card-mark {
+    width: 24px;
+    height: 31px;
+    border-width: 1.5px;
+  }
+
+  .trial-merchant-panel .trial-mp-remove-title {
+    font-size: 13.5px;
+  }
+
+  .trial-merchant-panel .trial-mp-remove-note {
+    font-size: 11px;
+  }
+}
+
+/* Extra-compact 667x375 phone landscape tuning */
+@media (max-height: 440px) and (orientation: landscape) and (max-width: 720px), (max-height: 405px) and (orientation: landscape) {
+  .trial-merchant-panel {
+    --mp-card-w: clamp(88px, min(calc(var(--u, 1vw) * 15.2), 26.8dvh), 102px);
+    padding: 2px;
+  }
+
+  .trial-merchant-panel .trial-mp-mat {
+    gap: 5px;
+    padding: 7px 7px 5px;
+  }
+
+  .trial-merchant-panel .trial-mp-cards {
+    gap: 6px;
+  }
+
+  .trial-merchant-panel .trial-mp-price {
+    font-size: 11.5px;
+    padding: 0 4px;
+  }
+
+  .trial-merchant-panel .trial-mp-lower {
+    gap: 6px;
+  }
+
+  .trial-merchant-panel .trial-mp-leave {
+    min-height: 44px;
+    min-width: 74px;
+    padding: 6px 12px 6px 9px;
+    font-size: 13px;
+  }
+
+  .trial-merchant-panel .trial-mp-shelves {
+    gap: 4px;
+  }
+
+  .trial-merchant-panel .trial-mp-shelf {
+    gap: 5px;
+  }
+
+  .trial-merchant-panel .trial-mp-ware {
+    min-height: 48px;
+    padding: 3px 5px;
+    gap: 5px;
+  }
+
+  .trial-merchant-panel .trial-relic-art.trial-mp-relic-art,
+  .trial-merchant-panel .trial-mp-potion-frame {
+    width: 31px;
+    height: 31px;
+  }
+
+  .trial-merchant-panel .trial-mp-ware-name {
+    font-size: 12px;
+  }
+
+  .trial-merchant-panel .trial-mp-ware .trial-mp-price {
+    font-size: 11px;
+  }
+
+  .trial-merchant-panel .trial-mp-remove-slot {
+    width: 98px;
+  }
+
+  .trial-merchant-panel .trial-mp-remove-tile {
+    min-height: 80px;
+    padding: 5px 4px;
+    gap: 3px;
+  }
+
+  .trial-merchant-panel .trial-mp-remove-card-mark {
+    width: 22px;
+    height: 28px;
+  }
+
+  .trial-merchant-panel .trial-mp-remove-title {
+    font-size: 12.5px;
+  }
+
+  .trial-merchant-panel .trial-mp-remove-note {
+    font-size: 10.5px;
+  }
+}
+
+/* Truly tiny height fallback: enable scroll only when viewport cannot fit content */
+@media (max-height: 315px) {
+  .trial-merchant-panel {
+    align-items: flex-start;
+    overflow-y: auto;
+  }
+}
+
+/* Portrait / narrow fallback */
+@media (max-width: 600px) and (orientation: portrait) {
+  .trial-merchant-panel {
+    --mp-card-w: clamp(92px, 28vw, 128px);
+    align-items: flex-start;
+    overflow-y: auto;
+    padding: 6px;
+  }
+
+  .trial-merchant-panel .trial-mp-mat {
+    max-height: none;
+    padding: 10px;
+    gap: 10px;
+  }
+
+  .trial-merchant-panel .trial-mp-cards {
+    grid-template-columns: repeat(auto-fit, minmax(92px, var(--mp-card-w)));
+    gap: 8px;
+  }
+
+  .trial-merchant-panel .trial-mp-lower {
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas:
+      "shelves shelves"
+      "leave remove";
+    gap: 10px;
+  }
+
+  .trial-merchant-panel .trial-mp-leave-col {
+    grid-area: leave;
+    align-items: center;
+  }
+
+  .trial-merchant-panel .trial-mp-shelves {
+    grid-area: shelves;
+  }
+
+  .trial-merchant-panel .trial-mp-remove-col {
+    grid-area: remove;
+  }
+
+  .trial-merchant-panel .trial-mp-shelf {
+    grid-template-columns: repeat(auto-fit, minmax(112px, 1fr));
+    width: 100%;
+  }
+
+  .trial-merchant-panel .trial-mp-ware {
+    min-height: 76px;
+  }
+
+  .trial-merchant-panel .trial-mp-remove-slot {
+    width: 126px;
+  }
+
+  .trial-merchant-panel .trial-mp-remove-tile {
+    min-height: 82px;
+    padding: 8px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .trial-merchant-panel .trial-mp-card-frame .trial-card.trial-card-v2,
+  .trial-merchant-panel .trial-mp-leave,
+  .trial-merchant-panel .trial-mp-ware,
+  .trial-merchant-panel .trial-mp-remove-tile {
+    transition: none;
+  }
+
+  .trial-merchant-panel .trial-mp-card-slot:hover .trial-card.trial-card-v2,
+  .trial-merchant-panel .trial-mp-leave:hover,
+  .trial-merchant-panel .trial-mp-leave:active,
+  .trial-merchant-panel .trial-mp-ware:hover,
+  .trial-merchant-panel .trial-mp-ware:active,
+  .trial-merchant-panel .trial-mp-remove-tile:hover,
+  .trial-merchant-panel .trial-mp-remove-tile:active {
+    transform: none;
+  }
+}
+
+/* Expanded late-run stock needs the whole shop table, not the legacy left-only merchant layout. */
+.trial-merchant-screen .trial-shop-view:has(.trial-merchant-panel){width:100%;max-width:none;margin-inline:0;padding:0;gap:0;align-self:stretch;min-height:0;}
+.trial-merchant-screen .trial-shop-view:has(.trial-merchant-panel)::before{display:none;}
+.trial-shop-view:has(.trial-merchant-panel)>h2{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0;}

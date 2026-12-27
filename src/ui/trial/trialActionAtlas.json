@@ -1,0 +1,263 @@
+{
+  "mask": {
+    "width": 640,
+    "height": 256,
+    "baseWidth": 247,
+    "frames": 8,
+    "columns": 4,
+    "rows": 2,
+    "source": "mask-attack.webp"
+  },
+  "venom:cast": {
+    "width": 512,
+    "height": 256,
+    "baseWidth": 256,
+    "frames": 8,
+    "columns": 4,
+    "rows": 2,
+    "source": "venom-cast.webp"
+  },
+  "hero:fall": {
+    "width": 640,
+    "height": 256,
+    "baseWidth": 263,
+    "frames": 8,
+    "columns": 4,
+    "rows": 2,
+    "source": "hero-fall.webp"
+  },
+  "sprout": {
+    "width": 480,
+    "height": 256,
+    "baseWidth": 305,
+    "frames": 8,
+    "columns": 4,
+    "rows": 2,
+    "source": "sprout-attack.webp"
+  },
+  "hero": {
+    "width": 640,
+    "height": 256,
+    "baseWidth": 263,
+    "frames": 8,
+    "columns": 4,
+    "rows": 2,
+    "source": "hero-attack.webp"
+  },
+  "stone-king": {
+    "width": 512,
+    "height": 256,
+    "baseWidth": 258,
+    "frames": 8,
+    "columns": 4,
+    "rows": 2,
+    "source": "stone-king-attack.webp"
+  },
+  "marshal": {
+    "width": 640,
+    "height": 256,
+    "baseWidth": 227,
+    "frames": 8,
+    "columns": 4,
+    "rows": 2,
+    "source": "marshal-attack.webp"
+  },
+  "idol": {
+    "width": 512,
+    "height": 256,
+    "baseWidth": 253,
+    "frames": 8,
+    "columns": 4,
+    "rows": 2,
+    "source": "idol-attack.webp"
+  },
+  "kiln": {
+    "width": 640,
+    "height": 256,
+    "baseWidth": 252,
+    "frames": 8,
+    "columns": 4,
+    "rows": 2,
+    "source": "kiln-attack.webp"
+  },
+  "crimson": {
+    "width": 640,
+    "height": 256,
+    "baseWidth": 247,
+    "frames": 8,
+    "columns": 4,
+    "rows": 2,
+    "source": "crimson-attack.webp"
+  },
+  "a2-ghost-general": {
+    "width": 640,
+    "height": 256,
+    "baseWidth": 247,
+    "frames": 8,
+    "columns": 4,
+    "rows": 2,
+    "source": "a2-ghost-general-attack.webp"
+  },
+  "a2-iron-corpse": {
+    "width": 640,
+    "height": 256,
+    "baseWidth": 270,
+    "frames": 8,
+    "columns": 4,
+    "rows": 2,
+    "source": "a2-iron-corpse-attack.webp"
+  },
+  "a2-red-oni": {
+    "width": 640,
+    "height": 256,
+    "baseWidth": 269,
+    "frames": 8,
+    "columns": 4,
+    "rows": 2,
+    "source": "a2-red-oni-attack.webp"
+  },
+  "talisman-hero:cast": {
+    "width": 430,
+    "height": 256,
+    "baseWidth": 115,
+    "frames": 8,
+    "columns": 4,
+    "rows": 2,
+    "source": "talisman-hero-cast.webp"
+  },
+  "talisman-hero:guard": {
+    "width": 430,
+    "height": 256,
+    "baseWidth": 115,
+    "frames": 8,
+    "columns": 4,
+    "rows": 2,
+    "source": "talisman-hero-guard.webp"
+  },
+  "talisman-hero": {
+    "width": 430,
+    "height": 256,
+    "baseWidth": 115,
+    "frames": 8,
+    "columns": 4,
+    "rows": 2,
+    "source": "talisman-hero-attack.webp"
+  },
+  "talisman-hero:hit": {
+    "width": 430,
+    "height": 256,
+    "baseWidth": 115,
+    "frames": 8,
+    "columns": 4,
+    "rows": 2,
+    "source": "talisman-hero-hit.webp"
+  },
+  "talisman-hero:fall": {
+    "width": 430,
+    "height": 256,
+    "baseWidth": 115,
+    "frames": 8,
+    "columns": 4,
+    "rows": 2,
+    "source": "talisman-hero-fall.webp"
+  },
+  "hero:guard": {
+    "width": 640,
+    "height": 256,
+    "baseWidth": 263,
+    "frames": 8,
+    "columns": 4,
+    "rows": 2,
+    "source": "hero-guard.webp"
+  },
+  "hero:hit": {
+    "width": 640,
+    "height": 256,
+    "baseWidth": 263,
+    "frames": 8,
+    "columns": 4,
+    "rows": 2,
+    "source": "hero-hit.webp"
+  },
+  "a3-monolith": {
+    "width": 640,
+    "height": 256,
+    "baseWidth": 248,
+    "frames": 8,
+    "columns": 4,
+    "rows": 2,
+    "source": "a3-monolith-attack.webp"
+  },
+  "a3-monolith:guard": {
+    "width": 640,
+    "height": 256,
+    "baseWidth": 248,
+    "frames": 8,
+    "columns": 4,
+    "rows": 2,
+    "source": "a3-monolith-guard.webp"
+  },
+  "a3-sun": {
+    "width": 640,
+    "height": 256,
+    "baseWidth": 226,
+    "frames": 8,
+    "columns": 4,
+    "rows": 2,
+    "source": "a3-sun-attack.webp"
+  },
+  "a3-sun:cast": {
+    "width": 640,
+    "height": 256,
+    "baseWidth": 226,
+    "frames": 8,
+    "columns": 4,
+    "rows": 2,
+    "source": "a3-sun-cast.webp"
+  },
+  "a3-moon": {
+    "width": 640,
+    "height": 256,
+    "baseWidth": 332,
+    "frames": 8,
+    "columns": 4,
+    "rows": 2,
+    "source": "a3-moon-attack.webp"
+  },
+  "a3-moon:guard": {
+    "width": 640,
+    "height": 256,
+    "baseWidth": 332,
+    "frames": 8,
+    "columns": 4,
+    "rows": 2,
+    "source": "a3-moon-guard.webp"
+  },
+  "a3-ritualist": {
+    "width": 640,
+    "height": 256,
+    "baseWidth": 198,
+    "frames": 8,
+    "columns": 4,
+    "rows": 2,
+    "source": "a3-ritualist-attack.webp"
+  },
+  "a3-ritualist:cast": {
+    "width": 640,
+    "height": 256,
+    "baseWidth": 198,
+    "frames": 8,
+    "columns": 4,
+    "rows": 2,
+    "source": "a3-ritualist-cast.webp"
+  },
+  "a3-censer": {
+    "width": 640,
+    "height": 256,
+    "baseWidth": 225,
+    "frames": 8,
+    "columns": 4,
+    "rows": 2,
+    "source": "a3-censer-attack.webp"
+  }
+}

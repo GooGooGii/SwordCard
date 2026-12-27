@@ -1,0 +1,116 @@
+/* SwordCard commissioned faces. The original reference organizes card title,
+   art, category, then centered rules; the palette/frames/paintings are ours. */
+.trial-card.trial-card-v2 {
+  --card-frame:#aa674e;
+  --card-light:#ffd598;
+  --card-dark:#492c2b;
+  --card-paper:#f6e7cf;
+  --card-ink:#241a17;
+  --card-label:#f2c59a;
+  position:relative;
+  display:grid;
+  grid-template-rows:16.5% 42% 8.5% minmax(0,1fr);
+  width:100%;
+  min-width:0;
+  min-height:0;
+  height:auto;
+  aspect-ratio:.70;
+  border:2px solid var(--card-frame);
+  border-radius:9% 9% 8% 8% / 6% 6% 5% 5%;
+  padding:0;
+  background:linear-gradient(135deg,#fef2cc36,transparent 20%,#0004 73%),
+    linear-gradient(160deg,var(--card-frame),var(--card-dark) 88%);
+  box-shadow:0 0 0 1px #251e16,0 4px 9px #030806bd,inset 0 0 0 1px #fbe3ad65;
+  color:var(--card-ink);
+  contain:inline-size;
+  text-align:center;
+  container-type:inline-size;
+  overflow:visible;
+  text-shadow:none;
+}
+.trial-card.trial-card-v2[data-card-type=spell] {
+  --card-frame:#6b6f9e;
+  --card-dark:#2d2849;
+  --card-light:#dbd8ff;
+  --card-label:#cbd2f7;
+  --card-paper:#eee9f5;
+}
+.trial-card.trial-card-v2[data-card-type=guard] {
+  --card-frame:#4f8e7f;
+  --card-dark:#24483d;
+  --card-light:#cbdcae;
+  --card-label:#c4e0c4;
+  --card-paper:#e9efdd;
+}
+.trial-card.trial-card-v2[data-card-type=skill] {
+  --card-frame:#8d7957;
+  --card-dark:#3b3423;
+  --card-light:#e9daaa;
+  --card-label:#e3d7aa;
+  --card-paper:#f4eddb;
+}
+.trial-card.trial-card-v2[data-rarity=uncommon] { outline:1px solid #97d5d3; outline-offset:1px; }
+.trial-card.trial-card-v2[data-rarity=rare] { outline:1px solid #ffcf70; outline-offset:1px; }
+.trial-card.trial-card-v2[data-selected=true] { outline:2px solid #fff0a2; outline-offset:1px; border-color:#f2d68b; box-shadow:0 1px 14px #f5da9a97; }
+.trial-card.trial-card-v2:focus-visible { outline:2px solid #fff7bf; outline-offset:2px; }
+.trial .trial-card-v2 .trial-card-name {
+  z-index:1;
+  display:grid; align-items:center; justify-items:center;
+  width:92%; justify-self:center;
+  margin:3% 0 0;
+  padding:0 1px 0 16%;
+  border-radius:7px 7px 2px 2px;
+  border-bottom:1px solid #fff5be6e;
+  background:linear-gradient(180deg,#171b1ee3,#2825246f);
+  color:#ffefcc;
+  font-size:clamp(11px,15cqi,21px);
+  font-weight:750; line-height:1;
+  white-space:nowrap;
+}
+.trial .trial-card-v2 .trial-seal {
+  z-index:3; position:absolute; top:-4%; left:-6%;
+  display:grid; place-items:center; width:22%; height:auto; aspect-ratio:1; min-width:19px;
+  border:1px solid var(--card-light); border-radius:50%;
+  background:radial-gradient(circle at 42% 34%,#5b4633,#252021 62%,#171b1a 72%,var(--card-frame) 76%);
+  color:#fff7df; font:800 clamp(12px,16cqi,25px)/1 system-ui,sans-serif;
+  text-shadow:0 1px 2px #000; box-shadow:0 1px 3px #000b;
+  padding:0;
+}
+.trial-card-v2 .trial-card-window {
+  display:block; min-height:0; width:92%; justify-self:center; position:relative;
+  overflow:hidden; border:1px solid #f3d9966e; border-radius:6px 6px 8% 8%;
+  clip-path:polygon(3% 0,97% 0,100% 9%,100% 90%,94% 100%,6% 100%,0 90%,0 9%);
+}
+.trial .trial-card-v2 .trial-card-art {
+  display:block; width:100%; height:100%; min-height:0; border:0;
+  object-fit:cover; object-position:center; filter:none;
+}
+.trial-card-v2 .trial-card-kind {
+  display:grid; place-items:center; align-self:center; justify-self:center;
+  z-index:2; margin-top:-6%; min-width:45%; padding:0 6px;
+  border-radius:20% 20% 19% 19%; border:1px solid #533f36;
+  background:var(--card-label); color:#26201a;
+  font-size:clamp(9px,11cqi,15px); line-height:1.08; font-weight:850;
+}
+.trial .trial-card-v2 .trial-card-text {
+  min-width:0; min-height:0; width:92%; justify-self:center; margin:0 0 3%; padding:2% 4%;
+  display:block; align-content:center; border-radius:4px 4px 6px 6px;
+  background:linear-gradient(140deg,#fff9,#fff0 72%),var(--card-paper);
+  color:#29211e; font-size:clamp(10px,12.5cqi,16px);
+  line-height:1.17; font-weight:700; overflow-wrap:anywhere;
+}
+.trial .trial-card-v2[data-dense] .trial-card-text { font-size:clamp(10px,10.8cqi,14px); line-height:1.13; }
+.trial-card-v2 .trial-card-text b { color:#743727; font-weight:900; }
+.trial-battle .trial-hand { height:48%; }
+.trial-battle .trial-fan-slot { bottom:17px; }
+.trial-battle .trial-hand .trial-card-v2 { width:100%; height:auto; }
+.trial-hand .trial-card-v2:disabled { opacity:.74; filter:saturate(.76); }
+.trial-reward-view .trial-card.trial-card-v2 { width:clamp(89px,min(calc(var(--u,1vw)*17.5),37dvh),170px); }
+.trial-shop-item .trial-card-v2 { max-width:clamp(85px,26dvh,142px); margin:auto; }
+.trial-shop-item .trial-card-v2:disabled { opacity:.7; filter:saturate(.68); }
+.trial-shop-item[data-sold=true] .trial-card-v2 { opacity:.34; }
+.trial-play-flash .trial-card.trial-card-v2 { border-color:var(--card-frame); }
+.trial-play-flash { width:clamp(85px,calc(var(--u,1vw)*13),145px); }
+@media(max-width:620px) and (orientation:landscape),(max-height:349px) and (orientation:landscape){
+  .trial .trial-card-v2 .trial-card-text { font-size:clamp(9px,12.5cqi,13px); }
+}

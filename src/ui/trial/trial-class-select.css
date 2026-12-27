@@ -1,0 +1,896 @@
+/* Slay the Spire inspired full-bleed class selection showcase, built for
+   SwordCard's ink-and-mineral-pigment identity from 667x375 landscape to desktop. */
+
+.trial-class-select {
+  --cs-font: "Noto Serif TC", "LXGW WenKai TC", "PMingLiU", serif;
+  --cs-ink: #0f1512;
+  --cs-paper: #f2e6cb;
+  --cs-muted: #dfd2b5;
+  --cs-accent: #e8bd74;
+  --cs-accent-soft: #9dc7b0;
+  --cs-border: rgba(182, 148, 94, 0.56);
+  --cs-border-strong: #f0ca7d;
+  --cs-aura: rgba(114, 168, 140, 0.24);
+  --cs-panel-bg: rgba(15, 22, 19, 0.82);
+  --cs-dock-bg: linear-gradient(180deg, rgba(11, 16, 14, 0.62) 0%, rgba(10, 14, 12, 0.94) 100%);
+
+  position: relative;
+  isolation: isolate;
+  flex: 1 1 auto;
+  width: 100%;
+  min-width: 0;
+  min-height: 0;
+  box-sizing: border-box;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  overflow: hidden;
+  border-radius: 10px;
+  border: 1px solid rgba(168, 138, 88, 0.36);
+  background: #101814;
+  color: var(--cs-paper);
+  font-family: var(--cs-font);
+  font-synthesis: none;
+  box-shadow: 0 12px 32px rgba(4, 9, 7, 0.68);
+}
+
+.trial-class-select *,
+.trial-class-select *::before,
+.trial-class-select *::after {
+  box-sizing: border-box;
+}
+
+.trial-class-select[data-build="blade"] {
+  --cs-accent: #e8bd74;
+  --cs-accent-soft: #9bc9b2;
+  --cs-aura: rgba(112, 168, 140, 0.24);
+  --cs-panel-bg: rgba(14, 22, 19, 0.82);
+}
+
+.trial-class-select[data-build="talisman"] {
+  --cs-accent: #f0b97a;
+  --cs-accent-soft: #e0967b;
+  --cs-aura: rgba(196, 102, 72, 0.26);
+  --cs-panel-bg: rgba(23, 17, 25, 0.84);
+}
+
+/* Full-bleed atmospheric backdrop & directional readability scrim */
+.trial-cs-backdrop {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+  background: radial-gradient(circle at 72% 45%, #23332a, #0e1412 72%);
+}
+
+.trial-class-select[data-build="talisman"] .trial-cs-backdrop {
+  background: radial-gradient(circle at 72% 45%, #342126, #110d13 72%);
+}
+
+.trial-cs-backdrop-img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 45%;
+  filter: saturate(0.95) contrast(1.04);
+  animation: trial-cs-fade 220ms ease-out both;
+}
+
+.trial-cs-scrim {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(
+      90deg,
+      rgba(9, 13, 11, 0.94) 0%,
+      rgba(10, 15, 13, 0.84) 36%,
+      rgba(12, 17, 15, 0.42) 60%,
+      rgba(10, 14, 12, 0.22) 82%,
+      rgba(9, 13, 11, 0.48) 100%
+    ),
+    linear-gradient(
+      180deg,
+      rgba(8, 12, 10, 0.56) 0%,
+      transparent 18%,
+      transparent 72%,
+      rgba(8, 12, 10, 0.86) 100%
+    );
+}
+
+/* Optional top resume banner slot */
+.trial-cs-resume {
+  position: relative;
+  z-index: 2;
+  padding: clamp(6px, 1.2dvh, 12px) clamp(12px, 2.4vw, 28px) 0;
+  min-width: 0;
+}
+
+.trial-class-select .trial-cs-resume .trial-resume-slot {
+  width: 100%;
+  max-width: 640px;
+  min-width: 0;
+  margin: 0;
+  min-height: 44px;
+  padding: 4px 10px;
+  border-color: rgba(206, 174, 116, 0.45);
+  background: rgba(20, 30, 26, 0.9);
+  color: var(--cs-paper);
+}
+
+.trial-class-select .trial-cs-resume .trial-resume-slot strong {
+  color: #f8de9f;
+}
+
+.trial-class-select .trial-cs-resume .trial-resume-slot small {
+  color: #dcd0b4;
+}
+
+.trial-class-select .trial-cs-resume .trial-resume-slot .trial-btn.primary {
+  background: #235948;
+  border-color: #7eb29d;
+  color: #f6eed9;
+}
+
+/* Main two-column stage: Left identity column, Right character figure */
+.trial-cs-main {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 1.06fr) minmax(0, 0.94fr);
+  align-items: stretch;
+  gap: clamp(10px, 2.4vw, 32px);
+  padding: clamp(10px, 2.2dvh, 28px) clamp(14px, 3vw, 40px) clamp(6px, 1.4dvh, 18px);
+  min-width: 0;
+  min-height: 0;
+}
+
+/* Left Identity Column */
+.trial-cs-identity {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: clamp(8px, 1.6dvh, 16px);
+  min-width: 0;
+  min-height: 0;
+  max-width: 560px;
+  width: 100%;
+  max-height: 100%;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  align-self: center;
+}
+
+.trial-cs-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 6px 12px;
+  padding-bottom: clamp(5px, 1dvh, 10px);
+  border-bottom: 1px solid rgba(226, 188, 116, 0.34);
+}
+
+.trial-cs-heading {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 4px 10px;
+  min-width: 0;
+}
+
+.trial-class-select .trial-cs-name {
+  margin: 0;
+  font-size: clamp(1.35rem, 3.1vw, 2.55rem);
+  font-weight: 700;
+  line-height: 1.08;
+  letter-spacing: 0.06em;
+  color: #ffefc8;
+  text-shadow: 0 2px 10px rgba(4, 8, 6, 0.92);
+}
+
+.trial-cs-title {
+  font-size: clamp(0.8rem, 1.35vw, 1.05rem);
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: var(--cs-accent);
+  text-shadow: 0 1px 5px rgba(0, 0, 0, 0.85);
+}
+
+.trial-cs-hp {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(224, 128, 112, 0.48);
+  background: rgba(34, 17, 17, 0.82);
+  color: #ffc5ba;
+  font-size: clamp(0.78rem, 1.25vw, 0.96rem);
+  line-height: 1.1;
+  white-space: nowrap;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.38);
+}
+
+.trial-cs-hp-icon {
+  width: 15px;
+  height: 15px;
+  flex: none;
+  color: #ea6f5e;
+}
+
+.trial-cs-hp-label {
+  color: #f0d7c4;
+  font-weight: 600;
+}
+
+.trial-cs-hp-value {
+  color: #ffd0c4;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.trial-class-select .trial-cs-desc {
+  margin: 0;
+  color: var(--cs-paper);
+  font-size: clamp(0.82rem, 1.35vw, 1.02rem);
+  line-height: 1.48;
+  max-width: 44ch;
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.9);
+}
+
+/* Starting Relic */
+.trial-cs-relic {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(8px, 1.2vw, 12px);
+  padding: clamp(6px, 1dvh, 10px) clamp(8px, 1.3vw, 12px);
+  border-radius: 8px;
+  border: 1px solid var(--cs-border);
+  background: var(--cs-panel-bg);
+  box-shadow: inset 0 1px 0 rgba(255, 236, 188, 0.1), 0 4px 14px rgba(0, 0, 0, 0.36);
+}
+
+.trial-cs-relic-frame {
+  display: grid;
+  place-items: center;
+  width: clamp(36px, 4.6vw, 48px);
+  height: clamp(36px, 4.6vw, 48px);
+  padding: 3px;
+  border-radius: 7px;
+  border: 1px solid rgba(226, 189, 118, 0.54);
+  background: radial-gradient(circle at 40% 30%, rgba(74, 60, 42, 0.9), rgba(20, 24, 21, 0.96));
+  flex: none;
+}
+
+.trial-cs-relic-img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.7));
+}
+
+.trial-cs-relic-body {
+  min-width: 0;
+  display: grid;
+  gap: 2px;
+}
+
+.trial-cs-relic-name {
+  font-size: clamp(0.82rem, 1.25vw, 0.98rem);
+  font-weight: 700;
+  line-height: 1.2;
+  color: #f6d796;
+}
+
+.trial-class-select .trial-cs-relic-hint {
+  margin: 0;
+  font-size: clamp(0.75rem, 1.15vw, 0.9rem);
+  line-height: 1.34;
+  color: var(--cs-muted);
+}
+
+/* Three Signature Card Art Thumbnails */
+.trial-cs-cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(6px, 1.2vw, 12px);
+  width: 100%;
+  min-width: 0;
+}
+
+.trial-cs-card {
+  margin: 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border-radius: 6px;
+  border: 1px solid rgba(196, 158, 98, 0.62);
+  background: linear-gradient(180deg, #27221b 0%, #151916 100%);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.48), inset 0 1px 0 rgba(255, 238, 198, 0.16);
+}
+
+.trial-cs-card-window {
+  display: block;
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  overflow: hidden;
+  background: #141916;
+  border-bottom: 1px solid rgba(206, 170, 108, 0.34);
+}
+
+.trial-cs-card-art {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+.trial-cs-card-name {
+  padding: 3px 4px 4px;
+  text-align: center;
+  font-size: clamp(0.7rem, 1.05vw, 0.86rem);
+  font-weight: 700;
+  line-height: 1.18;
+  color: #f8e9c8;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Right Character Showcase Stage */
+.trial-cs-stage {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+  padding-bottom: clamp(4px, 1.4dvh, 18px);
+  pointer-events: none;
+}
+
+.trial-cs-stage-aura {
+  position: absolute;
+  width: min(86%, 400px);
+  height: min(84%, 400px);
+  bottom: 4%;
+  left: 50%;
+  transform: translateX(-50%);
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--cs-aura) 0%, transparent 68%);
+  pointer-events: none;
+}
+
+.trial-cs-stage-shadow {
+  position: absolute;
+  bottom: clamp(2px, 1dvh, 14px);
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(74%, 280px);
+  height: clamp(14px, 2.8dvh, 26px);
+  border-radius: 50%;
+  background: radial-gradient(ellipse, rgba(4, 9, 7, 0.86) 0%, rgba(8, 14, 11, 0.45) 48%, transparent 74%);
+  pointer-events: none;
+}
+
+.trial-cs-sprite {
+  position: relative;
+  z-index: 1;
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-height: min(100%, 540px);
+  object-fit: contain;
+  object-position: center bottom;
+  filter: drop-shadow(0 8px 18px rgba(4, 8, 6, 0.78));
+  animation: trial-cs-hero-in 240ms ease-out both;
+}
+
+/* Bottom Action Dock */
+.trial-cs-dock {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+  padding: clamp(6px, 1.2dvh, 12px) clamp(12px, 2.6vw, 32px);
+  border-top: 1px solid rgba(192, 158, 98, 0.34);
+  background: var(--cs-dock-bg);
+  min-width: 0;
+}
+
+.trial-cs-roster {
+  display: flex;
+  align-items: center;
+  gap: clamp(8px, 1.2vw, 14px);
+  flex: 0 0 auto;
+}
+
+.trial-cs-portrait {
+  position: relative;
+  display: grid;
+  place-items: stretch;
+  width: clamp(54px, 6.4vw, 76px);
+  height: clamp(54px, 6.4vw, 76px);
+  min-width: 48px;
+  min-height: 48px;
+  padding: 0;
+  overflow: hidden;
+  border-radius: 8px;
+  border: 2px solid rgba(154, 130, 88, 0.65);
+  background: #17201c;
+  color: #f6e7c6;
+  cursor: pointer;
+  touch-action: manipulation;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.56);
+  transition: transform 120ms ease-out, border-color 140ms ease-out, box-shadow 140ms ease-out;
+}
+
+.trial-cs-portrait[data-build="blade"] {
+  background: radial-gradient(circle at 50% 24%, #2e4b40, #131c18 76%);
+}
+
+.trial-cs-portrait[data-build="talisman"] {
+  background: radial-gradient(circle at 50% 24%, #523037, #19131c 76%);
+}
+
+.trial-cs-portrait[aria-pressed="true"] {
+  border-color: var(--cs-border-strong);
+  box-shadow:
+    0 0 0 1px rgba(255, 232, 166, 0.68),
+    0 0 14px rgba(232, 189, 116, 0.42),
+    0 4px 12px rgba(0, 0, 0, 0.65);
+}
+
+.trial-cs-portrait[aria-pressed="false"] {
+  filter: saturate(0.76) brightness(0.86);
+}
+
+@media (hover: hover) {
+  .trial-cs-portrait:hover {
+    transform: translateY(-2px);
+    filter: none;
+    border-color: #e4c078;
+  }
+}
+
+.trial-cs-portrait:active {
+  transform: translateY(1px);
+}
+
+.trial-cs-portrait:focus-visible {
+  outline: 2px solid #ffe096;
+  outline-offset: 2px;
+}
+
+.trial-cs-portrait-frame {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+.trial-cs-portrait-img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 55% 10%;
+  pointer-events: none;
+}
+
+.trial-cs-portrait[data-build="blade"] .trial-cs-portrait-img {
+  object-position: 58% 12%;
+  transform: scale(1.78);
+  transform-origin: 58% 12%;
+}
+
+.trial-cs-portrait[data-build="talisman"] .trial-cs-portrait-img {
+  object-position: 54% 7%;
+  transform: scale(1.08);
+  transform-origin: 54% 7%;
+}
+
+.trial-cs-portrait-name {
+  position: absolute;
+  inset: auto 0 0;
+  padding: 2px 3px;
+  text-align: center;
+  font-size: clamp(11px, 1.05vw, 13px);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: 0.05em;
+  color: #fff0cd;
+  background: linear-gradient(180deg, rgba(10, 14, 12, 0.12), rgba(10, 14, 12, 0.92) 32%);
+  text-shadow: 0 1px 3px #000;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.trial-cs-portrait[aria-pressed="true"] .trial-cs-portrait-name {
+  color: #ffe29b;
+}
+
+/* Parent Controls Slot */
+.trial-cs-controls {
+  display: flex;
+  flex: 1 1 auto;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 6px 10px;
+  min-width: 0;
+}
+
+.trial-cs-controls button,
+.trial-cs-controls input,
+.trial-cs-controls select {
+  min-height: 44px;
+}
+
+.trial-cs-controls .trial-tier-box {
+  width: auto;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 8px;
+}
+
+.trial-cs-controls .trial-tier-strip {
+  width: auto;
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 4px;
+}
+
+.trial-cs-controls .trial-tier-btn {
+  min-width: 44px;
+  padding: 4px 9px;
+}
+
+.trial-cs-controls .trial-entry-foot {
+  gap: 8px;
+}
+
+@keyframes trial-cs-fade {
+  from {
+    opacity: 0.35;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes trial-cs-hero-in {
+  from {
+    opacity: 0.3;
+    transform: translateX(10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Compact phone landscape: 844x390 and 667x375 */
+@media (max-height: 430px) and (orientation: landscape) {
+  .trial-class-select {
+    border-radius: 6px;
+  }
+
+  .trial-cs-resume {
+    padding: 3px 10px 0;
+  }
+
+  .trial-class-select .trial-cs-resume .trial-resume-slot {
+    min-height: 44px;
+    max-height: 48px;
+    padding: 2px 8px;
+    gap: 8px;
+  }
+
+  .trial-cs-main {
+    grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr);
+    gap: 10px;
+    padding: 6px 12px 4px;
+  }
+
+  .trial-cs-identity {
+    gap: 5px;
+  }
+
+  .trial-cs-header {
+    padding-bottom: 4px;
+    gap: 4px 8px;
+  }
+
+  .trial-class-select .trial-cs-name {
+    font-size: clamp(1.15rem, 2.7vw, 1.55rem);
+  }
+
+  .trial-cs-title {
+    font-size: 12px;
+  }
+
+  .trial-cs-hp {
+    padding: 2px 8px;
+    font-size: 12px;
+    gap: 4px;
+  }
+
+  .trial-cs-hp-icon {
+    width: 13px;
+    height: 13px;
+  }
+
+  .trial-class-select .trial-cs-desc {
+    font-size: 12px;
+    line-height: 1.28;
+  }
+
+  .trial-cs-relic {
+    padding: 4px 8px;
+    gap: 7px;
+  }
+
+  .trial-cs-relic-frame {
+    width: 32px;
+    height: 32px;
+    padding: 2px;
+  }
+
+  .trial-cs-relic-name {
+    font-size: 12.5px;
+    line-height: 1.15;
+  }
+
+  .trial-class-select .trial-cs-relic-hint {
+    font-size: 11.5px;
+    line-height: 1.22;
+  }
+
+  .trial-cs-cards {
+    gap: 6px;
+  }
+
+  .trial-cs-card-window {
+    aspect-ratio: auto;
+    height: 48px;
+  }
+
+  .trial-cs-card-name {
+    padding: 2px 3px;
+    font-size: 11px;
+    line-height: 1.15;
+  }
+
+  .trial-class-select[data-has-resume="true"] .trial-cs-identity {
+    gap: 3px;
+  }
+
+  .trial-class-select[data-has-resume="true"] .trial-cs-card-window {
+    height: 38px;
+  }
+
+  .trial-class-select[data-has-resume="true"] .trial-cs-relic {
+    padding: 3px 7px;
+  }
+
+  .trial-class-select[data-has-resume="true"] .trial-cs-relic-frame {
+    width: 28px;
+    height: 28px;
+  }
+
+  .trial-cs-stage {
+    padding-bottom: 2px;
+  }
+
+  .trial-cs-stage-shadow {
+    bottom: 0;
+    height: 12px;
+  }
+
+  .trial-cs-sprite {
+    max-height: 100%;
+  }
+
+  .trial-cs-dock {
+    padding: 4px 10px;
+    gap: 6px 10px;
+    flex-wrap: nowrap;
+  }
+
+  .trial-cs-roster {
+    gap: 6px;
+  }
+
+  .trial-cs-portrait {
+    width: 50px;
+    height: 50px;
+    min-width: 46px;
+    min-height: 46px;
+    border-radius: 6px;
+  }
+
+  .trial-cs-portrait-name {
+    font-size: 11px;
+    padding: 1px 2px;
+  }
+
+  .trial-cs-controls {
+    gap: 4px 6px;
+    flex-wrap: wrap;
+  }
+
+  .trial-cs-controls .trial-tier-note {
+    display: none;
+  }
+
+  .trial-cs-controls .trial-tier-btn {
+    font-size: 12.5px;
+    padding: 2px 7px;
+  }
+
+  .trial-cs-controls .trial-seed-label {
+    font-size: 12.5px;
+    gap: 4px;
+  }
+
+  .trial-cs-controls .trial-seed {
+    width: 6.8em;
+    font-size: 12.5px;
+    padding: 2px 6px;
+  }
+
+  .trial-cs-controls .trial-start-btn {
+    min-width: 92px;
+    padding: 4px 12px;
+  }
+}
+
+/* Extra-compact 667x375 phone landscape tuning */
+@media (max-height: 430px) and (max-width: 720px) and (orientation: landscape) {
+  .trial-cs-main {
+    grid-template-columns: minmax(0, 1.24fr) minmax(0, 0.76fr);
+    gap: 8px;
+    padding: 5px 10px 3px;
+  }
+
+  .trial-class-select .trial-cs-name {
+    font-size: 1.15rem;
+  }
+
+  .trial-class-select .trial-cs-desc {
+    font-size: 11.5px;
+    line-height: 1.22;
+  }
+
+  .trial-cs-card-window {
+    height: 42px;
+  }
+
+  .trial-class-select[data-has-resume="true"] .trial-cs-card-window {
+    height: 34px;
+  }
+
+  .trial-cs-dock {
+    padding: 4px 8px;
+    gap: 6px;
+  }
+
+  .trial-cs-portrait {
+    width: 48px;
+    height: 48px;
+  }
+
+  .trial-cs-controls {
+    gap: 4px;
+  }
+
+  .trial-cs-controls .trial-seed {
+    width: 5.8em;
+  }
+}
+
+/* Portrait / narrow fallback so resizing never breaks */
+@media (max-width: 600px) and (orientation: portrait) {
+  .trial-cs-main {
+    grid-template-columns: 1fr;
+    grid-template-rows: minmax(140px, 36dvh) minmax(0, 1fr);
+    padding: 10px 12px;
+  }
+
+  .trial-cs-stage {
+    order: -1;
+  }
+
+  .trial-cs-identity {
+    justify-content: flex-start;
+    max-width: none;
+  }
+
+  .trial-cs-dock {
+    justify-content: center;
+  }
+
+  .trial-cs-controls {
+    justify-content: center;
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .trial-cs-backdrop-img,
+  .trial-cs-sprite {
+    animation: none;
+  }
+
+  .trial-cs-portrait {
+    transition: none;
+  }
+
+  .trial-cs-portrait:hover,
+  .trial-cs-portrait:active {
+    transform: none;
+  }
+}
+/* Original class-select reference: the first row stays empty when there is no resume banner.
+   Explicit placement prevents the dock from jumping below the phone viewport on class switch. */
+.trial-cs-resume{grid-row:1}
+.trial-cs-main{grid-row:2}
+.trial-cs-dock{grid-row:3}
+.trial-cs-stage[data-portrait=true] .trial-cs-stage-shadow,.trial-cs-stage[data-portrait=true] .trial-cs-stage-aura{display:none}
+.trial-cs-stage[data-portrait=true] .trial-cs-sprite{width:100%;height:100%;max-width:none;max-height:none;object-fit:contain;object-position:center bottom;filter:drop-shadow(0 2px 9px #110f0d55)}
+@media(max-height:430px) and (orientation:landscape){
+ .trial-class-select .trial-cs-name{font-size:clamp(25px,3.8vw,32px);letter-spacing:.035em}
+ .trial-class-select .trial-cs-title{font-size:14px;letter-spacing:.02em}
+ .trial-class-select .trial-cs-desc{font-size:14px;line-height:1.35}
+ .trial-class-select .trial-cs-hp{font-size:14px;line-height:1.2}
+ .trial-class-select .trial-cs-relic-name{font-size:14px}
+ .trial-class-select .trial-cs-relic-hint{font-size:12px;line-height:1.24}
+ .trial-class-select .trial-cs-card-name{font-size:12px;line-height:1.2}
+ .trial-class-select[data-has-resume=true] .trial-cs-desc{font-size:13px}
+}
+.trial.trial-class-entry{padding:0;overflow:hidden}
+.trial-class-entry .trial-class-select{border-radius:0;border:0}
+.trial-class-entry-btn{border-color:#d6b579;color:#ffe5b1;background:#324b3e}
+.trial-class-tier-stepper{display:flex;align-items:center;gap:3px;white-space:nowrap;font-size:13px}
+.trial-class-tier-stepper .trial-btn{min-width:44px;padding:4px;font-size:20px;line-height:1}
+.trial-class-length{font-size:13px;max-width:90px}
+.trial-cs-gold{color:#f0ce8b;font-size:14px;white-space:nowrap}
+.trial-cs-stage[data-portrait=true]{overflow:hidden;align-items:stretch;justify-content:stretch}
+.trial-cs-stage[data-portrait=true] .trial-cs-sprite{object-fit:contain;object-position:center bottom;transform:none;position:absolute;inset:0}
+.trial-cs-portrait-img{object-fit:cover;object-position:center 20%}
+/* Match the original's lower navigation: return on the far left, character medallions centered,
+   start on the far right, options just beneath. Names are large; HP and gold share their own row. */
+.trial-cs-header{display:grid;justify-content:stretch;gap:4px}
+.trial-cs-stats{display:flex;align-items:center;gap:12px}
+.trial-cs-dock[data-original-layout=true]{display:grid;grid-template-columns:1fr auto 1fr;grid-template-areas:"back roster start" "settings settings settings";gap:4px 10px;padding:4px 10px 6px}
+.trial-cs-dock[data-original-layout=true] .trial-cs-back-control{grid-area:back;justify-self:start}
+.trial-cs-dock[data-original-layout=true] .trial-cs-back-control button{min-width:86px}
+.trial-cs-dock[data-original-layout=true] .trial-cs-start-control{grid-area:start;justify-self:end}
+.trial-cs-dock[data-original-layout=true] .trial-cs-roster{grid-area:roster;justify-self:center}
+.trial-cs-dock[data-original-layout=true] .trial-cs-controls{grid-area:settings;justify-self:center;justify-content:center;flex-wrap:nowrap;width:auto}
+@media(max-width:720px) and (max-height:430px) and (orientation:landscape){
+ .trial-class-entry .trial-cs-main{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:6px;padding:6px 10px 0}
+ .trial-class-entry .trial-cs-identity{gap:4px}
+ .trial-class-entry .trial-cs-card-window{height:40px}
+ .trial-class-entry .trial-cs-relic{padding:3px 6px}
+ .trial-class-entry .trial-cs-dock[data-original-layout=true]{gap:2px 8px;padding-bottom:3px}
+ .trial-class-entry .trial-cs-dock .trial-cs-controls{min-height:44px}
+}
+.trial-cs-stage .trial-cs-sprite[data-portrait-loading=true]{opacity:0}
+.trial-cs-stage[data-portrait=true] .trial-cs-sprite-fallback{position:absolute;object-fit:contain;object-position:center bottom;max-height:100%;opacity:1;animation:none}
+.trial-class-tier-label{display:flex;flex-direction:column;align-items:center;line-height:1.1;gap:3px}
+.trial-class-tier-label small{font-size:9px;font-weight:400;color:#d1c0a4;white-space:nowrap}
+.trial-pool-select{font-size:12.5px;max-width:108px;min-width:85px;padding-inline:4px}.trial-pool-entry-btn{border-color:#d6c792!important;background:#30513a!important;color:#ffecb6!important}.trial-resume-dual{display:flex;gap:6px;max-width:100%;width:100%}.trial-resume-dual>.trial-resume-slot{flex:1;min-width:0;padding:6px;gap:4px}.trial-resume-dual>.trial-resume-slot strong{font-size:clamp(11px,3.2dvh,16px)}.trial-resume-dual>.trial-resume-slot small{font-size:clamp(9px,2.6dvh,13px)}.trial-resume-dual>.trial-resume-slot button{white-space:nowrap;padding-inline:6px;font-size:clamp(10px,3dvh,14px)}

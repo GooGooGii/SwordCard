@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState, type MouseEvent } from "react";
 import { canPlay, effectiveCard, computeDamage, endTurn, playCard, type BattleStep, usePotion, canUsePotion } from "../../core/battle";
 import { cardDef } from "../../core/cards";
+import { buildEnemyIntentOverview } from "../../core/battle/intentOverview";
 import { describeIntent, STATUS_NAME } from "../../core/describe";
 import { concludeBattle, nodeOf, updateBattle, type RunState } from "../../core/run";
 import type { BattleState, EnemyState, PartyMemberState, Ref, StatusBag } from "../../core/types";
@@ -16,6 +17,9 @@ import { GameMenu } from "../common/GameMenu";
 import { useMenuRequest } from "../common/useEscape";
 import { useAssets } from "../common/useAsset";
 import { BattleHud } from "./BattleHud";
+import { BattleReport } from "./BattleReport";
+import { appendBattleReport, type ReportEntry } from "./reportEntries";
+import "./battleReport.css";
 import { PotionBar, PowerList, potionTargetKind } from "./PotionBar";
 import { defaultTarget, Hand, needsTarget, type TargetRef } from "./Hand";
 import { hasPlayableCard, previewOutcomeOnAlly, previewOutcomeOnEnemy, soleTarget } from "./targets";
@@ -97,6 +101,8 @@ export function BattleScreen({ run }: { run: RunState }) {
   const [lunges, setLunges] = useState<Record<string, Vec3 | null>>({});
   const [focus, setFocus] = useState<Vec3 | null>(null);
   const [menu, setMenu] = useState(false);
+  const [reportOpen, setReportOpen] = useState(false);
+  const [report, setReport] = useState<ReportEntry[]>([]);
   const [rejectMsg, setRejectMsg] = useState<string | null>(null);
   // 教學提示：第一次打這場、第一回合才顯示
   const [tips, setTips] = useState(() => (spec.tips && pending.attempt === 0 && battle.turn === 1 ? spec.tips : null));
@@ -235,6 +241,14 @@ export function BattleScreen({ run }: { run: RunState }) {
 
   const commit = (step: BattleStep, played: number) => {
     const prev = battle;
+    setReport((current) => appendBattleReport(current, prev.turn, step.events, (ref) => {
+      if (ref.side === "party") {
+        const member = prev.party[ref.index] ?? step.state.party[ref.index];
+        return member ? CHARACTERS[member.charId].name : "我方";
+      }
+      const enemy = prev.enemies[ref.index] ?? step.state.enemies[ref.index];
+      return enemy ? game.db.enemies[enemy.defId]?.name ?? "敵方" : "敵方";
+    }));
     game.update((_, r) => updateBattle(r, step.state, played));
     playback(prev, step);
   };
@@ -274,10 +288,13 @@ export function BattleScreen({ run }: { run: RunState }) {
   };
 
   // 鍵盤：E 結束回合、1~9 選牌／快出、Enter 確認唯一目標出牌、Esc 取消選牌／關提示；Android 返回鍵打開選單
-  useMenuRequest(useCallback(() => setMenu(true), []));
+  useMenuRequest(useCallback(() => {
+    if (reportOpen) setReportOpen(false);
+    else setMenu(true);
+  }, [reportOpen]));
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
-      if (e.target instanceof HTMLInputElement || e.target instanceof HTMLTextAreaElement) return;
+      if (reportOpen || e.target instanceof HTMLInputElement || e.target instanceof HTMLTextAreaElement) return;
       if (e.key === "e" || e.key === "E") onEndTurn();
       if (e.key === "Escape") {
         setSelected(null);
@@ -512,7 +529,8 @@ export function BattleScreen({ run }: { run: RunState }) {
           })}
         </div>
       ) : null}
-      <BattleHud battle={battle} onMenu={() => setMenu(true)} />
+      <BattleHud battle={battle} onMenu={() => setMenu(true)} onReport={() => setReportOpen(true)} />
+      {reportOpen ? <BattleReport entries={report} actions={buildEnemyIntentOverview(battle, game.db.enemies)} onClose={() => setReportOpen(false)} /> : null}
       <PowerList battle={battle} />
       <PotionBar battle={battle} selected={selectedPotion} disabled={busy || done} onSelect={selectPotion} onUse={(slot) => onUsePotion(slot, null)} />
       {banner ? (

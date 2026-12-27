@@ -1,0 +1,53 @@
+{
+  "timeline": [
+    0,
+    1,
+    1,
+    2,
+    2,
+    3,
+    3,
+    0
+  ],
+  "width": 640,
+  "base_width": 270,
+  "base": "public/assets/trial-v1/a2-iron-corpse.webp",
+  "poses": [
+    {
+      "file": "tools/trial-action-art/act2-iron-keyposes.png",
+      "crop": [
+        645,
+        0,
+        1290,
+        610
+      ],
+      "scale": 0.39,
+      "foot_x": 1215
+    },
+    {
+      "file": "tools/trial-action-art/act2-iron-keyposes.png",
+      "crop": [
+        0,
+        610,
+        668,
+        1219
+      ],
+      "scale": 0.44,
+      "foot_x": 620
+    },
+    {
+      "file": "tools/trial-action-art/act2-iron-keyposes.png",
+      "crop": [
+        672,
+        610,
+        1290,
+        1219
+      ],
+      "scale": 0.41,
+      "foot_x": 1226
+    }
+  ],
+  "output_dir": "C:/Users/USER/AppData/Local/Temp/SwordCard129-AGY/iron-action",
+  "base_foot_x": 600,
+  "name": "a2-iron-corpse"
+}

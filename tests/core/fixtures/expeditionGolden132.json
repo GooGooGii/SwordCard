@@ -1,0 +1,1238 @@
+{
+ "v4_11/blade/0/t0": {
+  "hash": 406156473,
+  "moves": 131,
+  "phase": "won",
+  "floor": 11
+ },
+ "v4_11/blade/0/t2": {
+  "hash": 4116564893,
+  "moves": 133,
+  "phase": "won",
+  "floor": 11
+ },
+ "v4_11/blade/1/t0": {
+  "hash": 917776698,
+  "moves": 95,
+  "phase": "lost",
+  "floor": 9
+ },
+ "v4_11/blade/1/t2": {
+  "hash": 339078038,
+  "moves": 69,
+  "phase": "lost",
+  "floor": 8
+ },
+ "v4_11/blade/2/t0": {
+  "hash": 810293138,
+  "moves": 115,
+  "phase": "won",
+  "floor": 11
+ },
+ "v4_11/blade/2/t2": {
+  "hash": 3378594235,
+  "moves": 115,
+  "phase": "won",
+  "floor": 11
+ },
+ "v4_11/blade/3/t0": {
+  "hash": 1642140651,
+  "moves": 128,
+  "phase": "won",
+  "floor": 11
+ },
+ "v4_11/blade/3/t2": {
+  "hash": 3965167943,
+  "moves": 80,
+  "phase": "lost",
+  "floor": 8
+ },
+ "v4_11/blade/4/t0": {
+  "hash": 851003320,
+  "moves": 114,
+  "phase": "won",
+  "floor": 11
+ },
+ "v4_11/blade/4/t2": {
+  "hash": 813915984,
+  "moves": 119,
+  "phase": "won",
+  "floor": 11
+ },
+ "v4_11/blade/5/t0": {
+  "hash": 3203863841,
+  "moves": 112,
+  "phase": "won",
+  "floor": 11
+ },
+ "v4_11/blade/5/t2": {
+  "hash": 1815598701,
+  "moves": 125,
+  "phase": "won",
+  "floor": 11
+ },
+ "v4_11/blade/6/t0": {
+  "hash": 2495241255,
+  "moves": 110,
+  "phase": "won",
+  "floor": 11
+ },
+ "v4_11/blade/6/t2": {
+  "hash": 377366225,
+  "moves": 117,
+  "phase": "won",
+  "floor": 11
+ },
+ "v4_11/blade/7/t0": {
+  "hash": 3998495587,
+  "moves": 139,
+  "phase": "lost",
+  "floor": 10
+ },
+ "v4_11/blade/7/t2": {
+  "hash": 700784864,
+  "moves": 92,
+  "phase": "lost",
+  "floor": 8
+ },
+ "v4_11/talisman/0/t0": {
+  "hash": 2291206023,
+  "moves": 121,
+  "phase": "won",
+  "floor": 11
+ },
+ "v4_11/talisman/0/t2": {
+  "hash": 461103747,
+  "moves": 124,
+  "phase": "won",
+  "floor": 11
+ },
+ "v4_11/talisman/1/t0": {
+  "hash": 2985987008,
+  "moves": 95,
+  "phase": "lost",
+  "floor": 9
+ },
+ "v4_11/talisman/1/t2": {
+  "hash": 1061887955,
+  "moves": 72,
+  "phase": "lost",
+  "floor": 8
+ },
+ "v4_11/talisman/2/t0": {
+  "hash": 3612206107,
+  "moves": 119,
+  "phase": "won",
+  "floor": 11
+ },
+ "v4_11/talisman/2/t2": {
+  "hash": 2585047533,
+  "moves": 125,
+  "phase": "won",
+  "floor": 11
+ },
+ "v4_11/talisman/3/t0": {
+  "hash": 2280097073,
+  "moves": 127,
+  "phase": "won",
+  "floor": 11
+ },
+ "v4_11/talisman/3/t2": {
+  "hash": 1693833841,
+  "moves": 128,
+  "phase": "won",
+  "floor": 11
+ },
+ "v4_11/talisman/4/t0": {
+  "hash": 3234477033,
+  "moves": 101,
+  "phase": "won",
+  "floor": 11
+ },
+ "v4_11/talisman/4/t2": {
+  "hash": 3389948727,
+  "moves": 104,
+  "phase": "won",
+  "floor": 11
+ },
+ "v4_11/talisman/5/t0": {
+  "hash": 4176334764,
+  "moves": 113,
+  "phase": "won",
+  "floor": 11
+ },
+ "v4_11/talisman/5/t2": {
+  "hash": 1909620032,
+  "moves": 113,
+  "phase": "won",
+  "floor": 11
+ },
+ "v4_11/talisman/6/t0": {
+  "hash": 3235243702,
+  "moves": 110,
+  "phase": "won",
+  "floor": 11
+ },
+ "v4_11/talisman/6/t2": {
+  "hash": 199581471,
+  "moves": 112,
+  "phase": "won",
+  "floor": 11
+ },
+ "v4_11/talisman/7/t0": {
+  "hash": 1019930784,
+  "moves": 154,
+  "phase": "won",
+  "floor": 11
+ },
+ "v4_11/talisman/7/t2": {
+  "hash": 2250974002,
+  "moves": 144,
+  "phase": "lost",
+  "floor": 11
+ },
+ "v4_22/blade/0/t0": {
+  "hash": 989220755,
+  "moves": 315,
+  "phase": "lost",
+  "floor": 11
+ },
+ "v4_22/blade/0/t2": {
+  "hash": 2257671084,
+  "moves": 193,
+  "phase": "lost",
+  "floor": 4
+ },
+ "v4_22/blade/1/t0": {
+  "hash": 2463381170,
+  "moves": 95,
+  "phase": "lost",
+  "floor": 9
+ },
+ "v4_22/blade/1/t2": {
+  "hash": 2019192886,
+  "moves": 69,
+  "phase": "lost",
+  "floor": 8
+ },
+ "v4_22/blade/2/t0": {
+  "hash": 3590366321,
+  "moves": 270,
+  "phase": "won",
+  "floor": 11
+ },
+ "v4_22/blade/2/t2": {
+  "hash": 3099326699,
+  "moves": 282,
+  "phase": "won",
+  "floor": 11
+ },
+ "v4_22/blade/3/t0": {
+  "hash": 3183790781,
+  "moves": 312,
+  "phase": "won",
+  "floor": 11
+ },
+ "v4_22/blade/3/t2": {
+  "hash": 1168640875,
+  "moves": 80,
+  "phase": "lost",
+  "floor": 8
+ },
+ "v4_22/blade/4/t0": {
+  "hash": 2004073953,
+  "moves": 244,
+  "phase": "won",
+  "floor": 11
+ },
+ "v4_22/blade/4/t2": {
+  "hash": 486295517,
+  "moves": 251,
+  "phase": "won",
+  "floor": 11
+ },
+ "v4_22/blade/5/t0": {
+  "hash": 1046882772,
+  "moves": 256,
+  "phase": "won",
+  "floor": 11
+ },
+ "v4_22/blade/5/t2": {
+  "hash": 2307415660,
+  "moves": 212,
+  "phase": "lost",
+  "floor": 5
+ },
+ "v4_22/blade/6/t0": {
+  "hash": 442085998,
+  "moves": 242,
+  "phase": "won",
+  "floor": 11
+ },
+ "v4_22/blade/6/t2": {
+  "hash": 2197481156,
+  "moves": 259,
+  "phase": "won",
+  "floor": 11
+ },
+ "v4_22/blade/7/t0": {
+  "hash": 2776800759,
+  "moves": 139,
+  "phase": "lost",
+  "floor": 10
+ },
+ "v4_22/blade/7/t2": {
+  "hash": 4070455092,
+  "moves": 92,
+  "phase": "lost",
+  "floor": 8
+ },
+ "v4_22/talisman/0/t0": {
+  "hash": 1193515284,
+  "moves": 192,
+  "phase": "lost",
+  "floor": 4
+ },
+ "v4_22/talisman/0/t2": {
+  "hash": 803591797,
+  "moves": 165,
+  "phase": "lost",
+  "floor": 2
+ },
+ "v4_22/talisman/1/t0": {
+  "hash": 510811812,
+  "moves": 95,
+  "phase": "lost",
+  "floor": 9
+ },
+ "v4_22/talisman/1/t2": {
+  "hash": 2931486907,
+  "moves": 72,
+  "phase": "lost",
+  "floor": 8
+ },
+ "v4_22/talisman/2/t0": {
+  "hash": 3726504371,
+  "moves": 251,
+  "phase": "lost",
+  "floor": 11
+ },
+ "v4_22/talisman/2/t2": {
+  "hash": 3854695089,
+  "moves": 200,
+  "phase": "lost",
+  "floor": 7
+ },
+ "v4_22/talisman/3/t0": {
+  "hash": 1470944641,
+  "moves": 207,
+  "phase": "lost",
+  "floor": 4
+ },
+ "v4_22/talisman/3/t2": {
+  "hash": 1695109020,
+  "moves": 320,
+  "phase": "lost",
+  "floor": 11
+ },
+ "v4_22/talisman/4/t0": {
+  "hash": 2197574305,
+  "moves": 237,
+  "phase": "won",
+  "floor": 11
+ },
+ "v4_22/talisman/4/t2": {
+  "hash": 3181648667,
+  "moves": 241,
+  "phase": "lost",
+  "floor": 11
+ },
+ "v4_22/talisman/5/t0": {
+  "hash": 1983684645,
+  "moves": 187,
+  "phase": "lost",
+  "floor": 5
+ },
+ "v4_22/talisman/5/t2": {
+  "hash": 961913668,
+  "moves": 174,
+  "phase": "lost",
+  "floor": 4
+ },
+ "v4_22/talisman/6/t0": {
+  "hash": 977297042,
+  "moves": 261,
+  "phase": "won",
+  "floor": 11
+ },
+ "v4_22/talisman/6/t2": {
+  "hash": 1428214064,
+  "moves": 261,
+  "phase": "lost",
+  "floor": 11
+ },
+ "v4_22/talisman/7/t0": {
+  "hash": 1282856611,
+  "moves": 237,
+  "phase": "lost",
+  "floor": 4
+ },
+ "v4_22/talisman/7/t2": {
+  "hash": 4014500206,
+  "moves": 144,
+  "phase": "lost",
+  "floor": 11
+ },
+ "v4_33/blade/0/t0": {
+  "hash": 2736408795,
+  "moves": 315,
+  "phase": "lost",
+  "floor": 11
+ },
+ "v4_33/blade/0/t2": {
+  "hash": 85337838,
+  "moves": 193,
+  "phase": "lost",
+  "floor": 4
+ },
+ "v4_33/blade/1/t0": {
+  "hash": 3298347136,
+  "moves": 95,
+  "phase": "lost",
+  "floor": 9
+ },
+ "v4_33/blade/1/t2": {
+  "hash": 641469926,
+  "moves": 69,
+  "phase": "lost",
+  "floor": 8
+ },
+ "v4_33/blade/2/t0": {
+  "hash": 955369333,
+  "moves": 417,
+  "phase": "lost",
+  "floor": 9
+ },
+ "v4_33/blade/2/t2": {
+  "hash": 2565994757,
+  "moves": 412,
+  "phase": "lost",
+  "floor": 8
+ },
+ "v4_33/blade/3/t0": {
+  "hash": 103881372,
+  "moves": 475,
+  "phase": "won",
+  "floor": 11
+ },
+ "v4_33/blade/3/t2": {
+  "hash": 1540031542,
+  "moves": 80,
+  "phase": "lost",
+  "floor": 8
+ },
+ "v4_33/blade/4/t0": {
+  "hash": 2368385510,
+  "moves": 390,
+  "phase": "lost",
+  "floor": 11
+ },
+ "v4_33/blade/4/t2": {
+  "hash": 514862150,
+  "moves": 364,
+  "phase": "lost",
+  "floor": 9
+ },
+ "v4_33/blade/5/t0": {
+  "hash": 2800267183,
+  "moves": 392,
+  "phase": "lost",
+  "floor": 11
+ },
+ "v4_33/blade/5/t2": {
+  "hash": 846255589,
+  "moves": 212,
+  "phase": "lost",
+  "floor": 5
+ },
+ "v4_33/blade/6/t0": {
+  "hash": 550747487,
+  "moves": 432,
+  "phase": "won",
+  "floor": 11
+ },
+ "v4_33/blade/6/t2": {
+  "hash": 2485855842,
+  "moves": 451,
+  "phase": "won",
+  "floor": 11
+ },
+ "v4_33/blade/7/t0": {
+  "hash": 109652463,
+  "moves": 139,
+  "phase": "lost",
+  "floor": 10
+ },
+ "v4_33/blade/7/t2": {
+  "hash": 1662171133,
+  "moves": 92,
+  "phase": "lost",
+  "floor": 8
+ },
+ "v4_33/talisman/0/t0": {
+  "hash": 548939637,
+  "moves": 192,
+  "phase": "lost",
+  "floor": 4
+ },
+ "v4_33/talisman/0/t2": {
+  "hash": 2746691817,
+  "moves": 165,
+  "phase": "lost",
+  "floor": 2
+ },
+ "v4_33/talisman/1/t0": {
+  "hash": 3879094660,
+  "moves": 95,
+  "phase": "lost",
+  "floor": 9
+ },
+ "v4_33/talisman/1/t2": {
+  "hash": 624207200,
+  "moves": 72,
+  "phase": "lost",
+  "floor": 8
+ },
+ "v4_33/talisman/2/t0": {
+  "hash": 1330661889,
+  "moves": 251,
+  "phase": "lost",
+  "floor": 11
+ },
+ "v4_33/talisman/2/t2": {
+  "hash": 1676155414,
+  "moves": 200,
+  "phase": "lost",
+  "floor": 7
+ },
+ "v4_33/talisman/3/t0": {
+  "hash": 3975701357,
+  "moves": 207,
+  "phase": "lost",
+  "floor": 4
+ },
+ "v4_33/talisman/3/t2": {
+  "hash": 3963459957,
+  "moves": 320,
+  "phase": "lost",
+  "floor": 11
+ },
+ "v4_33/talisman/4/t0": {
+  "hash": 3178682195,
+  "moves": 377,
+  "phase": "lost",
+  "floor": 11
+ },
+ "v4_33/talisman/4/t2": {
+  "hash": 1356781235,
+  "moves": 241,
+  "phase": "lost",
+  "floor": 11
+ },
+ "v4_33/talisman/5/t0": {
+  "hash": 1350789689,
+  "moves": 187,
+  "phase": "lost",
+  "floor": 5
+ },
+ "v4_33/talisman/5/t2": {
+  "hash": 404720741,
+  "moves": 174,
+  "phase": "lost",
+  "floor": 4
+ },
+ "v4_33/talisman/6/t0": {
+  "hash": 2832257501,
+  "moves": 341,
+  "phase": "lost",
+  "floor": 4
+ },
+ "v4_33/talisman/6/t2": {
+  "hash": 3283159950,
+  "moves": 261,
+  "phase": "lost",
+  "floor": 11
+ },
+ "v4_33/talisman/7/t0": {
+  "hash": 3307671629,
+  "moves": 237,
+  "phase": "lost",
+  "floor": 4
+ },
+ "v4_33/talisman/7/t2": {
+  "hash": 2109739113,
+  "moves": 144,
+  "phase": "lost",
+  "floor": 11
+ },
+ "adaptive/blade/adaptive/0": {
+  "build": "blade",
+  "seed": 0,
+  "policy": "adaptive",
+  "tier": 0,
+  "won": false,
+  "floor": 16,
+  "hp": 0,
+  "moves": 204,
+  "picks": [
+   "tr_riposte",
+   "tr_v4_b_riposte",
+   "tr_v4_b_rout",
+   "tr_v4_b_bloodwar",
+   "tr_open",
+   "tr_reed",
+   "tr_v4_b_rain",
+   "tr_v4_b_rain",
+   "tr_v4_b_bloodwar"
+  ],
+  "relics": [],
+  "played": [
+   "tr_strike",
+   "tr_guard",
+   "tr_gust",
+   "tr_riposte",
+   "tr_v4_b_riposte",
+   "tr_v4_b_rout",
+   "tr_v4_b_bloodwar",
+   "tr_open",
+   "tr_class_b_store",
+   "tr_reed",
+   "tr_v4_b_rain"
+  ]
+ },
+ "adaptive/blade/adaptive/1": {
+  "build": "blade",
+  "seed": 1,
+  "policy": "adaptive",
+  "tier": 0,
+  "won": true,
+  "floor": 33,
+  "hp": 33,
+  "moves": 415,
+  "picks": [
+   "tr_class_b_crack",
+   "tr_open",
+   "tr_reed",
+   "tr_open",
+   "tr_v4_b_rain",
+   "tr_sweep",
+   "tr_v4_b_rout",
+   "tr_sweep",
+   "tr_v4_b_mountain"
+  ],
+  "relics": [
+   "qi"
+  ],
+  "played": [
+   "tr_strike",
+   "tr_class_b_crack",
+   "tr_gust",
+   "tr_open",
+   "tr_reed",
+   "tr_v4_b_rain",
+   "tr_guard",
+   "tr_sweep",
+   "tr_class_b_store",
+   "tr_v4_b_rout",
+   "tr_v4_b_mountain"
+  ]
+ },
+ "adaptive/blade/adaptive/2": {
+  "build": "blade",
+  "seed": 2,
+  "policy": "adaptive",
+  "tier": 0,
+  "won": true,
+  "floor": 33,
+  "hp": 37,
+  "moves": 471,
+  "picks": [
+   "tr_open",
+   "tr_v4_n_acupoint",
+   "tr_v4_b_riposte",
+   "tr_v4_b_mountain",
+   "tr_reed",
+   "tr_v4_b_rain",
+   "tr_reed",
+   "tr_end",
+   "tr_sweep",
+   "tr_reed",
+   "tr_focus",
+   "tr_end",
+   "tr_v4_b_bloodwar",
+   "tr_v4_b_bloodwar",
+   "tr_reed"
+  ],
+  "relics": [
+   "guard"
+  ],
+  "played": [
+   "tr_gust",
+   "tr_guard",
+   "tr_strike",
+   "tr_open",
+   "tr_v4_n_acupoint",
+   "tr_v4_b_riposte",
+   "tr_class_b_store",
+   "tr_v4_b_mountain",
+   "tr_reed",
+   "tr_v4_b_rain",
+   "tr_end",
+   "tr_sweep",
+   "tr_focus",
+   "tr_v4_b_bloodwar"
+  ]
+ },
+ "adaptive/blade/adaptive/3": {
+  "build": "blade",
+  "seed": 3,
+  "policy": "adaptive",
+  "tier": 0,
+  "won": true,
+  "floor": 33,
+  "hp": 38,
+  "moves": 495,
+  "picks": [
+   "tr_v4_b_bloodwar",
+   "tr_v4_b_sacrifice",
+   "tr_v4_b_rout",
+   "tr_focus",
+   "tr_open",
+   "tr_focus",
+   "tr_v4_b_sacrifice",
+   "tr_end",
+   "tr_v4_b_rout",
+   "tr_v4_b_bloodwar",
+   "tr_v4_b_rout",
+   "tr_sweep",
+   "tr_v4_b_bloodwar",
+   "tr_v4_b_rout",
+   "tr_v4_b_bloodwar",
+   "tr_open",
+   "tr_end"
+  ],
+  "relics": [],
+  "played": [
+   "tr_gust",
+   "tr_strike",
+   "tr_v4_b_bloodwar",
+   "tr_guard",
+   "tr_v4_b_sacrifice",
+   "tr_v4_b_rout",
+   "tr_focus",
+   "tr_open",
+   "tr_class_b_store",
+   "tr_end",
+   "tr_sweep"
+  ]
+ },
+ "adaptive/blade/edge/0": {
+  "build": "blade",
+  "seed": 0,
+  "policy": "edge",
+  "tier": 0,
+  "won": false,
+  "floor": 15,
+  "hp": 0,
+  "moves": 195,
+  "picks": [
+   "tr_class_b_store",
+   "tr_class_b_wave",
+   "tr_v4_b_riposte",
+   "tr_v4_b_rout",
+   "tr_class_b_swallow",
+   "tr_open",
+   "tr_class_b_store",
+   "tr_v4_b_rain",
+   "tr_v4_b_rain",
+   "tr_v4_b_bloodwar"
+  ],
+  "relics": [],
+  "played": [
+   "tr_strike",
+   "tr_guard",
+   "tr_gust",
+   "tr_v4_b_riposte",
+   "tr_class_b_wave",
+   "tr_v4_b_rout",
+   "tr_class_b_swallow",
+   "tr_class_b_store",
+   "tr_open",
+   "tr_v4_b_rain",
+   "tr_v4_b_bloodwar"
+  ]
+ },
+ "adaptive/blade/edge/1": {
+  "build": "blade",
+  "seed": 1,
+  "policy": "edge",
+  "tier": 0,
+  "won": true,
+  "floor": 33,
+  "hp": 35,
+  "moves": 451,
+  "picks": [
+   "tr_class_b_crack",
+   "tr_open",
+   "tr_reed",
+   "tr_v4_b_draw",
+   "tr_v4_b_draw",
+   "tr_sweep",
+   "tr_v4_b_sheathe",
+   "tr_v4_b_sheathe",
+   "tr_class_b_store",
+   "tr_v4_b_rout",
+   "tr_v4_b_draw",
+   "tr_sweep",
+   "tr_v4_n_acupoint",
+   "tr_v4_b_mountain",
+   "tr_v4_b_riposte"
+  ],
+  "relics": [
+   "qi"
+  ],
+  "played": [
+   "tr_strike",
+   "tr_class_b_crack",
+   "tr_gust",
+   "tr_open",
+   "tr_reed",
+   "tr_v4_b_draw",
+   "tr_guard",
+   "tr_sweep",
+   "tr_v4_b_sheathe",
+   "tr_v4_b_rout",
+   "tr_class_b_store",
+   "tr_v4_n_acupoint",
+   "tr_v4_b_mountain",
+   "tr_v4_b_riposte"
+  ]
+ },
+ "adaptive/blade/edge/2": {
+  "build": "blade",
+  "seed": 2,
+  "policy": "edge",
+  "tier": 0,
+  "won": false,
+  "floor": 31,
+  "hp": 0,
+  "moves": 485,
+  "picks": [
+   "tr_open",
+   "tr_v4_n_acupoint",
+   "tr_class_b_store",
+   "tr_v4_b_riposte",
+   "tr_v4_b_mountain",
+   "tr_reed",
+   "tr_class_b_wind",
+   "tr_class_b_store",
+   "tr_v4_b_sheathe",
+   "tr_v4_b_rout",
+   "tr_class_b_store",
+   "tr_sweep",
+   "tr_class_b_store",
+   "tr_focus",
+   "tr_v4_b_riposte",
+   "tr_v4_b_bloodwar",
+   "tr_v4_b_bloodwar"
+  ],
+  "relics": [
+   "guard",
+   "venom"
+  ],
+  "played": [
+   "tr_gust",
+   "tr_guard",
+   "tr_strike",
+   "tr_open",
+   "tr_v4_n_acupoint",
+   "tr_v4_b_riposte",
+   "tr_v4_b_mountain",
+   "tr_class_b_store",
+   "tr_reed",
+   "tr_class_b_wind",
+   "tr_v4_b_sheathe",
+   "tr_v4_b_rout",
+   "tr_sweep",
+   "tr_focus",
+   "tr_v4_b_bloodwar"
+  ]
+ },
+ "adaptive/blade/edge/3": {
+  "build": "blade",
+  "seed": 3,
+  "policy": "edge",
+  "tier": 0,
+  "won": true,
+  "floor": 33,
+  "hp": 46,
+  "moves": 503,
+  "picks": [
+   "tr_v4_b_bloodwar",
+   "tr_v4_b_sacrifice",
+   "tr_v4_b_rout",
+   "tr_class_b_wave",
+   "tr_focus",
+   "tr_open",
+   "tr_class_b_wind",
+   "tr_v4_b_sheathe",
+   "tr_v4_b_draw",
+   "tr_v4_b_draw",
+   "tr_v4_b_rout",
+   "tr_class_b_store",
+   "tr_v4_b_bloodwar",
+   "tr_v4_b_draw",
+   "tr_class_b_store",
+   "tr_v4_b_rout",
+   "tr_v4_b_draw",
+   "tr_v4_b_riposte",
+   "tr_v4_b_sheathe",
+   "tr_v4_b_bloodwar",
+   "tr_v4_b_bloodwar",
+   "tr_open"
+  ],
+  "relics": [],
+  "played": [
+   "tr_gust",
+   "tr_strike",
+   "tr_v4_b_bloodwar",
+   "tr_guard",
+   "tr_v4_b_sacrifice",
+   "tr_v4_b_rout",
+   "tr_class_b_wave",
+   "tr_focus",
+   "tr_open",
+   "tr_class_b_wind",
+   "tr_class_b_store",
+   "tr_v4_b_sheathe",
+   "tr_v4_b_draw",
+   "tr_v4_b_riposte"
+  ]
+ },
+ "adaptive/talisman/adaptive/0": {
+  "build": "talisman",
+  "seed": 0,
+  "policy": "adaptive",
+  "tier": 0,
+  "won": false,
+  "floor": 15,
+  "hp": 0,
+  "moves": 181,
+  "picks": [
+   "tr_flare",
+   "tr_ink",
+   "tr_v4_t_bone",
+   "tr_miasma"
+  ],
+  "relics": [],
+  "played": [
+   "tr_ink",
+   "tr_guard",
+   "tr_class_t_paper",
+   "tr_strike",
+   "tr_raise",
+   "tr_flare",
+   "tr_v4_t_bone",
+   "tr_class_t_ritual",
+   "tr_miasma"
+  ]
+ },
+ "adaptive/talisman/adaptive/1": {
+  "build": "talisman",
+  "seed": 1,
+  "policy": "adaptive",
+  "tier": 0,
+  "won": true,
+  "floor": 33,
+  "hp": 14,
+  "moves": 424,
+  "picks": [
+   "tr_v4_t_marrow",
+   "tr_ink",
+   "tr_ink",
+   "tr_v4_t_sea",
+   "tr_v4_t_gu",
+   "tr_miasma",
+   "tr_ink",
+   "tr_ink",
+   "tr_v4_t_bone",
+   "tr_v4_t_bone"
+  ],
+  "relics": [
+   "qi"
+  ],
+  "played": [
+   "tr_ink",
+   "tr_guard",
+   "tr_class_t_paper",
+   "tr_strike",
+   "tr_v4_t_marrow",
+   "tr_class_t_ritual",
+   "tr_v4_t_sea",
+   "tr_v4_t_gu",
+   "tr_miasma",
+   "tr_v4_t_bone"
+  ]
+ },
+ "adaptive/talisman/adaptive/2": {
+  "build": "talisman",
+  "seed": 2,
+  "policy": "adaptive",
+  "tier": 0,
+  "won": false,
+  "floor": 30,
+  "hp": 0,
+  "moves": 395,
+  "picks": [
+   "tr_ink",
+   "tr_v4_n_acupoint",
+   "tr_flare",
+   "tr_v4_t_bone",
+   "tr_reed",
+   "tr_flare",
+   "tr_flare",
+   "tr_ink",
+   "tr_flare",
+   "tr_flare"
+  ],
+  "relics": [
+   "sword"
+  ],
+  "played": [
+   "tr_guard",
+   "tr_strike",
+   "tr_class_t_paper",
+   "tr_ink",
+   "tr_class_t_ritual",
+   "tr_v4_n_acupoint",
+   "tr_flare",
+   "tr_v4_t_bone",
+   "tr_reed"
+  ]
+ },
+ "adaptive/talisman/adaptive/3": {
+  "build": "talisman",
+  "seed": 3,
+  "policy": "adaptive",
+  "tier": 0,
+  "won": true,
+  "floor": 33,
+  "hp": 33,
+  "moves": 427,
+  "picks": [
+   "tr_v4_t_marrow",
+   "tr_v4_t_creep",
+   "tr_ash",
+   "tr_focus",
+   "tr_flare",
+   "tr_focus",
+   "tr_v4_t_bone",
+   "tr_v4_t_bone",
+   "tr_flare",
+   "tr_v4_t_bone",
+   "tr_ink",
+   "tr_ink"
+  ],
+  "relics": [],
+  "played": [
+   "tr_strike",
+   "tr_class_t_paper",
+   "tr_ink",
+   "tr_guard",
+   "tr_v4_t_marrow",
+   "tr_raise",
+   "tr_class_t_ritual",
+   "tr_v4_t_creep",
+   "tr_ash",
+   "tr_focus",
+   "tr_flare",
+   "tr_v4_t_bone"
+  ]
+ },
+ "adaptive/talisman/control/0": {
+  "build": "talisman",
+  "seed": 0,
+  "policy": "control",
+  "tier": 0,
+  "won": true,
+  "floor": 33,
+  "hp": 13,
+  "moves": 506,
+  "picks": [
+   "tr_v4_t_bind",
+   "tr_class_t_ward",
+   "tr_flare",
+   "tr_v4_t_pin",
+   "tr_v4_t_bind",
+   "tr_seal",
+   "tr_ink",
+   "tr_v4_n_acupoint",
+   "tr_class_t_ward",
+   "tr_miasma",
+   "tr_seal",
+   "tr_v4_t_burn",
+   "tr_flare",
+   "tr_ink",
+   "tr_v4_t_burn",
+   "tr_class_t_lock"
+  ],
+  "relics": [
+   "ink"
+  ],
+  "played": [
+   "tr_ink",
+   "tr_guard",
+   "tr_class_t_paper",
+   "tr_strike",
+   "tr_v4_t_bind",
+   "tr_flare",
+   "tr_class_t_ward",
+   "tr_v4_t_pin",
+   "tr_seal",
+   "tr_raise",
+   "tr_v4_n_acupoint",
+   "tr_miasma",
+   "tr_class_t_ritual",
+   "tr_v4_t_burn",
+   "tr_class_t_lock"
+  ]
+ },
+ "adaptive/talisman/control/1": {
+  "build": "talisman",
+  "seed": 1,
+  "policy": "control",
+  "tier": 0,
+  "won": true,
+  "floor": 33,
+  "hp": 55,
+  "moves": 440,
+  "picks": [
+   "tr_class_t_lock",
+   "tr_ink",
+   "tr_ink",
+   "tr_v4_t_sea",
+   "tr_v4_t_gu",
+   "tr_v4_t_bind",
+   "tr_seal",
+   "tr_ink",
+   "tr_class_t_lock",
+   "tr_v4_t_bind",
+   "tr_ink",
+   "tr_class_t_ward",
+   "tr_v4_t_bone",
+   "tr_v4_t_bind"
+  ],
+  "relics": [
+   "qi"
+  ],
+  "played": [
+   "tr_ink",
+   "tr_guard",
+   "tr_class_t_paper",
+   "tr_class_t_lock",
+   "tr_strike",
+   "tr_class_t_ritual",
+   "tr_v4_t_sea",
+   "tr_v4_t_gu",
+   "tr_seal",
+   "tr_v4_t_bind",
+   "tr_raise",
+   "tr_class_t_ward",
+   "tr_v4_t_bone"
+  ]
+ },
+ "adaptive/talisman/control/2": {
+  "build": "talisman",
+  "seed": 2,
+  "policy": "control",
+  "tier": 0,
+  "won": false,
+  "floor": 22,
+  "hp": 0,
+  "moves": 261,
+  "picks": [
+   "tr_ink",
+   "tr_v4_n_acupoint",
+   "tr_class_t_lock",
+   "tr_flare",
+   "tr_v4_t_bone",
+   "tr_class_t_ward",
+   "tr_class_t_lock",
+   "tr_seal",
+   "tr_flare",
+   "tr_class_t_lock",
+   "tr_v4_t_bind",
+   "tr_flare"
+  ],
+  "relics": [
+   "sword"
+  ],
+  "played": [
+   "tr_guard",
+   "tr_strike",
+   "tr_class_t_paper",
+   "tr_ink",
+   "tr_class_t_ritual",
+   "tr_v4_n_acupoint",
+   "tr_flare",
+   "tr_v4_t_bone",
+   "tr_class_t_lock",
+   "tr_class_t_ward",
+   "tr_v4_t_bind"
+  ]
+ },
+ "adaptive/talisman/control/3": {
+  "build": "talisman",
+  "seed": 3,
+  "policy": "control",
+  "tier": 0,
+  "won": true,
+  "floor": 33,
+  "hp": 33,
+  "moves": 434,
+  "picks": [
+   "tr_v4_t_pin",
+   "tr_v4_t_creep",
+   "tr_ash",
+   "tr_v4_t_burn",
+   "tr_flare",
+   "tr_class_t_ward",
+   "tr_seal",
+   "tr_v4_t_bone",
+   "tr_flare",
+   "tr_v4_t_burn",
+   "tr_class_t_ward",
+   "tr_ink",
+   "tr_v4_t_burn",
+   "tr_seal",
+   "tr_ink"
+  ],
+  "relics": [],
+  "played": [
+   "tr_strike",
+   "tr_class_t_paper",
+   "tr_ink",
+   "tr_guard",
+   "tr_v4_t_pin",
+   "tr_v4_t_creep",
+   "tr_raise",
+   "tr_class_t_ritual",
+   "tr_ash",
+   "tr_v4_t_burn",
+   "tr_flare",
+   "tr_class_t_ward",
+   "tr_v4_t_bone",
+   "tr_seal"
+  ]
+ }
+}

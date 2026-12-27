@@ -1,0 +1,321 @@
+/* Production finish: one face stock, a thin coloured ink rule, and grounded
+   actors. Palette is intentionally restrained; art carries the saturated accents. */
+.trial button { -webkit-tap-highlight-color:transparent; }
+.trial-battle .trial-stage { bottom:36%; }
+.trial-card.trial-card-v2 {
+  --stock:#e8d8bd;
+  --stock-shadow:#c5ae88;
+  --letter:#2c261e;
+  border:1px solid #8c7050;
+  border-radius:6px;
+  background:radial-gradient(ellipse at 45% 3%,#ffefcf50,transparent 58%),linear-gradient(165deg,var(--stock),var(--stock-shadow));
+  box-shadow:inset 0 0 0 1px #fff6dc60,inset 0 3px 0 var(--card-frame),0 2px 6px #080b09c0;
+}
+.trial .trial-card-v2 .trial-card-name {
+  border-radius:0;
+  border-bottom:0;
+  background:none;
+  color:var(--letter);
+  font-weight:800;
+}
+.trial-card.trial-card-v2[data-card-type=attack] { --card-frame:#a63a2a; }
+.trial-card.trial-card-v2[data-card-type=guard] { --card-frame:#486b5a; }
+.trial .trial-card-v2 .trial-card-window {
+  border:1px solid #493c2e;
+  border-radius:2px;
+  clip-path:none;
+}
+.trial .trial-card-v2 .trial-seal {
+  border:1px solid #d9c194;
+  background:#302b23;
+  color:#faedcf;
+  box-shadow:0 1px 2px #16110d;
+}
+.trial-card-v2 .trial-card-kind {
+  border:0;
+  border-radius:0;
+  color:#564538;
+  background:transparent;
+  min-width:45%;
+  margin:0;
+  padding:0 2px;
+  display:flex; justify-content:center; gap:4px;
+}
+.trial-card-v2 .trial-card-kind::before,.trial-card-v2 .trial-card-kind::after {
+  content:""; width:8px; height:1px; background:#5f4d3f65;
+}
+.trial .trial-card-v2 .trial-card-text {
+  border-radius:0;
+  background:none;
+  color:#2b2219;
+  font-family:"Noto Sans TC","Microsoft JhengHei",system-ui,sans-serif;
+  font-weight:660;
+}
+.trial-rule-line { display:block; }
+.trial-rule-line b { font-variant-numeric:tabular-nums; }
+.trial-card.trial-card-v2[data-rarity=uncommon] { outline-color:#79a19e; }
+.trial-card.trial-card-v2[data-rarity=rare] { outline-color:#ba9352; }
+.trial-battle .trial-hero::before,.trial-battle .trial-foe::before {
+  content:""; pointer-events:none; position:absolute;
+  width:67%; height:19px; left:50%; bottom:37px; transform:translateX(-50%);
+  background:radial-gradient(ellipse,#0a1411c9 0,#18211a77 47%,transparent 73%);
+}
+.trial-battle .trial-actor { position:relative; filter:drop-shadow(2px 5px 6px #070e0ac2); }
+.trial-buy-detail { display:grid; grid-template-columns:minmax(85px,37%) 1fr; align-items:start; gap:12px; }
+.trial-buy-detail img { width:100%; aspect-ratio:3/2; object-fit:cover; border-radius:4px; border:1px solid #a58b61; }
+.trial-buy-detail p { margin:0 0 10px; line-height:1.5; }
+.trial-shop-item[data-short=true] .trial-card-v2 { filter:saturate(.74); }
+.trial-shop-price { display:grid; justify-items:center; font-size:clamp(10px,1.6vw,15px); white-space:nowrap; min-height:27px; line-height:1.07; }
+.trial-shop-price small { color:#f0ba9e; font-size:.77em; }
+.trial-shop-item[data-sold=true] .trial-card-v2 { opacity:.34; }
+.trial-shop-item[data-sold=true] .trial-shop-price { color:#e6cf9f; }
+.trial-phase-tag { position:absolute; bottom:1px; font-size:.73rem; font-weight:800; color:#ffd2a0; text-shadow:0 1px 3px #1f1911; }
+.trial .trial-windup-note { color:#ffd4a1; white-space:nowrap; }
+.trial-glyph { display:block; flex:none; width:17px; height:17px; }
+.trial-map-node { gap:2px; }
+.trial-map-node > .trial-glyph { width:14px; height:14px; }
+.trial-map-node:is(.current,.available) > .trial-glyph { width:18px; height:18px; }
+.trial-map-node.walked { background:#d5d5a4; }
+.trial-map-node.current { box-shadow:0 0 0 2px #28484455; }
+.trial-map-legend > span { display:flex; align-items:center; gap:6px; }
+.trial-map-legend .trial-glyph { width:15px; height:15px; }
+.trial-intent > .trial-glyph { width:21px; height:21px; filter:drop-shadow(0 1px 2px #181511); }
+.trial-event-view { align-content:center; gap:12px; }
+.trial-event-view::before { content:""; position:absolute; inset:0; z-index:-1; background:#0a15116e; }
+.trial-event-view .trial-sub { max-width:58ch; line-height:1.48; text-wrap:balance; }
+.trial-event-options .trial-btn { display:grid; align-content:start; text-align:left; gap:7px; padding:9px 11px; border-color:#b4996a; background:#1a2421f4; }
+.trial-event-options .trial-btn b { display:flex; align-items:center; gap:5px; font-size:.92rem; }
+.trial-event-options .trial-btn b span { text-wrap:balance; }
+.trial-event-options .trial-btn small { color:#deceb0; font-size:.76rem; line-height:1.42; }
+.trial-event-options .trial-btn[data-event-choice=risk] { background:#3e2824f7; border-color:#ce9d75; }
+.trial-event-options .trial-btn[data-event-choice=pass] { background:#1b3a33f5; }
+.trial-event-note { display:block; color:#f1b898; font-style:normal; margin-top:3px; }
+.trial-event-options .trial-btn:disabled { opacity:.78; border-style:dashed; }
+.trial-combo-status{display:inline-block;max-width:100%;margin:0 3px;padding:2px 8px;border:1px solid #8a8174;border-radius:3px;background:#f4efe6;color:#5c554c;font-size:12px;line-height:1.35;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;vertical-align:middle;text-shadow:none}
+.trial-combo-status[data-ready="true"]{border-color:#7a2e25;background:#ebe2d2;color:#2c241d;font-weight:700}
+.trial-combo-list{display:flex;align-items:center;gap:2px}
+.trial-combo-list .trial-combo-status{margin:0;padding-inline:5px}
+@media(max-width:460px){.trial-combat-values:has(.trial-combo-list){gap:4px}.trial-combo-list .trial-combo-status{font-size:10px;padding-inline:3px}}
+
+.trial-battle[data-arena]::before{content:"";position:absolute;inset:0;pointer-events:none}
+.trial.trial-battle-screen:has(.trial-battle[data-arena="kiln"]){background-image:url("/assets/trial-v1/kiln-arena.webp");background-position:center center}
+.trial-battle[data-arena="kiln"]::before{background:none}
+.trial.trial-battle-screen:has(.trial-battle[data-arena="stone"]){background-image:url("/assets/trial-v1/stone-arena.webp");background-position:center center}
+.trial-battle[data-arena="stone"]::before{background:none}
+.trial-battle .trial-actor[data-sprite="kiln"]{height:clamp(76px,36dvh,325px)}
+.trial-battle .trial-actor[data-sprite="stone-king"]{height:clamp(76px,33.5dvh,325px);transform:scaleX(1.17)}
+.trial-battle .trial-actor[data-sprite="venom"],.trial-battle .trial-actor[data-sprite="crimson"]{height:clamp(70px,32dvh,270px)}
+.trial-battle .trial-foe[data-sprite="stone-king"]{width:39%}
+
+/* 1.13 — hierarchy before decoration. AGY review: one real bundled serif,
+   title no synthetic bold, quieter category, separate energy. */
+.trial .trial-card.trial-card-v2 {
+  --card-font-serif: "Noto Serif TC", "PMingLiU", serif;
+  grid-template-rows:15% 41.5% 7.5% minmax(0,1fr);
+  font-family:var(--card-font-serif);
+  font-synthesis:none;
+  font-weight:400;
+}
+.trial .trial-card-v2 .trial-card-name {
+  box-sizing:border-box; padding:0 3% 0 16%;
+  font-family:var(--card-font-serif); font-size:clamp(10px,12.8cqi,19px);
+  font-weight:700; line-height:1.1; text-shadow:none;
+}
+.trial .trial-card-v2 .trial-seal {
+  font:700 clamp(12px,14.5cqi,22px)/1 var(--card-font-serif);
+  font-variant-numeric:tabular-nums; text-shadow:none;
+  box-shadow:0 1px 2px #16110d99;
+}
+.trial .trial-card-v2 .trial-card-kind {
+  font:600 clamp(8.5px,9.3cqi,12px)/1.15 var(--card-font-serif);
+  color:#42382e; text-shadow:none; gap:3px;
+}
+.trial .trial-card-v2 .trial-card-kind::before,
+.trial .trial-card-v2 .trial-card-kind::after {width:5px; opacity:.56}
+.trial .trial-card-v2 .trial-card-text {
+  box-sizing:border-box; padding:2px 4% 3px; margin:0 0 2%;
+  font-family:var(--card-font-serif); font-size:clamp(11px,12.8cqi,16px);
+  font-weight:700; line-height:1.19; color:#2b2119; text-shadow:none;
+}
+.trial .trial-card-v2[data-dense] .trial-card-text {
+  font-size:clamp(10.5px,11.9cqi,15px); line-height:1.16;
+}
+.trial .trial-card-v2 .trial-card-text b {font-weight:700;font-variant-numeric:tabular-nums;color:#713827}
+.trial .trial-forge-before > strong,.trial .trial-forge-after > strong {
+  font:700 clamp(10px,1.78vw,14px)/1.15 "Noto Serif TC",serif;text-shadow:none;
+}
+/* 1.14: maintain clearance between health/name and hand, without covering
+   the enemy intent at narrow landscape sizes. */
+.trial-battle .trial-unit-name {
+  font-family:"Noto Serif TC",serif; font-weight:700; font-synthesis:none;
+  text-shadow:0 1px 2px #000;
+}
+@media (max-width:720px) and (orientation:landscape),(max-height:405px) and (orientation:landscape) {
+  .trial-battle .trial-stage {bottom:36.4%}
+  .trial-battle .trial-actor {height:clamp(72px,32.6dvh,360px)}
+  .trial-battle .trial-actor[data-sprite="sprout"] {height:clamp(52px,22.6dvh,260px)}
+  .trial-battle .trial-actor[data-sprite="idol"] {height:clamp(75px,34.6dvh,375px)}
+  .trial-battle .trial-actor[data-sprite="kiln"] {height:clamp(76px,33.6dvh,325px)}
+  .trial-battle .trial-actor[data-sprite="stone-king"] {height:clamp(76px,31.1dvh,325px)}
+  .trial-battle .trial-actor[data-sprite="venom"],.trial-battle .trial-actor[data-sprite="crimson"] {height:clamp(70px,29.6dvh,270px)}
+}
+/* AGY art-direction pass: no artificial horizontal stretch now that the boss
+   has its own wider painting. Keep the verified card proportions unchanged. */
+.trial-battle .trial-actor {width:auto;max-width:100%;object-fit:contain;object-position:center bottom;filter:drop-shadow(0 2px 3px #070d0a70)}
+.trial-battle .trial-actor[data-sprite="stone-king"] {transform:none}
+.trial-battle .trial-unitbar {z-index:2}
+.trial-battle .trial-hero::before,.trial-battle .trial-foe::before {width:72%;height:14px;background:radial-gradient(ellipse,#050a08d9 0,#0b141099 42%,transparent 72%)}
+.trial-battle .trial-foe[data-sprite="stone-king"]::before {width:84%;height:16px}
+/* Narrow hand can cover a middle foe's name below the bar. Keep that label
+   just above its own bar, without hiding health or moving the whole scene. */
+@media(max-width:720px) and (orientation:landscape),(max-height:405px) and (orientation:landscape){
+  .trial-battle .trial-foe .trial-unit-name {
+    position:absolute;bottom:calc(100% + 2px);left:50%;transform:translateX(-50%);
+    white-space:nowrap;font-size:11px;line-height:1.15;
+    max-width:100%;padding:1px 5px;border-radius:3px;background:#182019c7;
+  }
+}
+/* 1.15: AGY 3+2 compact choice grid; actual effects and payoff ownership
+   are data-driven, never truncated. */
+.trial .trial-relic-choice-grid {max-width:680px;grid-auto-flow:row;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;margin:auto}
+.trial .trial-relic-choice-grid>.trial-option {grid-column:span 2;display:grid;grid-template-columns:25px minmax(0,1fr);grid-template-rows:auto 1fr;align-content:center;align-items:start;gap:4px 8px;min-height:76px;padding:10px 11px;background:#19241d;border:1px solid #9e8657;border-radius:6px;box-shadow:none;font-family:"Noto Serif TC",serif;font-synthesis:none}
+.trial .trial-relic-choice-grid>.trial-option:nth-of-type(n+4) {grid-column:span 3;background:#202b22}
+.trial .trial-relic-choice-grid>.trial-option::before {background:linear-gradient(135deg,#11171366,transparent)}
+.trial .trial-relic-choice-grid .trial-glyph {grid-row:1/span 2;width:24px;height:24px;margin-top:1px;color:#d1ac70}
+.trial .trial-relic-choice-grid .trial-option strong {font-size:clamp(12px,2vw,17px);font-weight:700;line-height:1.4;color:#ffe4b2;white-space:normal}
+.trial .trial-relic-choice-grid .trial-option small {margin-top:0;font-size:clamp(12px,1.75vw,14px);font-weight:400;line-height:1.45;color:#f6e8c9;white-space:normal}
+.trial .trial-relic-choice-grid .trial-option[data-relic="edge"] {border-color:#ba9866}
+.trial .trial-relic-choice-grid .trial-option[data-relic="ink"] {border-color:#8bb9a8}
+.trial .trial-relic-choice-grid .trial-option[data-relic="ink"] .trial-glyph {color:#8bb9a8}
+@media(max-width:700px) and (orientation:landscape){.trial .trial-relic-choice-grid {gap:6px}.trial .trial-relic-choice-grid>.trial-option{min-height:68px;padding:8px 9px}}
+@media(max-width:530px) and (orientation:portrait){.trial .trial-relic-choice-grid{grid-template-columns:1fr}.trial .trial-relic-choice-grid>.trial-option,.trial .trial-relic-choice-grid>.trial-option:nth-of-type(n+4){grid-column:1/-1;min-height:56px}}
+.trial-settings-grid {width:min(100%,560px);margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:9px;align-items:stretch;font-family:"Noto Serif TC",serif;font-synthesis:none}
+.trial-settings-grid>label {display:grid;grid-template-columns:1fr auto;gap:4px 12px;align-items:center;min-height:54px;padding:8px 12px;border:1px solid #a68b58;background:#19251edc;color:#f5e6bd;border-radius:5px;font-weight:700}
+.trial-settings-grid output {color:#f7cf91;font-variant-numeric:tabular-nums}
+.trial-settings-grid input[type=range] {grid-column:1/-1;width:100%;height:44px;accent-color:#c1a46f;margin:0}
+.trial-settings-grid .trial-settings-toggle {grid-column:1/-1;grid-template-columns:26px 1fr;min-height:44px}
+.trial-settings-toggle input {width:20px;height:20px;accent-color:#b99b65}
+.trial-motion-reduced *, .trial-motion-reduced *::before,.trial-motion-reduced *::after {animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important}
+@media(max-width:530px) and (orientation:portrait){.trial-settings-grid{grid-template-columns:1fr}}
+.trial-loss-coach{width:min(100%,560px);padding:9px 14px;border:1px solid #a18b5d;border-radius:5px;background:#20251eea;color:#f0e7cd;text-align:left;font-family:"Noto Serif TC",serif;font-synthesis:none}
+.trial-loss-coach strong{font-size:14px;color:#f4d092}
+.trial-loss-coach p{margin:4px 0 0;font-size:clamp(12px,1.9vw,16px);line-height:1.5}
+
+/* Wide boss art crowds the inner hand edge even at 844px. Keep its name/status row above
+   the life bar at every landscape width; do not change the stable actor or hand geometry. */
+.trial-battle .trial-foe[data-sprite="stone-king"] .trial-unit-meta{position:absolute;bottom:calc(100% + 2px);left:0;width:100%}
+.trial-battle .trial-foe[data-sprite="stone-king"] .trial-unit-meta .trial-unit-name{position:static;transform:none;max-width:100%;white-space:nowrap;padding:1px 5px;border-radius:3px;background:#182019cc}
+.trial-battle .trial-foe[data-sprite="stone-king"] .trial-unit-meta[data-many=true] .trial-statuses{top:-17px}.trial-battle .trial-status.counter{color:#e6fff2;background:#27493b;border:1px solid #9fd1b8}
+.trial-execute-tag{position:absolute;left:50%;top:-35px;translate:-50% 0;z-index:3;padding:2px 6px;border-radius:3px;border:1px solid #b49d72;background:#263029ed;color:#fff0cf;font-size:12px;line-height:1.2;white-space:nowrap;pointer-events:none}
+.trial-execute-tag[data-execute=lethal]{background:#73332b;border-color:#f0a67e;color:#ffe4bf;font-weight:750}
+.trial-execute-tag[data-execute=immune]{border-color:#9d9b84;color:#e3d9bf}
+.trial-execute-threshold{position:absolute;top:0;bottom:0;width:2px;background:#ffb482;box-shadow:0 0 2px #101712;z-index:1;pointer-events:none}/* A raised selected card used to cover the enemy's life value exactly when choosing
+   an execute target. Keep selection outline and z-order but leave the health row free. */
+@media(max-width:900px) and (orientation:landscape),(max-height:506px) and (orientation:landscape){
+ .trial-battle .trial-fan-slot:focus-within,.trial-battle .trial-fan-slot[data-picked=true]{transform:translateY(7px) rotate(0deg)}
+}/* Counter is a tactical resource, not ordinary decoration; keep it with the hero name above the bar,
+   clear of the hand's energy circles on narrow screens, including ordinary name labels. */
+@media(max-width:900px) and (orientation:landscape),(max-height:506px) and (orientation:landscape){.trial-battle .trial-hero .trial-unit-meta{position:absolute;bottom:calc(100% + 2px);left:0;width:100%}.trial-battle .trial-hero .trial-unit-meta .trial-unit-name{background:#182019cc;border-radius:3px;padding:1px 4px}}/* AoE debuffs can put a badge on the inner foe, where the fanned hand used to cover it.
+   Put every enemy name and status row above life at phone widths, retaining the fixed parent box. */
+@media(max-width:900px) and (orientation:landscape),(max-height:506px) and (orientation:landscape){
+ .trial-battle .trial-foe .trial-unit-meta{position:absolute;bottom:calc(100% + 2px);left:0;width:100%}
+ .trial-battle .trial-foe .trial-unit-meta .trial-unit-name{position:static;transform:none;white-space:nowrap;padding:1px 5px;border-radius:3px;background:#182019cc}
+ .trial-battle .trial-foe .trial-unit-meta[data-many=true] .trial-statuses{top:-17px}
+}
+/* Keep tactical micro-labels legible without growing the hand. */
+.trial-battle .trial-status{font:700 11px/15px ui-sans-serif,system-ui;padding:0 3px}
+.trial-combat-values .trial-floor{color:#f5e3aa;font-weight:600}
+/* Narrow landscape: keep the original-style hand fan clear of the HP and end-turn action. */
+@media(max-width:720px) and (orientation:landscape),(max-height:405px) and (orientation:landscape){
+ .trial-battle .trial-stage{bottom:38.2%}
+ .trial-battle .trial-hand{left:16%;width:68%}
+ .trial-battle .trial-end{right:max(3%,env(safe-area-inset-right))}
+}
+/* Second act: actual original lantern-city and tribunal scenes, distinct silhouettes. */
+.trial.trial-battle-screen:has(.trial-battle[data-arena="act2-city"]){background-image:url("/assets/trial-v1/act2-city.webp");background-position:center center}
+.trial.trial-battle-screen:has(.trial-battle[data-arena="act2-boss"]){background-image:url("/assets/trial-v1/act2-boss-arena.webp");background-position:center center}
+.trial-battle[data-arena="act2-city"]::before,.trial-battle[data-arena="act2-boss"]::before{background:none}
+.trial-battle .trial-actor[data-sprite="a2-ghoul"]{height:clamp(60px,25dvh,250px)}
+.trial-battle .trial-actor[data-sprite="a2-owl"]{height:clamp(62px,27dvh,260px);transform:translateY(-13px)}
+.trial-battle .trial-actor[data-sprite="a2-shaman"]{height:clamp(75px,32dvh,290px)}
+.trial-battle .trial-actor[data-sprite="a2-wisp"]{height:clamp(44px,18dvh,165px);transform:translateY(-14px)}
+.trial-battle .trial-actor[data-sprite="a2-iron-corpse"],.trial-battle .trial-actor[data-sprite="a2-red-oni"]{height:clamp(80px,35dvh,330px)}
+.trial-battle .trial-actor[data-sprite="a2-ghost-general"]{height:clamp(84px,37dvh,360px)}
+.trial-battle .trial-stage[data-foes="1"] .trial-foe[data-sprite="a2-ghost-general"]{width:39%}
+.trial-battle .trial-stage[data-foes="3"] .trial-actor[data-sprite="a2-ghost-general"]{height:clamp(70px,31dvh,300px)}
+.trial .trial-card-v2[data-card-type="status"]{--card-frame:#726c61;--card-dark:#3c403a;--card-paper:#d8d4bf;--card-ink:#35352d;opacity:1;cursor:not-allowed}
+.trial .trial-card-v2[data-card-type="status"] .trial-card-kind{color:#383b34}
+.trial .trial-card-v2[data-card-type="status"] .trial-seal{color:#ede1c5;background:#3e4238;border-color:#a19b80}/* Act II: leave a real visual gap between the fan and every life bar, while keeping intent beneath the HUD. */
+@media(max-width:900px) and (orientation:landscape),(max-height:506px) and (orientation:landscape){
+ .trial-battle:is([data-arena="act2-city"],[data-arena="act2-boss"]) .trial-stage{bottom:39%}
+ .trial-battle:is([data-arena="act2-city"],[data-arena="act2-boss"]) .trial-stage[data-foes="3"]{bottom:40.5%}
+ .trial-battle .trial-actor[data-sprite="a2-iron-corpse"],.trial-battle .trial-actor[data-sprite="a2-red-oni"]{height:clamp(75px,28dvh,330px)}
+ .trial-battle .trial-actor[data-sprite="a2-shaman"]{height:clamp(70px,28dvh,290px)}
+ .trial-battle .trial-actor[data-sprite="a2-ghost-general"]{height:clamp(80px,30dvh,360px)}
+ .trial-battle .trial-stage[data-foes="3"] .trial-actor[data-sprite="a2-ghost-general"]{height:clamp(70px,28dvh,300px)}
+}
+.trial-battle:is([data-arena="act2-city"],[data-arena="act2-boss"]) .trial-actor{filter:brightness(1.12) contrast(1.04) drop-shadow(0 2px 3px #070d0a80)}
+/* The talisman-scribe is a different silhouette, not an enlarged copy of the sword actor. */
+.trial-battle .trial-actor[data-sprite="talisman-hero"]{height:clamp(95px,33dvh,285px);filter:brightness(1.11) contrast(1.04) drop-shadow(0 2px 3px #070d0a70)}
+.trial-battle[data-hero-sprite="talisman-hero"] .trial-qi{border-color:#d2a57b;background:radial-gradient(closest-side,#9a626e 40%,#512e46 84%,#28212a);box-shadow:0 0 9px #351f37}
+.trial .trial-card-v2[data-class-card="blade"] .trial-seal{border-color:#c2ad79}
+.trial .trial-card-v2[data-class-card="talisman"] .trial-seal{border-color:#c89cb0;background:radial-gradient(circle at 42% 34%,#775064,#38283b 63%,#1d2020 74%)}
+/* Final 1.30 reference QA: keep information off the hand and preserve the original clear floor gap. */
+.trial-battle .trial-hint:not([data-action=true]){left:0;right:auto;bottom:auto;top:0;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;pointer-events:none}
+.trial-battle .trial-hint[data-action=true]{left:1%;right:auto;bottom:34%;width:15%;max-width:130px;text-align:center;font:600 clamp(10px,1.55vw,13px)/1.3 "Noto Serif TC",serif;padding:3px;border-radius:4px;background:#17241bdc;color:#fff1d2;pointer-events:none;text-shadow:none;z-index:6}
+@media(max-width:900px) and (orientation:landscape),(max-height:506px) and (orientation:landscape){
+ .trial-battle .trial-stage{bottom:39.5%}
+ .trial-battle .trial-stage[data-foes="3"]{bottom:40.5%}
+ .trial-battle .trial-actor[data-sprite="kiln"]{height:clamp(76px,31dvh,325px)}
+ .trial-battle .trial-actor[data-sprite="stone-king"]{height:clamp(76px,30dvh,325px)}
+ .trial-battle .trial-actor[data-sprite="venom"],.trial-battle .trial-actor[data-sprite="crimson"]{height:clamp(70px,29dvh,270px)}
+ .trial-battle .trial-play-flash{top:15%;width:clamp(76px,calc(var(--u)*10.8),105px);left:50%}
+ .trial-battle:has(.trial-stage:is([data-foes="2"],[data-foes="3"])) .trial-play-flash{left:40%}
+}
+@media(min-width:721px) and (min-height:406px) and (max-width:900px) and (orientation:landscape),(min-height:406px) and (max-height:506px) and (orientation:landscape){.trial-battle .trial-fan-slot{bottom:13px}}
+@keyframes trial-cast-in{from{transform:translate(-50%,4px) scale(.93);opacity:1}to{transform:translate(-50%,0) scale(1);opacity:1}}
+.trial-battle .trial-pile:disabled,.trial-battle .trial-owned-relic:disabled{opacity:1}
+.trial-battle .trial-pile b{background:#a92e25;color:#fff;box-shadow:0 0 1px #0e130e}
+.trial .trial-card-v2 .trial-card-name{font-size:clamp(12px,14.5cqi,20px);font-weight:750;width:92%;margin-top:2%;padding:0 2% 0 16%;border-radius:4px 4px 1px 1px;background:linear-gradient(#4b342c,#302620);color:#fff0d0;text-shadow:0 1px 1px #130f0b;line-height:1.08}
+.trial .trial-card-v2[data-upgraded=true] .trial-card-name{color:#b8f4a1;text-shadow:0 1px 2px #142913}
+.trial .trial-card-v2 .trial-card-text{font-size:clamp(10.8px,11.9cqi,15px);line-height:1.17}
+.trial .trial-card-v2[data-dense] .trial-card-text{font-size:clamp(10.5px,11.3cqi,14.5px);line-height:1.15}
+.trial .trial-card-v2 .trial-card-kind{font-size:clamp(9.5px,10.2cqi,12.5px);background:#f4e7c8;border:1px solid #8a7354;border-radius:3px;color:#34291d;min-width:44%;font-weight:650;line-height:1.06;z-index:2;padding:0 4px;margin-top:-3%}
+.trial .trial-card-v2[data-card-type=attack] .trial-card-window{clip-path:polygon(3% 0,97% 0,100% 7%,100% 88%,50% 100%,0 88%,0 7%);border-radius:3px;background:#784335}
+.trial .trial-card-v2[data-card-type=guard] .trial-card-window{border-radius:7px 7px 13% 13%;clip-path:none;border-color:#637e60}
+.trial .trial-card-v2[data-card-type=spell] .trial-card-window{clip-path:polygon(7% 0,93% 0,100% 13%,100% 87%,93% 100%,7% 100%,0 87%,0 13%);border-radius:0;background:#705573}
+@media(max-width:900px) and (orientation:landscape),(max-height:506px) and (orientation:landscape){.trial-battle .trial-play-flash{top:12%;width:clamp(88px,calc(var(--u)*10.8),105px)}}
+/* Act III: purple eclipse sky, red-gold ruin and a grounded basalt floor. Choose a bottom-biased crop
+   so actual feet meet the foreground at landscape phone dimensions. */
+.trial.trial-battle-screen:has(.trial-battle[data-arena="act3-sanctum"]){background-image:url("/assets/trial-v1/act3-sanctum.webp");background-position:center bottom;background-size:max(100%,199dvh) auto}
+.trial.trial-battle-screen:has(.trial-battle[data-arena="act3-boss"]){background-image:url("/assets/trial-v1/act3-boss-arena.webp");background-position:center bottom;background-size:max(100%,199dvh) auto}
+.trial-battle:is([data-arena="act3-sanctum"],[data-arena="act3-boss"])::before{background:none}
+.trial-battle:is([data-arena="act3-sanctum"],[data-arena="act3-boss"]) .trial-actor{filter:brightness(1.12) contrast(1.05) drop-shadow(0 2px 3px #09070e85)}
+.trial-battle .trial-actor[data-sprite="a3-sentinel"]{height:clamp(72px,29dvh,290px)}
+.trial-battle .trial-actor[data-sprite="a3-scroll"]{height:clamp(68px,27dvh,270px);transform:translateY(-12px)}
+.trial-battle .trial-actor[data-sprite="a3-moth"]{height:clamp(64px,27dvh,260px);transform:translateY(-12px)}
+.trial-battle .trial-actor[data-sprite="a3-ember"]{height:clamp(45px,18.5dvh,170px);transform:translateY(-12px)}
+.trial-battle .trial-actor[data-sprite="a3-ritualist"]{height:clamp(76px,29.5dvh,325px)}
+.trial-battle .trial-actor[data-sprite="a3-censer"]{height:clamp(76px,30dvh,330px)}
+.trial-battle .trial-actor[data-sprite="a3-monolith"]{height:clamp(85px,31dvh,350px)}
+.trial-battle .trial-stage[data-foes="1"] .trial-foe[data-sprite="a3-monolith"]{width:39%}
+.trial-battle .trial-actor[data-sprite="a3-sun"]{height:clamp(80px,30dvh,340px)}
+.trial-battle .trial-actor[data-sprite="a3-moon"]{height:clamp(80px,31dvh,350px)}
+/* The original's final encounter reads as monumental opponents, not player-sized copies. */
+.trial-battle[data-arena="act3-boss"] .trial-hero .trial-actor{height:clamp(60px,23dvh,250px)}
+/* V4 complex cards keep text legible without shrinking effect fonts; only their art window is modestly shorter. */
+.trial .trial-card-v2[data-v4=true][data-dense]{grid-template-rows:16.5% 36% 8% minmax(0,1fr)}
+.trial .trial-card-v2[data-v4=true][data-v4-long]{grid-template-rows:16.5% 32% 8% minmax(0,1fr)}
+.trial .trial-card-v2[data-v4=true] .trial-card-text{padding:1.5% 3%;line-height:1.12}
+/* Distinct v4 class palettes; keep paper rules readable and original warm serif typography. */
+.trial .trial-card-v2[data-v4=true][data-class-card="blade"]{border-color:#936d45}.trial .trial-card-v2[data-v4=true][data-class-card="blade"] .trial-card-name{background:linear-gradient(#624338,#3f2922)}
+.trial .trial-card-v2[data-v4=true][data-class-card="talisman"]{border-color:#9c79a3}.trial .trial-card-v2[data-v4=true][data-class-card="talisman"] .trial-card-name{background:linear-gradient(#534260,#342943)}
+.trial .trial-card-v2[data-v4=true][data-class-card="neutral"]{border-color:#8c9a94}.trial .trial-card-v2[data-v4=true][data-class-card="neutral"] .trial-card-name{background:linear-gradient(#4f5b53,#34403a)}
+
+.trial .trial-card-v2[data-v4=true][data-class-card="mechanist"]{border-color:#668c7e}.trial .trial-card-v2[data-v4=true][data-class-card="mechanist"] .trial-card-name{background:linear-gradient(#34534a,#243b32);color:#fff1ca}.trial .trial-card-v2[data-v4=true][data-class-card="mechanist"] .trial-seal{background:#264d41!important}
+/* Expanded construct hands: straight, fully visible swipeable cards once 6+ are drawn.
+   Preserve the original fan on ordinary hands and every older pool. */
+.trial .trial-hand[data-dense=true] {scroll-snap-type:x proximity;}
+.trial .trial-hand[data-dense=true] .trial-fan-slot{scroll-snap-align:center;}
+.trial .trial-hand[data-dense=true] .trial-fan-slot:focus-within:not([data-picked=true]){z-index:var(--arc-z);transform:none;}
+.trial .trial-hand[data-dense=true] .trial-fan-slot[data-picked=true]{transform:translateY(-5px) rotate(0deg);}

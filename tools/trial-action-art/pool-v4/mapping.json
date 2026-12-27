@@ -1,0 +1,100 @@
+[
+  {
+    "sheet": "blade-sheet-1",
+    "grid": 3,
+    "cells": [
+      "b_gather",
+      "b_draw",
+      "b_sheathe",
+      "b_intent",
+      "b_frost",
+      "b_parry",
+      "b_riposte",
+      "b_bodyblade",
+      "b_ironclad"
+    ]
+  },
+  {
+    "sheet": "blade-sheet-2",
+    "grid": 3,
+    "cells": [
+      "b_mountain",
+      "b_dash",
+      "b_chain",
+      "b_whirl",
+      "b_meteor",
+      "b_rain",
+      "b_rout",
+      "b_cleave",
+      "b_sacrifice"
+    ]
+  },
+  {
+    "sheet": "mixed-sheet-3",
+    "grid": 3,
+    "cells": [
+      "b_laststand",
+      "b_borrow",
+      "b_origin",
+      "b_bloodwar",
+      "t_bone",
+      "t_creep",
+      "t_rot",
+      "t_marrow",
+      "t_gu"
+    ]
+  },
+  {
+    "sheet": "talisman-sheet-4",
+    "grid": 3,
+    "cells": [
+      "t_ember",
+      "t_burn",
+      "t_ashheart",
+      "t_split",
+      "t_inkguard",
+      "t_sea",
+      "t_banner",
+      "t_flip",
+      "t_paperstep"
+    ]
+  },
+  {
+    "sheet": "mixed-sheet-5",
+    "grid": 3,
+    "cells": [
+      "t_scatter",
+      "t_wind",
+      "t_bind",
+      "t_pin",
+      "t_lock",
+      "tok_swallow",
+      "n_qinggong",
+      "n_acupoint",
+      "n_coindart"
+    ]
+  },
+  {
+    "sheet": "neutral-sheet-6",
+    "grid": 3,
+    "cells": [
+      "n_flee",
+      "n_waittree",
+      "n_thrift",
+      "n_calm",
+      "n_breath",
+      "n_shift",
+      "n_net",
+      "n_insight",
+      "n_allin"
+    ]
+  },
+  {
+    "sheet": "neutral-sheet-7",
+    "grid": 2,
+    "cells": [
+      "n_purify",
+      "tok_mist"
+    ]
+  }
+]

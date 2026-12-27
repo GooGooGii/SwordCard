@@ -14,6 +14,8 @@ export interface DamageInput {
   chainBonus?: number;
   /** Boss 意圖被破勢減半 */
   halved?: boolean;
+  /** Optional direct attack multiplier from the isolated martial stance rules. */
+  stanceMultiplier?: number;
 }
 
 export interface DamageResult {
@@ -34,6 +36,7 @@ export function computeDamage(input: DamageInput): DamageResult {
   if ((input.attacker?.weak ?? 0) > 0) value *= WEAK_FACTOR;
   if ((input.defender?.vulnerable ?? 0) > 0) value *= VULNERABLE_FACTOR;
   if (input.halved) value *= 0.5;
+  if(input.stanceMultiplier!==undefined)value*=input.stanceMultiplier;
   return { amount: Math.max(0, Math.floor(value)), effective };
 }
 

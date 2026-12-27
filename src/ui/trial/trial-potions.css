@@ -1,0 +1,52 @@
+/* Three original item thumbnails in the reference-style top combat band. */
+.trial-potion-belt{display:flex;align-items:center;justify-content:center;gap:clamp(4px,.8vw,8px);flex:0 0 auto;min-width:0;margin-inline:auto clamp(4px,1vw,10px)}
+.trial-potion-slot{display:grid;place-items:center;width:clamp(38px,5.2vw,44px);height:44px;padding:3px;border:1px solid #a68b58;border-radius:5px;background:#101b1799;color:#dbc39a;overflow:hidden}
+.trial-potion-slot.empty{border-style:dashed;color:#907c58;opacity:.63}
+.trial-potion-slot.empty svg{width:23px;height:25px}
+.trial-potion-slot button:disabled,.trial-potion-slot:disabled{opacity:.7}
+.trial-potion-art{display:block;width:100%;height:100%;object-fit:cover;object-position:center;border-radius:3px}
+.trial-potion-belt .trial-potion-art{width:100%;height:100%;min-width:0}
+.trial-combat-head:has(.trial-potion-belt) .trial-combat-values{gap:clamp(4px,.9vw,11px)}
+.trial-potion-preview{display:flex;gap:12px;align-items:center;text-align:left;background:#17251eee;padding:10px;border:1px solid #9e865a;border-radius:5px}
+.trial-potion-preview .trial-potion-art{width:86px;height:74px;flex:0 0 auto}
+.trial-potion-preview p{margin:4px 0;line-height:1.35}
+.trial-potion-preview small{color:#dfc999}
+.trial-potion-targets{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:10px}
+.trial-potion-targets button{min-height:44px}
+.trial-potion-loot{width:100%}
+.trial-potion-reward{width:100%;text-align:left}
+.trial-potion-reward .trial-potion-art{width:42px;height:36px;flex:0 0 auto}
+.trial-potion-reward span{display:grid;gap:2px}
+.trial-potion-reward small{color:#dbc89e;font-size:.8rem;font-weight:400;white-space:normal}
+.trial-potion-replace{display:grid;gap:6px;padding:8px 12px;background:#18231edd;border:1px solid #9e865a;border-radius:5px}
+.trial-potion-replace p{margin:0}
+.trial-potion-replace>div{display:flex;gap:6px;justify-content:center;flex-wrap:wrap}
+@media(max-width:460px){.trial-potion-slot{width:29px;height:44px;padding:2px}.trial-potion-belt{gap:2px}.trial-combat-head:has(.trial-potion-belt) .trial-combat-values{gap:3px}}
+
+.trial-potion-cancel{font-size:12px;padding:4px 8px;margin-left:5px;border-radius:4px;background:#4b3123;color:#f8e2b6;border:1px solid #bd9363;min-height:28px}
+
+.trial-potion-loot{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:5px;align-items:stretch}
+.trial-potion-skip{min-height:44px;white-space:nowrap;font-size:clamp(11px,1.65vw,14px);padding-inline:7px}
+.trial-potion-replace{grid-column:1/-1}
+
+.trial-potion-slot.selected{border-color:#edd08a;box-shadow:0 0 0 1px #edd08a75}
+
+.trial-potion-targeting{position:absolute;z-index:24;top:calc(var(--title-h) + 5px);left:50%;translate:-50% 0;display:flex;gap:8px;align-items:center;padding:3px 7px;background:#17251ef5;border:1px solid #be9f66;border-radius:5px;color:#f4dfb6;max-width:calc(100% - 24px);font-size:clamp(12px,1.8vw,16px);white-space:nowrap}
+.trial-potion-targeting .trial-potion-cancel{min-height:34px;margin:0;white-space:nowrap}
+
+.trial-potion-replace-dialog .trial-potion-replace{background:none;border:0}.trial-potion-replace-dialog .trial-potion-replace>div{display:flex;justify-content:flex-start;gap:7px}
+
+/* Reserve the same unitbar height, but place debuffs on the visible label row.
+   On phones the lower status row was actually occluded by the card fan. */
+.trial-battle .trial-unit-meta{display:flex;align-items:center;justify-content:center;gap:5px;width:100%;min-height:15px;white-space:nowrap}
+.trial-battle .trial-unit-meta .trial-unit-name{flex:0 0 auto}
+.trial-battle .trial-unit-meta .trial-statuses{flex:0 1 auto;flex-wrap:nowrap;min-width:0}
+.trial-battle .trial-unit-meta[data-many=true] .trial-statuses{position:absolute;top:-17px;left:50%;translate:-50% 0;width:max-content;max-width:100%;flex-wrap:wrap}
+@media(max-width:720px) and (orientation:landscape),(max-height:405px) and (orientation:landscape){.trial-battle .trial-foe .trial-unit-meta[data-many=true] .trial-statuses{top:-31px}}
+
+/* The full 44px button remains tappable; the visible socket has breathing room inside it. */
+.trial-potion-slot {position:relative;border-color:transparent;background:transparent;padding:5px 3px}
+.trial-potion-slot.empty,.trial-potion-slot.selected{border-color:transparent;box-shadow:none}
+.trial-potion-slot::after {content:"";position:absolute;inset:3px 1px;pointer-events:none;border:1px solid #a68b58;border-radius:5px}
+.trial-potion-slot.empty::after {border-style:dashed;border-color:#907c58}
+.trial-potion-slot.selected::after {border-color:#edd08a;box-shadow:0 0 0 1px #edd08a75}

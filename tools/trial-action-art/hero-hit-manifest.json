@@ -1,0 +1,44 @@
+{
+  "width": 640,
+  "base_width": 263,
+  "base": "public/assets/trial-v1/hero.webp",
+  "base_foot_x": 145,
+  "output_dir": "C:/Users/USER/AppData/Local/Temp/SwordCard130-AGY/hero-guard-hurt",
+  "name": "hero-hit",
+  "poses": [
+    {
+      "file": "tools/trial-action-art/hero-guard-hurt-sheet.png",
+      "crop": [
+        650,
+        0,
+        1312,
+        600
+      ],
+      "foot_x": 875,
+      "scale": 0.43,
+      "rear_offset": -22
+    },
+    {
+      "file": "tools/trial-action-art/hero-guard-hurt-sheet.png",
+      "crop": [
+        0,
+        600,
+        620,
+        1199
+      ],
+      "foot_x": 116,
+      "scale": 0.43,
+      "rear_offset": -6
+    }
+  ],
+  "timeline": [
+    1,
+    1,
+    1,
+    2,
+    2,
+    2,
+    0,
+    0
+  ]
+}

@@ -9,11 +9,17 @@ import { listSaves, loadRun } from "./platform/save";
 const BattlePrototype = lazy(() => import("./BattlePrototype"));
 const GameRoot = lazy(() => import("./ui/GameRoot").then((m) => ({ default: m.GameRoot })));
 const SlotPicker = lazy(() => import("./ui/SlotPicker").then((m) => ({ default: m.SlotPicker })));
+const TrialScreen = lazy(() => import("./ui/trial/TrialScreen").then((m) => ({ default: m.TrialScreen })));
 const params = new URLSearchParams(window.location.search);
 // 效能測試與原型的直達連結（?stress 3 對 3、?perf 幀率、?battle 原型戰場）保留原本的流程
 const PROTOTYPE = params.has("stress") || params.has("perf") || params.has("battle") || params.has("resume");
 
 export function App() {
+  if (params.has("trial")) return (
+    <Suspense fallback={<div className="battle-loading" role="status">試煉準備中…</div>}>
+      <TrialScreen onExit={() => window.location.assign(window.location.pathname)} />
+    </Suspense>
+  );
   return PROTOTYPE ? <PrototypeApp /> : <GameApp />;
 }
 
@@ -57,6 +63,11 @@ function GameApp() {
           memoryHint={hasSave ? "接續上次的旅程" : "尚無存檔，可匯入其他裝置的旅程"}
           onNewStory={() => setPicker("new")}
           onContinue={() => setPicker("load")}
+          onTrial={() => {
+            const url = new URL(window.location.href);
+            url.search = "?trial=1";
+            window.location.assign(url.href);
+          }}
         />
       </div>
       {gameLoaded || inGame ? (

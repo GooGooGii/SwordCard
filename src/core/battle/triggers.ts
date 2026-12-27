@@ -2,6 +2,8 @@ import type { ActivePower, CardDef, Trigger, TriggerOn } from "../types";
 import { partyRef, type Ctx } from "./context";
 import { resolveEffects } from "./effects";
 import { aliveEnemies, memberIndex, actorFor } from "./setup";
+import { v4SpendFire } from "./effectsV4";
+import {varietyTrigger} from "./varietyRelics";
 
 /**
  * 觸發引擎：心法牌與法寶共用（殺戮尖塔「能力」與「遺物」的觸發寫法）。
@@ -57,12 +59,15 @@ function fire(ctx: Ctx, power: ActivePower, trigger: Trigger, info: TriggerInfo)
   const actor = ownerIndex >= 0 && !ctx.s.party[ownerIndex]!.downed ? ownerIndex : actorFor(ctx.s, { ...card, owner: null });
   // 心法的主人昏迷了就不生效（法寶照常）
   if (power.source === "card" && power.owner && (ownerIndex < 0 || ctx.s.party[ownerIndex]!.downed)) return;
+  // v4 戰鬥：每回合觸發預算（舊戰鬥沒有 battle.v4，永遠放行）
+  if (!v4SpendFire(ctx)) return;
   const target = pickTarget(ctx, trigger, info);
   ctx.events.push({ type: "power", id: power.id, name: power.name, actor: actor === null ? null : partyRef(actor) });
   resolveEffects(ctx, { card, actor, target, chainBonus: 0 });
 }
 
 export function fireTriggers(ctx: Ctx, on: TriggerOn, info: TriggerInfo = {}): void {
+  if(ctx.s.itemState)varietyTrigger(ctx,on,info);
   const powers = ctx.s.powers;
   if (!powers || powers.length === 0 || ctx.s.outcome !== "ongoing") return;
   if (depth >= MAX_DEPTH) return;
