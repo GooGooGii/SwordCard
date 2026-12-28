@@ -5,6 +5,7 @@ import { expeditionMap, expeditionNode, travelExpedition, type ExpeditionMap, ty
 import { expeditionDifficultyEnemies, pickExpeditionEncounter } from "./expeditionDifficulty";
 import { applyExpeditionEvent, type ExpeditionEventChoice } from "./expeditionEvents";
 import {applyDeckChoiceEvent,type ExpeditionEventSet} from "./expeditionChoiceEvents";
+import {applyBreadthEvent,isEventBreadthSetOption,type ExpeditionEventBreadthSet} from "./expeditionBreadthEvents";
 import { expeditionCardOverrides, expeditionRewardChoices } from "./expeditionCardCombos";
 import { expeditionForgeCards, forgeExpeditionCard } from "./expeditionForge";
 import { expeditionV2Cards, isTrialCardSetOption, overlayExpeditionRewards, overlayExpeditionShop, type ExpeditionCardSet, type TrialCardSetOption } from "./expeditionCardSet";
@@ -43,7 +44,7 @@ export interface TrialState {
   deck:CardInstance[]; nextUid:number; battle:BattleState|null; rewards:string[];
   path:TrialRoute[]; relics:TrialRelic[]; track:Track; note:string; events:readonly BattleEvent[];
   loot:{coins:number; relic:boolean; potion?:TrialPotionId}|null; shop:TrialShop|null;
-  expedition?:{map:ExpeditionMap; path:string[]; /** 遠征牌池 v2；沒有這個欄位＝舊牌池 */ cardSet?:ExpeditionCardSet; /** 法寶 v2（限量種子選項＋四件新法寶）；沒有這個欄位＝舊法寶池 */ relicSet?:ExpeditionRelicSet; /** 長征（兩幕各 11 層）／史詩（三幕，限角色遠征 v3）；沒有這個欄位＝11 層遠征。幕別只看 map.act */ length?:"long"|"epic"; /** Optional new class rules; absent preserves every legacy starter/reward stream. */ classSet?:ExpeditionClassSet; /** 1.32 opt-in v4 card pool (class v3 only) and its persisted pity/removal counters; absent = every older mode. */ poolSet?:ExpeditionPoolSet; eventSet?:ExpeditionEventSet; itemSet?:RelicVarietySet; /** 1.39 opt-in six new encounters (class v3 + pool v5/v6/v7 fresh runs only); absent = every older run. */ encounterSet?:EncounterVarietySet; /** 1.40 opt-in 20 original rewardable cards (class v3 + pool v5/v6/v7 fresh runs only); absent = every older run. */ cardExpansionSet?:CardExpansionSet; v4?:PoolV4Stats};
+  expedition?:{map:ExpeditionMap; path:string[]; /** 遠征牌池 v2；沒有這個欄位＝舊牌池 */ cardSet?:ExpeditionCardSet; /** 法寶 v2（限量種子選項＋四件新法寶）；沒有這個欄位＝舊法寶池 */ relicSet?:ExpeditionRelicSet; /** 長征（兩幕各 11 層）／史詩（三幕，限角色遠征 v3）；沒有這個欄位＝11 層遠征。幕別只看 map.act */ length?:"long"|"epic"; /** Optional new class rules; absent preserves every legacy starter/reward stream. */ classSet?:ExpeditionClassSet; /** 1.32 opt-in v4 card pool (class v3 only) and its persisted pity/removal counters; absent = every older mode. */ poolSet?:ExpeditionPoolSet; eventSet?:ExpeditionEventSet; /** 1.41 opt-in six act-specific deck-decision events (class v3 + pool v5/v6/v7 fresh runs only); absent = every older run. */ eventBreadthSet?:ExpeditionEventBreadthSet; itemSet?:RelicVarietySet; /** 1.39 opt-in six new encounters (class v3 + pool v5/v6/v7 fresh runs only); absent = every older run. */ encounterSet?:EncounterVarietySet; /** 1.40 opt-in 20 original rewardable cards (class v3 + pool v5/v6/v7 fresh runs only); absent = every older run. */ cardExpansionSet?:CardExpansionSet; v4?:PoolV4Stats};
   carry?:{edge:number;ink:number};
   /** 遠征藥品欄，恰好 3 格；短試煉與舊遠征存檔沒有這個欄位，第一次拿到藥才補上 */
   potions?:(TrialPotionId|null)[];
@@ -216,7 +217,7 @@ function begin(db:ContentDb,s:TrialState,floor:number,track:Track="normal",node?
   const {carry:_,...rest}=next;
   return {...rest,phase:"battle",battle,rewards:[],loot:null,shop:null,note:parts.join("　"),events:[]};
 }
-export function createTrial(base:ContentDb,seed:number,build:TrialBuild,mode:"short"|"expedition"="short",challenge:ExpeditionChallengeLevel=0,cardSet:TrialCardSetOption="v1",relicSet:TrialRelicSetOption="v1",length:TrialLength="standard",classSet?:ExpeditionClassSet,poolSet?:ExpeditionPoolSet,eventSet?:ExpeditionEventSet,itemSet?:RelicVarietySet,encounterSet?:EncounterVarietySet,cardExpansionSet?:CardExpansionSet):TrialState {
+export function createTrial(base:ContentDb,seed:number,build:TrialBuild,mode:"short"|"expedition"="short",challenge:ExpeditionChallengeLevel=0,cardSet:TrialCardSetOption="v1",relicSet:TrialRelicSetOption="v1",length:TrialLength="standard",classSet?:ExpeditionClassSet,poolSet?:ExpeditionPoolSet,eventSet?:ExpeditionEventSet,itemSet?:RelicVarietySet,encounterSet?:EncounterVarietySet,cardExpansionSet?:CardExpansionSet,eventBreadthSet?:ExpeditionEventBreadthSet):TrialState {
   if(!Number.isFinite(seed)||(build!=="blade"&&build!=="talisman"&&build!=="mechanist"&&build!=="martial"))throw new Error("不支援的試煉開局");
   if(!isExpeditionChallengeLevel(challenge)||(challenge!==0&&mode!=="expedition"))throw new Error("不支援的挑戰階級");
   if(!isTrialCardSetOption(cardSet)||(cardSet==="v2"&&mode!=="expedition"))throw new Error("不支援的牌池版本");
@@ -228,6 +229,7 @@ export function createTrial(base:ContentDb,seed:number,build:TrialBuild,mode:"sh
   if(classSet!==undefined&&(classSet!=="v3"||mode!=="expedition"||cardSet!=="v2"||relicSet!=="v2"))throw new Error("不支援的角色遠征設定");
   if(!isTrialPoolSetOption(poolSet)||(poolSet!==undefined&&classSet!=="v3")||(build==="mechanist")!==(poolSet==="v6")||(build==="martial")!==(poolSet==="v7")||((build==="mechanist"||build==="martial")&&mode!=="expedition"))throw new Error("v4 牌池只開放角色遠征");
   if(eventSet!==undefined&&(eventSet!=="choice"||mode!=="expedition"||classSet!=="v3"||(poolSet!=="v5"&&poolSet!=="v6"&&poolSet!=="v7")))throw Error("不支援的奇遇規則");
+  if(eventBreadthSet!==undefined&&(!isEventBreadthSetOption(eventBreadthSet)||mode!=="expedition"||classSet!=="v3"||(poolSet!=="v5"&&poolSet!=="v6"&&poolSet!=="v7")))throw Error("不支援的奇遇廣度規則");
   if(itemSet!==undefined&&(itemSet!=="variety"||mode!=="expedition"||classSet!=="v3"||(poolSet!=="v5"&&poolSet!=="v6"&&poolSet!=="v7")))throw Error("不支援的法寶規則");
   if(encounterSet!==undefined&&(!isEncounterSetOption(encounterSet)||mode!=="expedition"||classSet!=="v3"||(poolSet!=="v5"&&poolSet!=="v6"&&poolSet!=="v7")))throw Error("不支援的遭遇規則");
   if(cardExpansionSet!==undefined&&(!isCardExpansionOption(cardExpansionSet)||mode!=="expedition"||classSet!=="v3"||(poolSet!=="v5"&&poolSet!=="v6"&&poolSet!=="v7")))throw Error("不支援的擴充牌池");
@@ -237,7 +239,7 @@ export function createTrial(base:ContentDb,seed:number,build:TrialBuild,mode:"sh
   const s:TrialState={phase:"battle",seed:seed>>>0,build,floor:1,hp:profile?.hp??62,maxHp:profile?.hp??62,gold:0,
     deck:(profile?profile.starter:ids.map(id=>"tr_"+id)).map((id,i)=>({uid:i+1,defId:id,upgraded:false})),nextUid:(profile?.starter.length??ids.length)+1,
     battle:null,rewards:[],path:[],relics:profile?[profile.relic]:[],track:"normal",note:"",events:[],loot:null,shop:null};
-  return mode==="expedition"?{...s,...(challenge?{hp:profile?profile.hp-(62-expeditionChallengeConfig(challenge).startHp):expeditionChallengeConfig(challenge).startHp,challenge}:{}),floor:0,phase:"route",expedition:{map:expeditionMap(seed),path:[],...(cardSet==="v2"?{cardSet}:{}),...(relicSet==="v2"?{relicSet}:{}),...(length!=="standard"?{length}:{}),...(classSet==="v3"?{classSet}:{}),...(poolSet?{poolSet,v4:newPoolV4Stats()}:{}),...(eventSet?{eventSet}:{}),...(itemSet?{itemSet}:{}),...(encounterSet?{encounterSet}:{}),...(cardExpansionSet?{cardExpansionSet}:{})},potions:emptyTrialPotions()}:begin(trialDb(base),s,1);
+  return mode==="expedition"?{...s,...(challenge?{hp:profile?profile.hp-(62-expeditionChallengeConfig(challenge).startHp):expeditionChallengeConfig(challenge).startHp,challenge}:{}),floor:0,phase:"route",expedition:{map:expeditionMap(seed),path:[],...(cardSet==="v2"?{cardSet}:{}),...(relicSet==="v2"?{relicSet}:{}),...(length!=="standard"?{length}:{}),...(classSet==="v3"?{classSet}:{}),...(poolSet?{poolSet,v4:newPoolV4Stats()}:{}),...(eventSet?{eventSet}:{}),...(eventBreadthSet?{eventBreadthSet}:{}),...(itemSet?{itemSet}:{}),...(encounterSet?{encounterSet}:{}),...(cardExpansionSet?{cardExpansionSet}:{})},potions:emptyTrialPotions()}:begin(trialDb(base),s,1);
 }
 const backToMap=(s:TrialState):TrialState=>({...s,phase:"route",track:"normal",battle:null,loot:null,shop:null,rewards:[],events:[],note:""});
 function settled(db:ContentDb,s:TrialState,step:BattleStep,action:TrialCombatAction):TrialState {
@@ -345,6 +347,8 @@ export function trialAction(base:ContentDb,s:TrialState,action:TrialAction):Tria
    }
    case "event":{
     requirePhase(s,"event");
+    const breadth=applyBreadthEvent(s,db,action.choice,action.uid,s.expedition?.eventBreadthSet);
+    if(breadth)return {...backToMap({...s,...breadth.result} as TrialState),note:breadth.text};
     const chosen=applyDeckChoiceEvent(s,db,action.choice,action.uid,s.expedition?.eventSet);
     if(chosen){
       const before=s.deck.find(c=>c.uid===action.uid),kept=before?chosen.deck.find(c=>c.uid===before.uid):undefined,added=chosen.deck.find(c=>!s.deck.some(old=>old.uid===c.uid));

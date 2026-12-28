@@ -111,3 +111,4 @@
 .trial .trial-resume-dual:has(> :nth-child(3)) > .trial-resume-slot > div {flex:0 0 auto;}
 .trial .trial-resume-dual:has(> :nth-child(3)) > .trial-resume-slot small {white-space:normal;line-height:1.25;}
 .trial .trial-resume-dual:has(> :nth-child(3)) > .trial-resume-slot .trial-btn {width:100%;min-width:0;min-height:44px;}
+.trial .trial-resume-dual:has(> :nth-child(4)) {grid-auto-columns:minmax(168px,1fr);overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:thin;padding-bottom:2px;}

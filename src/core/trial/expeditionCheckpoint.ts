@@ -243,26 +243,70 @@ export function clearExpeditionV4Checkpoint(storage:CheckpointStorage):boolean {
 }
 
 export function persistExpeditionV5Snapshot(db:ContentDb,storage:CheckpointStorage,state:TrialState):boolean {
-  return state.expedition?.poolSet==="v5"&&writeSnapshot(db,storage,state,EXPEDITION_V5_CHECKPOINT_KEY);
+  return state.expedition?.poolSet==="v5"&&state.expedition.eventBreadthSet!=="breadth"&&writeSnapshot(db,storage,state,EXPEDITION_V5_CHECKPOINT_KEY);
 }
 export function loadExpeditionV5Checkpoint(db:ContentDb,storage:CheckpointStorage):LoadedExpeditionCheckpoint|null {
-  try{const raw=storage.getItem(EXPEDITION_V5_CHECKPOINT_KEY);if(raw===null||raw.length>MAX_CHECKPOINT_CHARS)return null;const json:unknown=JSON.parse(raw);if(!isRecord(json)||json.version!==2)return null;const state=parseExpeditionSnapshot(json.state,trialDb(db,true));return state&&!isTerminal(state)&&state.expedition?.poolSet==="v5"?{checkpoint:null,state}:null;}catch{return null;}
+  try{const raw=storage.getItem(EXPEDITION_V5_CHECKPOINT_KEY);if(raw===null||raw.length>MAX_CHECKPOINT_CHARS)return null;const json:unknown=JSON.parse(raw);if(!isRecord(json)||json.version!==2)return null;const state=parseExpeditionSnapshot(json.state,trialDb(db,true));return state&&!isTerminal(state)&&state.expedition?.poolSet==="v5"&&state.expedition.eventBreadthSet!=="breadth"?{checkpoint:null,state}:null;}catch{return null;}
 }
 export function clearExpeditionV5Checkpoint(storage:CheckpointStorage):boolean {
   try{storage.removeItem(EXPEDITION_V5_CHECKPOINT_KEY);return true;}catch{return false;}
 }
 export function persistExpeditionV6Snapshot(db:ContentDb,storage:CheckpointStorage,state:TrialState):boolean {
-  return state.expedition?.poolSet==="v6"&&writeSnapshot(db,storage,state,EXPEDITION_V6_CHECKPOINT_KEY);
+  return state.expedition?.poolSet==="v6"&&state.expedition.eventBreadthSet!=="breadth"&&writeSnapshot(db,storage,state,EXPEDITION_V6_CHECKPOINT_KEY);
 }
 export function loadExpeditionV6Checkpoint(db:ContentDb,storage:CheckpointStorage):LoadedExpeditionCheckpoint|null {
-  try{const raw=storage.getItem(EXPEDITION_V6_CHECKPOINT_KEY);if(raw===null||raw.length>MAX_CHECKPOINT_CHARS)return null;const json:unknown=JSON.parse(raw);if(!isRecord(json)||json.version!==2)return null;const state=parseExpeditionSnapshot(json.state,trialDb(db,true));return state&&!isTerminal(state)&&state.expedition?.poolSet==="v6"?{checkpoint:null,state}:null;}catch{return null;}
+  try{const raw=storage.getItem(EXPEDITION_V6_CHECKPOINT_KEY);if(raw===null||raw.length>MAX_CHECKPOINT_CHARS)return null;const json:unknown=JSON.parse(raw);if(!isRecord(json)||json.version!==2)return null;const state=parseExpeditionSnapshot(json.state,trialDb(db,true));return state&&!isTerminal(state)&&state.expedition?.poolSet==="v6"&&state.expedition.eventBreadthSet!=="breadth"?{checkpoint:null,state}:null;}catch{return null;}
 }
 export function clearExpeditionV6Checkpoint(storage:CheckpointStorage):boolean {
   try{storage.removeItem(EXPEDITION_V6_CHECKPOINT_KEY);return true;}catch{return false;}
 }
-export function persistExpeditionV7Snapshot(db:ContentDb,storage:CheckpointStorage,state:TrialState):boolean {return state.expedition?.poolSet==="v7"&&writeSnapshot(db,storage,state,EXPEDITION_V7_CHECKPOINT_KEY);}
-export function loadExpeditionV7Checkpoint(db:ContentDb,storage:CheckpointStorage):LoadedExpeditionCheckpoint|null {try{const raw=storage.getItem(EXPEDITION_V7_CHECKPOINT_KEY);if(raw===null||raw.length>MAX_CHECKPOINT_CHARS)return null;const json:unknown=JSON.parse(raw);if(!isRecord(json)||json.version!==2)return null;const state=parseExpeditionSnapshot(json.state,trialDb(db,true));return state&&!isTerminal(state)&&state.expedition?.poolSet==="v7"?{checkpoint:null,state}:null;}catch{return null;}}
+export function persistExpeditionV7Snapshot(db:ContentDb,storage:CheckpointStorage,state:TrialState):boolean {return state.expedition?.poolSet==="v7"&&state.expedition.eventBreadthSet!=="breadth"&&writeSnapshot(db,storage,state,EXPEDITION_V7_CHECKPOINT_KEY);}
+export function loadExpeditionV7Checkpoint(db:ContentDb,storage:CheckpointStorage):LoadedExpeditionCheckpoint|null {try{const raw=storage.getItem(EXPEDITION_V7_CHECKPOINT_KEY);if(raw===null||raw.length>MAX_CHECKPOINT_CHARS)return null;const json:unknown=JSON.parse(raw);if(!isRecord(json)||json.version!==2)return null;const state=parseExpeditionSnapshot(json.state,trialDb(db,true));return state&&!isTerminal(state)&&state.expedition?.poolSet==="v7"&&state.expedition.eventBreadthSet!=="breadth"?{checkpoint:null,state}:null;}catch{return null;}}
 export function clearExpeditionV7Checkpoint(storage:CheckpointStorage):boolean {try{storage.removeItem(EXPEDITION_V7_CHECKPOINT_KEY);return true;}catch{return false;}}
+
+/** 1.41 event-breadth runs: one isolated key per pool. Legacy persist/load/clear never touch these keys. */
+export type ExpeditionBreadthPool="v5"|"v6"|"v7";
+export const EXPEDITION_V5_BREADTH_CHECKPOINT_KEY="swordcard.expedition.v5pool.breadth.v1";
+export const EXPEDITION_V6_BREADTH_CHECKPOINT_KEY="swordcard.expedition.v6pool.breadth.v1";
+export const EXPEDITION_V7_BREADTH_CHECKPOINT_KEY="swordcard.expedition.v7pool.breadth.v1";
+const BREADTH_KEYS:Readonly<Record<ExpeditionBreadthPool,string>>={
+  v5:EXPEDITION_V5_BREADTH_CHECKPOINT_KEY,
+  v6:EXPEDITION_V6_BREADTH_CHECKPOINT_KEY,
+  v7:EXPEDITION_V7_BREADTH_CHECKPOINT_KEY,
+};
+const isBreadthState=(state:TrialState,pool:ExpeditionBreadthPool):boolean=>
+  state.expedition?.poolSet===pool&&state.expedition.eventBreadthSet==="breadth";
+
+export function persistExpeditionBreadthSnapshot(db:ContentDb,storage:CheckpointStorage,state:TrialState,pool:ExpeditionBreadthPool):boolean {
+  return Object.hasOwn(BREADTH_KEYS,pool)&&isBreadthState(state,pool)&&writeSnapshot(db,storage,state,BREADTH_KEYS[pool]);
+}
+export function loadExpeditionBreadthCheckpoint(db:ContentDb,storage:CheckpointStorage,pool:ExpeditionBreadthPool):LoadedExpeditionCheckpoint|null {
+  const key=Object.hasOwn(BREADTH_KEYS,pool)?BREADTH_KEYS[pool]:undefined;
+  if(key===undefined)return null;
+  try{
+    const raw=storage.getItem(key);
+    if(raw===null||raw.length>MAX_CHECKPOINT_CHARS)return null;
+    const json:unknown=JSON.parse(raw);
+    if(!isRecord(json)||json.version!==2)return null;
+    const state=parseExpeditionSnapshot(json.state,trialDb(db,true));
+    return state&&!isTerminal(state)&&isBreadthState(state,pool)?{checkpoint:null,state}:null;
+  }catch{return null;}
+}
+export function clearExpeditionBreadthCheckpoint(storage:CheckpointStorage,pool:ExpeditionBreadthPool):boolean {
+  const key=Object.hasOwn(BREADTH_KEYS,pool)?BREADTH_KEYS[pool]:undefined;
+  if(key===undefined)return false;
+  try{storage.removeItem(key);return true;}catch{return false;}
+}
+export const persistExpeditionV5BreadthSnapshot=(db:ContentDb,storage:CheckpointStorage,state:TrialState):boolean=>persistExpeditionBreadthSnapshot(db,storage,state,"v5");
+export const loadExpeditionV5BreadthCheckpoint=(db:ContentDb,storage:CheckpointStorage):LoadedExpeditionCheckpoint|null=>loadExpeditionBreadthCheckpoint(db,storage,"v5");
+export const clearExpeditionV5BreadthCheckpoint=(storage:CheckpointStorage):boolean=>clearExpeditionBreadthCheckpoint(storage,"v5");
+export const persistExpeditionV6BreadthSnapshot=(db:ContentDb,storage:CheckpointStorage,state:TrialState):boolean=>persistExpeditionBreadthSnapshot(db,storage,state,"v6");
+export const loadExpeditionV6BreadthCheckpoint=(db:ContentDb,storage:CheckpointStorage):LoadedExpeditionCheckpoint|null=>loadExpeditionBreadthCheckpoint(db,storage,"v6");
+export const clearExpeditionV6BreadthCheckpoint=(storage:CheckpointStorage):boolean=>clearExpeditionBreadthCheckpoint(storage,"v6");
+export const persistExpeditionV7BreadthSnapshot=(db:ContentDb,storage:CheckpointStorage,state:TrialState):boolean=>persistExpeditionBreadthSnapshot(db,storage,state,"v7");
+export const loadExpeditionV7BreadthCheckpoint=(db:ContentDb,storage:CheckpointStorage):LoadedExpeditionCheckpoint|null=>loadExpeditionBreadthCheckpoint(db,storage,"v7");
+export const clearExpeditionV7BreadthCheckpoint=(storage:CheckpointStorage):boolean=>clearExpeditionBreadthCheckpoint(storage,"v7");
+
 function writeSnapshot(db:ContentDb,storage:CheckpointStorage,state:TrialState,key:string):boolean {
   try {
     const snapshot={...state,events:[]};

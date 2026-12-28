@@ -15,13 +15,16 @@ import { effectiveCard } from "../../core/battle";
 import type { BattleState,CardDef } from "../../core/types";
 import { getVolumes,playSfx,setVolumes,playMusic,musicPlaying } from "../../platform/audio";
 import { loadTrialSettings,saveTrialSettings,type TrialSettings } from "./trialSettings";
-import { createTrial, resolveTrialCombat, trialAction, trialDb, trialFloors, trialDisplayFloor, trialTotalFloors, trialAct, isLongExpedition, trialRelicCap, type TrialLength, CAMP_HEAL, CAMP_PRICE, TRIAL_RELIC, availableRelics, type TrialRelic, type TrialAction, type TrialState } from "../../core/trial/run";
+import { resolveTrialCombat, trialAction, trialDb, trialFloors, trialDisplayFloor, trialTotalFloors, trialAct, isLongExpedition, trialRelicCap, type TrialLength, CAMP_HEAL, CAMP_PRICE, TRIAL_RELIC, availableRelics, type TrialAction, type TrialState } from "../../core/trial/run";
 import { EXPEDITION_CHALLENGE_LEVELS, expeditionCampHeal, expeditionChallengeStrength, expeditionChallengeConfig, expeditionChallengeLabel, loadChallengeProgress, maxSelectableChallenge, isChallengeUnlocked, recordChallengeResult, saveChallengeProgress, type ExpeditionChallengeLevel } from "../../core/trial/expeditionChallenge";
 import { describeExpeditionEvent } from "../../core/trial/expeditionEvents";
+import { describeBreadthEvent } from "../../core/trial/expeditionBreadthEvents";
 import {describeDeckChoiceEvent} from "../../core/trial/expeditionChoiceEvents";
 import type {ExpeditionEventChoiceView} from "../../core/trial/expeditionEventKit";
 import {TrialEventCardChoice} from "./TrialEventCardChoice";
-import { clearExpeditionCheckpoint, loadExpeditionCheckpoint, persistExpeditionSnapshot, clearExpeditionV4Checkpoint, loadExpeditionV4Checkpoint, persistExpeditionV4Snapshot, clearExpeditionV5Checkpoint,loadExpeditionV5Checkpoint,persistExpeditionV5Snapshot,clearExpeditionV6Checkpoint,loadExpeditionV6Checkpoint,persistExpeditionV6Snapshot,clearExpeditionV7Checkpoint,loadExpeditionV7Checkpoint,persistExpeditionV7Snapshot,type CheckpointStorage } from "../../core/trial/expeditionCheckpoint";
+import { computeBreadthPreview } from "./trialBreadthPreview";
+import { ALL_EXPEDITION_SLOTS, clearExpeditionForState, createTrialFromSetup, formatEventOutcomeNote, isBreadthEligiblePool, loadAllExpeditionCheckpoints, persistExpeditionForState, poolOfSlot, progressScopeForSetup, progressScopeForState, scopedProgressStorage, slotForSelection, slotLabel, slotOfState, type ExpeditionResumeMap, type ExpeditionSlot, type PoolMode, type ProgressScope } from "./trialBreadthRouting";
+import type { CheckpointStorage } from "../../core/trial/expeditionCheckpoint";
 import { TrialEntry, TrialShell, TrialDecision } from "./TrialShell";
 import { TrialBattle, TrialCard, TrialOverlay, TrialTopBand,trialSprite } from "./TrialBattle";
 import { TrialRouteMap } from "./TrialRouteMap";
@@ -50,23 +53,13 @@ const checkpointStorage:CheckpointStorage={
   removeItem:key=>window.localStorage.removeItem(key),
 };
 
-const classProgressStorage:CheckpointStorage={getItem:key=>checkpointStorage.getItem(key+".class-v3"),setItem:(key,value)=>checkpointStorage.setItem(key+".class-v3",value),removeItem:key=>checkpointStorage.removeItem(key+".class-v3")};
-const v4ProgressStorage:CheckpointStorage={getItem:key=>checkpointStorage.getItem(key+".pool-v4"),setItem:(key,value)=>checkpointStorage.setItem(key+".pool-v4",value),removeItem:key=>checkpointStorage.removeItem(key+".pool-v4")};
-const v5ProgressStorage:CheckpointStorage={getItem:key=>checkpointStorage.getItem(key+".pool-v5"),setItem:(key,value)=>checkpointStorage.setItem(key+".pool-v5",value),removeItem:key=>checkpointStorage.removeItem(key+".pool-v5")};
-const v6ProgressStorage:CheckpointStorage={getItem:key=>checkpointStorage.getItem(key+".pool-v6"),setItem:(key,value)=>checkpointStorage.setItem(key+".pool-v6",value),removeItem:key=>checkpointStorage.removeItem(key+".pool-v6")};
-const v7ProgressStorage:CheckpointStorage={getItem:key=>checkpointStorage.getItem(key+".pool-v7"),setItem:(key,value)=>checkpointStorage.setItem(key+".pool-v7",value),removeItem:key=>checkpointStorage.removeItem(key+".pool-v7")};
-type PoolMode="v3"|"v4"|"v5"|"v6"|"v7";
 const classDeckCards={...classCards(),...mechanistCards(),...martialCards()};
 export function TrialScreen({onExit}:{onExit:()=>void}) {
   const [state,setState]=useState<TrialState|null>(null);
   // WebView may decode a portrait more slowly than desktop Chromium. Warm the two local
   // selection assets ahead of the tap without blocking the existing trial entry.
   useEffect(()=>{const urls=(["blade","talisman","mechanist","martial"] as const).flatMap(k=>{const p=CLASS_PROFILES[k];return [`/assets/trial-v1/class-${k}-portrait.webp`,p.backdrop,`/assets/trial-v1/${p.sprite}.webp`,`/assets/trial-v1/relics/${p.relic}.webp`];});const images:HTMLImageElement[]=[];const timer=window.setTimeout(()=>{for(const url of urls){const img=new Image();img.src=url;images.push(img);void img.decode().catch(()=>{});}},180);return()=>{window.clearTimeout(timer);images.length=0;};},[]);
-  const [resume,setResume]=useState(()=>loadExpeditionCheckpoint(GAME_DB,checkpointStorage));
-  const [resumeV4,setResumeV4]=useState(()=>loadExpeditionV4Checkpoint(GAME_DB,checkpointStorage));
-  const [resumeV5,setResumeV5]=useState(()=>loadExpeditionV5Checkpoint(GAME_DB,checkpointStorage));
-  const [resumeV7,setResumeV7]=useState(()=>loadExpeditionV7Checkpoint(GAME_DB,checkpointStorage));
-  const [resumeV6,setResumeV6]=useState(()=>loadExpeditionV6Checkpoint(GAME_DB,checkpointStorage));
+  const [resumes,setResumes]=useState<ExpeditionResumeMap>(()=>loadAllExpeditionCheckpoints(GAME_DB,checkpointStorage));
   const [replace,setReplace]=useState<TrialState["build"]|null>(null);
   const [saved,setSaved]=useState(true);
   const [defeatBattle,setDefeatBattle]=useState<BattleState|null>(null);
@@ -80,15 +73,24 @@ export function TrialScreen({onExit}:{onExit:()=>void}) {
   const [length,setLength]=useState<TrialLength>("standard");
   const [classSetup,setClassSetup]=useState(false);
   const [poolSetup,setPoolSetup]=useState<PoolMode>("v3");
+  const [breadthSetup,setBreadthSetup]=useState(false);
   const [entryBuild,setEntryBuild]=useState<TrialState["build"]>("blade");
   const [tier,setTier]=useState<ExpeditionChallengeLevel>(0);
-  const [progress,setProgress]=useState(()=>loadChallengeProgress(checkpointStorage));
-  const [classProgress,setClassProgress]=useState(()=>loadChallengeProgress(classProgressStorage));
-  const [v4Progress,setV4Progress]=useState(()=>loadChallengeProgress(v4ProgressStorage));
-  const [v5Progress,setV5Progress]=useState(()=>loadChallengeProgress(v5ProgressStorage));
-  const [v7Progress,setV7Progress]=useState(()=>loadChallengeProgress(v7ProgressStorage));
-  const [v6Progress,setV6Progress]=useState(()=>loadChallengeProgress(v6ProgressStorage));
-  const activeClassProgress=poolSetup==="v7"?v7Progress:poolSetup==="v6"?v6Progress:poolSetup==="v5"?v5Progress:poolSetup==="v4"?v4Progress:classProgress;
+  const [progressMap,setProgressMap]=useState<Record<ProgressScope,ReturnType<typeof loadChallengeProgress>>>(()=>({
+    legacy:loadChallengeProgress(scopedProgressStorage(checkpointStorage,"legacy")),
+    "class-v3":loadChallengeProgress(scopedProgressStorage(checkpointStorage,"class-v3")),
+    "pool-v4":loadChallengeProgress(scopedProgressStorage(checkpointStorage,"pool-v4")),
+    "pool-v5":loadChallengeProgress(scopedProgressStorage(checkpointStorage,"pool-v5")),
+    "pool-v6":loadChallengeProgress(scopedProgressStorage(checkpointStorage,"pool-v6")),
+    "pool-v7":loadChallengeProgress(scopedProgressStorage(checkpointStorage,"pool-v7")),
+    "pool-v5-breadth":loadChallengeProgress(scopedProgressStorage(checkpointStorage,"pool-v5-breadth")),
+    "pool-v6-breadth":loadChallengeProgress(scopedProgressStorage(checkpointStorage,"pool-v6-breadth")),
+    "pool-v7-breadth":loadChallengeProgress(scopedProgressStorage(checkpointStorage,"pool-v7-breadth")),
+  }));
+  const progress=progressMap.legacy;
+  const breadthActive=mode==="expedition"&&classSetup&&isBreadthEligiblePool(poolSetup)&&breadthSetup;
+  const activeClassProgress=progressMap[progressScopeForSetup(true,poolSetup,breadthActive)];
+  const activeSlot:ExpeditionSlot=mode==="expedition"&&classSetup?slotForSelection(poolSetup,breadthActive):"v3";
   const [unlockNotice,setUnlockNotice]=useState("");
   const [error,setError]=useState("");
   const [exit,setExit]=useState(false);
@@ -106,6 +108,7 @@ export function TrialScreen({onExit}:{onExit:()=>void}) {
   const [rewardUpgradeOpen,setRewardUpgradeOpen]=useState(false);
   const [publicPanel,setPublicPanel]=useState<"map"|"deck"|null>(null);
   const [eventPick,setEventPick]=useState<ExpeditionEventChoiceView|null>(null);
+  useEffect(()=>{if(state?.phase!=="event")setEventPick(null);},[state?.phase]);
   const isExpedition=Boolean(state?.expedition);
   const classSet=state?.expedition?.classSet;
   const poolSet=state?.expedition?.poolSet;
@@ -136,23 +139,27 @@ export function TrialScreen({onExit}:{onExit:()=>void}) {
   },[playing,frame,settings.reduceMotion]);
   const record=(next:TrialState)=>{
     if(!next.expedition)return;
-    const v7=next.expedition.poolSet==="v7",v6=next.expedition.poolSet==="v6",v5=next.expedition.poolSet==="v5",expanded=next.expedition.poolSet==="v4",persist=v7?persistExpeditionV7Snapshot:v6?persistExpeditionV6Snapshot:v5?persistExpeditionV5Snapshot:expanded?persistExpeditionV4Snapshot:persistExpeditionSnapshot,clear=v7?clearExpeditionV7Checkpoint:v6?clearExpeditionV6Checkpoint:v5?clearExpeditionV5Checkpoint:expanded?clearExpeditionV4Checkpoint:clearExpeditionCheckpoint;
+    const slot=slotOfState(next);
     if(next.phase==="won"||next.phase==="lost"){
       if(next.phase==="won"){
-        const storage=v7?v7ProgressStorage:v6?v6ProgressStorage:v5?v5ProgressStorage:expanded?v4ProgressStorage:next.expedition.classSet==="v3"?classProgressStorage:checkpointStorage;
-        const previous=loadChallengeProgress(storage),updated=recordChallengeResult(previous,next);
-        if(updated!==previous&&saveChallengeProgress(storage,updated)){
-          if(v7)setV7Progress(updated);else if(v6)setV6Progress(updated);else if(v5)setV5Progress(updated);else if(expanded)setV4Progress(updated);else if(next.expedition.classSet==="v3")setClassProgress(updated);else setProgress(updated);const unlocked=maxSelectableChallenge(updated,next.build);
-          if(unlocked>maxSelectableChallenge(previous,next.build))setUnlockNotice("已解鎖 "+expeditionChallengeLabel(unlocked));
+        const scope=progressScopeForState(next);
+        if(scope){
+          const storage=scopedProgressStorage(checkpointStorage,scope);
+          const previous=loadChallengeProgress(storage),updated=recordChallengeResult(previous,next);
+          if(updated!==previous&&saveChallengeProgress(storage,updated)){
+            setProgressMap(old=>({...old,[scope]:updated}));
+            const unlocked=maxSelectableChallenge(updated,next.build);
+            if(unlocked>maxSelectableChallenge(previous,next.build))setUnlockNotice("已解鎖 "+expeditionChallengeLabel(unlocked));
+          }
         }
       }
       // Prefer a terminal record over clearing before the winning/losing move
       // is committed: if clearing fails, terminal records still cannot resume.
-      const wrote=persist(GAME_DB,checkpointStorage,next);
-      const cleared=clear(checkpointStorage);
+      const wrote=persistExpeditionForState(GAME_DB,checkpointStorage,next);
+      const cleared=clearExpeditionForState(checkpointStorage,next);
       setSaved(wrote||cleared);
-      if(v7)setResumeV7(null);else if(v6)setResumeV6(null);else if(v5)setResumeV5(null);else if(expanded)setResumeV4(null);else setResume(null);
-    }else setSaved(persist(GAME_DB,checkpointStorage,next));
+      if(slot)setResumes(old=>({...old,[slot]:null}));
+    }else setSaved(persistExpeditionForState(GAME_DB,checkpointStorage,next));
   };
   const run=(action:TrialAction)=>{
     if(!state||state!==current.current||inputLock.current)return;
@@ -177,48 +184,47 @@ export function TrialScreen({onExit}:{onExit:()=>void}) {
     }catch(e){setError(e instanceof Error?e.message:"無法完成這個操作");}
   };
   const start=(build:TrialState["build"],confirmed=false)=>{
-    const selectedPool=mode==="expedition"&&classSetup?poolSetup:"v3",v5=selectedPool==="v5",v6=selectedPool==="v6",v7=selectedPool==="v7",expanded=selectedPool==="v4";
-    if(mode==="expedition"&&(v7?resumeV7:v6?resumeV6:v5?resumeV5:expanded?resumeV4:resume)&&!confirmed){setReplace(build);return;}
+    const targetSlot:ExpeditionSlot=mode==="expedition"&&classSetup?slotForSelection(poolSetup,breadthSetup):"v3";
+    if(mode==="expedition"&&resumes[targetSlot]&&!confirmed){setReplace(build);return;}
     try{
       const level=mode==="expedition"?tier:0;
       if(mode==="expedition"&&!isChallengeUnlocked(classSetup?activeClassProgress:progress,build,level))throw new Error("請先通關前一個難度");
-      const next=createTrial(GAME_DB,seed?Number(seed):crypto.getRandomValues(new Uint32Array(1))[0]!,build,mode,level,mode==="expedition"?"v2":"v1",mode==="expedition"?"v2":"v1",mode==="expedition"?length:"standard",mode==="expedition"&&classSetup?"v3":undefined,v7?"v7":v6?"v6":v5?"v5":expanded?"v4":undefined,(v7||v6||v5)?"choice":undefined,(v7||v6||v5)?"variety":undefined,(v7||v6||v5)?"variety":undefined,(v7||v6||v5)?"expanded":undefined);
+      const next=createTrialFromSetup(GAME_DB,{seed:seed?Number(seed):crypto.getRandomValues(new Uint32Array(1))[0]!,build,mode,length,tier:level,classSetup,poolSetup,breadthSetup});
       setUnlockNotice("");
       if(next.expedition){
-        const wrote=(v7?persistExpeditionV7Snapshot:v6?persistExpeditionV6Snapshot:v5?persistExpeditionV5Snapshot:expanded?persistExpeditionV4Snapshot:persistExpeditionSnapshot)(GAME_DB,checkpointStorage,next);
+        const wrote=persistExpeditionForState(GAME_DB,checkpointStorage,next);
         setSaved(wrote);
-        if(wrote){if(v7)setResumeV7(null);else if(v6)setResumeV6(null);else if(v5)setResumeV5(null);else if(expanded)setResumeV4(null);else setResume(null);}
+        if(wrote)setResumes(old=>({...old,[targetSlot]:null}));
       }else setSaved(true);
       setReplace(null);commit(next);setError("");
     }
     catch(e){setError(e instanceof Error?e.message:"無法開始");}
   };
-  const resumeFor=(mode:PoolMode)=>mode==="v7"?resumeV7:mode==="v6"?resumeV6:mode==="v5"?resumeV5:mode==="v4"?resumeV4:resume;
-  const labelFor=(mode:PoolMode)=>mode==="v7"?"武僧遠征":mode==="v6"?"機關遠征":mode==="v5"?"手選遠征":mode==="v4"?"流派遠征":"遠征";
-  const continueExpedition=(mode:PoolMode="v3")=>{
-    const selected=resumeFor(mode);if(!selected)return;
-    const wrote=(mode==="v7"?persistExpeditionV7Snapshot:mode==="v6"?persistExpeditionV6Snapshot:mode==="v5"?persistExpeditionV5Snapshot:mode==="v4"?persistExpeditionV4Snapshot:persistExpeditionSnapshot)(GAME_DB,checkpointStorage,selected.state);
-    setMode("expedition");setClassSetup(selected.state.expedition?.classSet==="v3");setPoolSetup(mode);setLength(trialTotalFloors(selected.state)===33?"epic":isLongExpedition(selected.state)?"long":"standard");setTier(0);setEntryBuild(selected.state.build);setSaved(wrote);if(mode==="v7")setResumeV7(null);else if(mode==="v6")setResumeV6(null);else if(mode==="v5")setResumeV5(null);else if(mode==="v4")setResumeV4(null);else setResume(null);setReplace(null);commit(selected.state);setError("");
+  const continueExpedition=(slot:ExpeditionSlot="v3")=>{
+    const selected=resumes[slot];if(!selected)return;
+    const wrote=persistExpeditionForState(GAME_DB,checkpointStorage,selected.state);
+    setMode("expedition");setClassSetup(selected.state.expedition?.classSet==="v3");setPoolSetup(poolOfSlot(slot));setBreadthSetup(selected.state.expedition?.eventBreadthSet==="breadth");setLength(trialTotalFloors(selected.state)===33?"epic":isLongExpedition(selected.state)?"long":"standard");setTier(0);setEntryBuild(selected.state.build);setSaved(wrote);setResumes(old=>({...old,[slot]:null}));setReplace(null);commit(selected.state);setError("");
   };
-  const makeResumeBanner=(mode:PoolMode)=>{const slot=resumeFor(mode),label=labelFor(mode);return slot?<section key={mode} className="trial-resume-slot" aria-label={label+"續玩"}><div><strong>{label}進度已保存</strong><small>第 {trialDisplayFloor(slot.state)} / {trialTotalFloors(slot.state)} 層 ・ {slot.state.expedition?.classSet==="v3"?CLASS_PROFILES[slot.state.build].name:(slot.state.build==="blade"?"快劍":"符法")} ・ {slot.state.hp}/{slot.state.maxHp} 生命</small></div><button type="button" className="trial-btn primary" onClick={()=>continueExpedition(mode)}>繼續{label}</button></section>:undefined};
-  const resumeBanner=makeResumeBanner(poolSetup);
-  const resumeModes=(["v3","v4","v5","v6","v7"] as const).filter(mode=>!!resumeFor(mode));
-  const entryResume=resumeModes.length>1?<div className="trial-resume-dual" aria-label="獨立遠征進度">{resumeModes.map(makeResumeBanner)}</div>:resumeModes[0]?makeResumeBanner(resumeModes[0]):undefined;
+  const makeResumeBanner=(slot:ExpeditionSlot)=>{const entry=resumes[slot],label=slotLabel(slot);return entry?<section key={slot} className="trial-resume-slot" data-resume-slot={slot} aria-label={label+"續玩"}><div><strong>{label}進度已保存</strong><small>第 {trialDisplayFloor(entry.state)} / {trialTotalFloors(entry.state)} 層 ・ {entry.state.expedition?.classSet==="v3"?CLASS_PROFILES[entry.state.build].name:(entry.state.build==="blade"?"快劍":"符法")} ・ {entry.state.hp}/{entry.state.maxHp} 生命</small></div><button type="button" className="trial-btn primary" onClick={()=>continueExpedition(slot)}>繼續{label}</button></section>:undefined};
+  const resumeBanner=makeResumeBanner(activeSlot);
+  const resumeSlots=ALL_EXPEDITION_SLOTS.filter(slot=>!!resumes[slot]);
+  const entryResume=resumeSlots.length>1?<div className="trial-resume-dual" aria-label="獨立遠征進度">{resumeSlots.map(makeResumeBanner)}</div>:resumeSlots[0]?makeResumeBanner(resumeSlots[0]):undefined;
   if(!state&&classSetup&&!replace){
     const classProfiles=Object.fromEntries((["blade","talisman","mechanist","martial"] as const).map(k=>{const p=CLASS_PROFILES[k],r=TRIAL_RELIC[p.relic];return [k,{name:p.name,title:p.title,description:p.description,hp:p.hp-(62-expeditionChallengeConfig(tier).startHp),maxHp:p.hp,gold:0,relicName:r.name,relicHint:r.hint,relicArt:`/assets/trial-v1/relics/${p.relic}.webp`,cardArts:p.preview.map(id=>classDeckCards[id]!.art!),cardNames:p.preview.map(id=>classDeckCards[id]!.name),sprite:`/assets/trial-v1/${p.sprite}.webp`,portrait:`/assets/trial-v1/class-${k}-portrait.webp`,backdrop:p.backdrop}]})) as Record<TrialState["build"],TrialClassProfile>;
-    return <main className="trial trial-class-entry" aria-label="角色遠征開局"><TrialClassSelect build={entryBuild} profiles={classProfiles} onSelect={b=>{setEntryBuild(b);if(b==="martial"){setPoolSetup("v7");setTier(0);}else if(b==="mechanist"){setPoolSetup("v6");setTier(0);}else if(poolSetup==="v6"||poolSetup==="v7"){setPoolSetup("v5");setTier(0);}else if(!isChallengeUnlocked(activeClassProgress,b,tier))setTier(0);}} resume={resumeBanner} backControl={<button className="trial-btn" onClick={()=>{setClassSetup(false);setPoolSetup("v3");setMode("short");setLength("standard");setTier(0);}}>返回</button>} startControl={<button className="trial-btn primary trial-start-btn" onClick={()=>start(entryBuild)}>開始試煉</button>} controls={<><select className="trial-btn trial-pool-select" aria-label="牌池規則" value={poolSetup} onChange={e=>{const next=e.target.value as PoolMode;setPoolSetup(next);if(next==="v7")setEntryBuild("martial");else if(next==="v6")setEntryBuild("mechanist");else if(entryBuild==="mechanist"||entryBuild==="martial")setEntryBuild("blade");setTier(0);}}><option value="v3">經典牌池</option><option value="v4">流派牌池</option><option value="v5">手選牌池</option><option value="v6">機關牌池</option><option value="v7">武僧牌庫</option></select><select className="trial-btn trial-class-length" aria-label="遠征長度" value={length} onChange={e=>setLength(e.target.value==="epic"?"epic":e.target.value==="long"?"long":"standard")} title="11 層通關解鎖難度"><option value="standard">11 層</option><option value="long">22 層</option><option value="epic">33 層</option></select><div className="trial-class-tier-stepper" aria-label="角色難度；11 層通關解鎖下一難度"><button className="trial-btn" aria-label="降低難度" disabled={tier===0} onClick={()=>setTier(Math.max(0,tier-1) as ExpeditionChallengeLevel)}>‹</button><span className="trial-class-tier-label">{tier===0?"普通":expeditionChallengeLabel(tier)}<small>11層解鎖</small></span><button className="trial-btn" aria-label="提高難度" disabled={tier>=maxSelectableChallenge(activeClassProgress,entryBuild)} onClick={()=>setTier(Math.min(3,tier+1) as ExpeditionChallengeLevel)}>›</button></div><label className="trial-seed-label">種子 <input className="trial-seed" inputMode="numeric" pattern="[0-9]*" maxLength={10} value={seed} onChange={e=>setSeed(e.target.value.replace(/\D/g,""))} placeholder="隨機"/></label></>}/>{error?<p className="trial-hint" role="alert">{error}</p>:null}</main>;
+    return <main className="trial trial-class-entry" aria-label="角色遠征開局"><TrialClassSelect build={entryBuild} profiles={classProfiles} onSelect={b=>{setEntryBuild(b);if(b==="martial"){setPoolSetup("v7");setTier(0);}else if(b==="mechanist"){setPoolSetup("v6");setTier(0);}else if(poolSetup==="v6"||poolSetup==="v7"){setPoolSetup("v5");setTier(0);}else if(!isChallengeUnlocked(activeClassProgress,b,tier))setTier(0);}} resume={resumeBanner} backControl={<button className="trial-btn" onClick={()=>{setClassSetup(false);setPoolSetup("v3");setBreadthSetup(false);setMode("short");setLength("standard");setTier(0);}}>返回</button>} startControl={<button className="trial-btn primary trial-start-btn" onClick={()=>start(entryBuild)}>開始試煉</button>} controls={<><select className="trial-btn trial-pool-select" aria-label="牌池規則" value={poolSetup} onChange={e=>{const next=e.target.value as PoolMode;setPoolSetup(next);if(!isBreadthEligiblePool(next))setBreadthSetup(false);if(next==="v7")setEntryBuild("martial");else if(next==="v6")setEntryBuild("mechanist");else if(entryBuild==="mechanist"||entryBuild==="martial")setEntryBuild("blade");setTier(0);}}><option value="v3">經典牌池</option><option value="v4">流派牌池</option><option value="v5">手選牌池</option><option value="v6">機關牌池</option><option value="v7">武僧牌庫</option></select>{isBreadthEligiblePool(poolSetup)?<button type="button" className="trial-btn trial-breadth-toggle" aria-pressed={breadthSetup} title="1.41 選用規則：六個依幕別設計的牌組取捨奇遇（獨立續玩欄）" onClick={()=>{setBreadthSetup(b=>!b);setTier(0);}}>廣度奇遇：{breadthSetup?"開":"關"}</button>:null}<select className="trial-btn trial-class-length" aria-label="遠征長度" value={length} onChange={e=>setLength(e.target.value==="epic"?"epic":e.target.value==="long"?"long":"standard")} title="11 層通關解鎖難度"><option value="standard">11 層</option><option value="long">22 層</option><option value="epic">33 層</option></select><div className="trial-class-tier-stepper" aria-label="角色難度；11 層通關解鎖下一難度"><button className="trial-btn" aria-label="降低難度" disabled={tier===0} onClick={()=>setTier(Math.max(0,tier-1) as ExpeditionChallengeLevel)}>‹</button><span className="trial-class-tier-label">{tier===0?"普通":expeditionChallengeLabel(tier)}<small>11層解鎖</small></span><button className="trial-btn" aria-label="提高難度" disabled={tier>=maxSelectableChallenge(activeClassProgress,entryBuild)} onClick={()=>setTier(Math.min(3,tier+1) as ExpeditionChallengeLevel)}>›</button></div><label className="trial-seed-label">種子 <input className="trial-seed" inputMode="numeric" pattern="[0-9]*" maxLength={10} value={seed} onChange={e=>setSeed(e.target.value.replace(/\D/g,""))} placeholder="隨機"/></label></>}/>{error?<p className="trial-hint" role="alert">{error}</p>:null}</main>;
   }
   if(!state) return <TrialShell onExit={onExit}>{replace?
-    <TrialDecision title="開始新遠征？" subtitle={"只取代"+labelFor(poolSetup)+"的續玩進度，其他遠征與正式劇情不受影響。"}><div className="trial-options">
+    <TrialDecision title="開始新遠征？" subtitle={"只取代"+slotLabel(activeSlot)+"的續玩進度，其他遠征與正式劇情不受影響。"}><div className="trial-options">
       <button type="button" className="trial-btn" onClick={()=>setReplace(null)}>取消</button>
       <button type="button" className="trial-btn primary" onClick={()=>start(replace,true)}>開始新遠征</button>
     </div></TrialDecision>:
-    <TrialEntry onPool={()=>{setClassSetup(true);setPoolSetup(entryBuild==="martial"?"v7":entryBuild==="mechanist"?"v6":"v5");setMode("expedition");setLength("epic");setTier(0);}} onClass={()=>{setClassSetup(true);setPoolSetup("v3");if(entryBuild==="mechanist"||entryBuild==="martial")setEntryBuild("blade");setMode("expedition");setLength("long");setTier(0);}} seed={seed} setSeed={setSeed} mode={mode} setMode={m=>{setMode(m);setLength("standard");}} long={length==="long"} onLong={()=>{setMode("expedition");setLength("long");}} onStart={start} expeditionSetup={{build:(entryBuild==="mechanist"||entryBuild==="martial")?"blade":entryBuild,select:build=>{setEntryBuild(build);if(!isChallengeUnlocked(progress,build,tier))setTier(0);},begin:()=>start(entryBuild),tiers:<div className="trial-tier-box" role="group" aria-label="難度選擇"><div className="trial-tier-strip">{EXPEDITION_CHALLENGE_LEVELS.map(level=>{const locked=!isChallengeUnlocked(progress,entryBuild,level);return <button key={level} type="button" className="trial-btn trial-tier-btn" data-tier={level} aria-pressed={level===tier} disabled={locked} aria-label={locked?expeditionChallengeLabel(level)+"，先通關前一難度":undefined} onClick={()=>setTier(level)}>{locked?"鎖 ":""}{level===0?"普通":expeditionChallengeLabel(level)}</button>;})}</div><p className="trial-tier-note">{tier===0?"標準規則，起始 62/62 生命。":expeditionChallengeConfig(tier).hint}{length==="long"&&tier>0?` 第二幕：一般 +${expeditionChallengeStrength(tier,"normal",2)}、精英首領 +${expeditionChallengeStrength(tier,"elite",2)}，休息回復 ${expeditionCampHeal(tier,2)}。`:""}</p></div>}} resume={entryResume}/>}
+    <TrialEntry onPool={()=>{setClassSetup(true);setPoolSetup(entryBuild==="martial"?"v7":entryBuild==="mechanist"?"v6":"v5");setBreadthSetup(false);setMode("expedition");setLength("epic");setTier(0);}} onClass={()=>{setClassSetup(true);setPoolSetup("v3");setBreadthSetup(false);if(entryBuild==="mechanist"||entryBuild==="martial")setEntryBuild("blade");setMode("expedition");setLength("long");setTier(0);}} seed={seed} setSeed={setSeed} mode={mode} setMode={m=>{setMode(m);setLength("standard");}} long={length==="long"} onLong={()=>{setMode("expedition");setLength("long");}} onStart={start} expeditionSetup={{build:(entryBuild==="mechanist"||entryBuild==="martial")?"blade":entryBuild,select:build=>{setEntryBuild(build);if(!isChallengeUnlocked(progress,build,tier))setTier(0);},begin:()=>start(entryBuild),tiers:<div className="trial-tier-box" role="group" aria-label="難度選擇"><div className="trial-tier-strip">{EXPEDITION_CHALLENGE_LEVELS.map(level=>{const locked=!isChallengeUnlocked(progress,entryBuild,level);return <button key={level} type="button" className="trial-btn trial-tier-btn" data-tier={level} aria-pressed={level===tier} disabled={locked} aria-label={locked?expeditionChallengeLabel(level)+"，先通關前一難度":undefined} onClick={()=>setTier(level)}>{locked?"鎖 ":""}{level===0?"普通":expeditionChallengeLabel(level)}</button>;})}</div><p className="trial-tier-note">{tier===0?"標準規則，起始 62/62 生命。":expeditionChallengeConfig(tier).hint}{length==="long"&&tier>0?` 第二幕：一般 +${expeditionChallengeStrength(tier,"normal",2)}、精英首領 +${expeditionChallengeStrength(tier,"elite",2)}，休息回復 ${expeditionCampHeal(tier,2)}。`:""}</p></div>}} resume={entryResume}/>}
     {error?<p className="trial-hint" role="alert">{error}</p>:null}</TrialShell>;
   const going=state.phase==="battle"&&state.battle;
   const hp=going?(frame?.battle??state.battle)?.party[0]?.hp??state.hp:state.hp;
   const total=trialTotalFloors(state),displayFloor=trialDisplayFloor(state),expedition=state.expedition,longMode=isLongExpedition(state),act=trialAct(state);
-  const event=state.phase==="event"?(describeDeckChoiceEvent(state,db,state.expedition?.eventSet)??describeExpeditionEvent(state)):null;
+  const breadthEvent=state.phase==="event"?describeBreadthEvent(state,db,state.expedition?.eventBreadthSet):null;
+  const event=state.phase==="event"?(breadthEvent??describeDeckChoiceEvent(state,db,state.expedition?.eventSet)??describeExpeditionEvent(state)):null;
   const lootPotion=state.loot?.potion?db.potions?.[state.loot.potion]:undefined;
   const meta=<><span>第 {displayFloor} / {total} {expedition?"層":"戰"}</span><span>生命 {hp}/{state.maxHp}</span><span>銅錢 {state.gold}</span><span>牌組 {state.deck.length}</span><span>種子 {state.seed}</span>{state.challenge?<span className="trial-tier-tag">{expeditionChallengeLabel(state.challenge)}</span>:null}</>;
   const mapView=expedition?<ExpeditionRouteMap key={expedition.map.seed} map={expedition.map} path={expedition.path} encounterSet={expedition.encounterSet}/>:undefined;
@@ -259,7 +265,7 @@ export function TrialScreen({onExit}:{onExit:()=>void}) {
   else if(state.phase==="route")content=<TrialDecision variant="route" title={expedition?(total>11?(act===1?"第一幕・十里坡":Number(act)===3?"第三幕・蝕月觀星台":"第二幕・黑水鎮"):"十一層遠征"):"山道岔路"}>
     {expedition?<ExpeditionRouteMap key={expedition.map.seed} map={expedition.map} path={expedition.path} encounterSet={expedition.encounterSet} onChoose={node=>run({type:"travel",node})}/>
       :<TrialRouteMap floor={state.floor} path={state.path} onRoute={route=>run({type:"route",route})}/>}
-    {expedition?.eventSet&&state.note&&expedition.map.rows[state.floor]?.some(n=>n.id===expedition.path.at(-1)&&n.kind==="event")?<p className="trial-sub trial-event-outcome" role="status">奇遇結果：{state.note}</p>:<p className="trial-sub">{expedition?"捲動到上方可以先看後面的路；只能選亮起的下一層。":"茶寮回血或刪基礎牌；行商購牌或指定刪牌、不回血；古廟精英贏了才有法寶與額外 13 文。"}</p>}
+    {(expedition?.eventSet||expedition?.eventBreadthSet)&&state.note&&expedition.map.rows[state.floor]?.some(n=>n.id===expedition.path.at(-1)&&n.kind==="event")?<p className="trial-sub trial-event-outcome" role="status">奇遇結果：{formatEventOutcomeNote(state.note,db)}</p>:<p className="trial-sub">{expedition?"捲動到上方可以先看後面的路；只能選亮起的下一層。":"茶寮回血或刪基礎牌；行商購牌或指定刪牌、不回血；古廟精英贏了才有法寶與額外 13 文。"}</p>}
   </TrialDecision>;
   else if(state.phase==="relic"&&expedition?.relicSet==="v2")content=<TrialDecision title="精英戰告捷" subtitle={`從這場戰利品挑一件法寶。已持有 ${state.relics.length}/${trialRelicCap(state)} 件。`}><TrialRelicChoice state={state} onAction={run}/></TrialDecision>;
   else if(state.phase==="relic")content=<TrialDecision title="精英戰告捷" subtitle={`選一件法寶，效果帶到這局剩餘戰鬥。已持有 ${state.relics.length}/${trialRelicCap(state)} 件。`}><div className={expedition?.map.relicSet==="expanded"?"trial-options trial-relic-choice-grid":"trial-options"}>
@@ -277,7 +283,7 @@ export function TrialScreen({onExit}:{onExit:()=>void}) {
         onClick={()=>run({type:"camp",choice:"remove"})}>{CAMP_PRICE} 文移除一張基礎劍招</button>
     </div></TrialDecision>;
   else if(state.phase==="shop"&&state.shop)content=<TrialMerchant state={state} db={db} onAction={run}/>;
-  else if(event)content=<><TrialEventScene event={event} art={`/assets/trial-v1/events/${event.id}.webp`} onChoice={choice=>{const view=event.choices.find(x=>x.choice===choice);if(view?.selection)setEventPick(view);else run({type:"event",choice});}}/>{eventPick?<TrialEventCardChoice choice={eventPick} deck={state.deck} db={db} onCancel={()=>setEventPick(null)} onConfirm={uid=>{const choice=eventPick.choice;setEventPick(null);run({type:"event",choice,uid});}}/>:null}</>;
+  else if(event)content=<><TrialEventScene event={event} art={`/assets/trial-v1/events/${event.id}.webp`} onChoice={choice=>{const view=event.choices.find(x=>x.choice===choice);if(!view||view.disabled)return;if(view.selection||(breadthEvent&&choice!=="pass"))setEventPick(view);else run({type:"event",choice});}}/>{eventPick?<TrialEventCardChoice key={`${event.id}:${eventPick.choice}`} choice={eventPick} deck={state.deck} db={db} previewBreadth={breadthEvent?(uid)=>computeBreadthPreview(state,db,eventPick.choice,uid):undefined} onCancel={()=>setEventPick(null)} onConfirm={uid=>{const choice=eventPick.choice;setEventPick(null);run(uid===undefined?{type:"event",choice}:{type:"event",choice,uid});}}/>:null}</>;
   else content=<TrialDecision variant={state.phase==="lost"&&defeatBattle?"defeat":undefined} title={state.phase==="won"?"試煉通過":"試煉結束"} subtitle={(state.phase==="won"?(total===33?"你走完三章長征，通過蝕月觀星台。":longMode?"你走完雙章長征，打倒了陰山鬼將。":"你打倒了古廟守將。"):"這場試煉沒有原地重試。")+"　種子 "+state.seed+"，牌組 "+state.deck.length+" 張。"}>
     {state.phase==="lost"&&defeatBattle?<div className="trial-defeat-stage" aria-label="戰敗後的戰場"><div className="trial-defeat-player"><TrialMotionActor sprite={heroProfile?.sprite??"hero"} alt={(heroProfile?.name??"李逍遙")+"倒地"} clip="fall" hold frame={0} phase={0}/></div><div className="trial-defeat-enemies">{defeatBattle.enemies.filter(e=>!e.dead&&e.hp>0).map((e,i)=><TrialMotionActor key={e.uid} sprite={trialSprite(e.defId)} alt={db.enemies[e.defId]?.name??"怪物"} clip="idle" frame={0} phase={i+1}/>)}</div></div>:null}
     {state.phase==="won"&&state.note?<p className="trial-sub">{state.note}</p>:null}

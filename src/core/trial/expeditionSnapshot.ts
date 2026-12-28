@@ -106,6 +106,7 @@ const stateSchema = z.object({
     classSet: z.literal("v3").optional(),
     poolSet: z.enum(["v4","v5","v6","v7"]).optional(),
     eventSet:z.literal("choice").optional(),
+    eventBreadthSet:z.literal("breadth").optional(),
     itemSet:z.literal("variety").optional(),
     encounterSet:z.literal("variety").optional(),
     cardExpansionSet:z.literal("expanded").optional(),
@@ -277,6 +278,7 @@ export function parseExpeditionSnapshot(value: unknown, db: ContentDb): TrialSta
     const newClass=s.expedition.classSet==="v3",v7=s.expedition.poolSet==="v7",v6=s.expedition.poolSet==="v6",v5=s.expedition.poolSet==="v5"||v6||v7,v4=s.expedition.poolSet==="v4"||v5;
     if(v6!==(s.build==="mechanist")||v7!==(s.build==="martial"))return null;
     if(s.expedition.eventSet&&(!newClass||!v5))return null;
+    if(s.expedition.eventBreadthSet&&(!newClass||!v5))return null;
     if(s.expedition.itemSet&&(!newClass||!v5))return null;
     if(s.expedition.encounterSet&&(!newClass||!v5))return null;
     // 1.40 card expansion: class mode + pool v5/v6/v7 only; without the marker no expansion card can be legal anywhere below.
